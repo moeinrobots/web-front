@@ -8,6 +8,7 @@ import './case.css';
 import './marketing-pages.css';
 import './content-pages.css';
 import './portfolio-images.css';
+import './studio.css';
 import './admin.css';
 import { absoluteUrl, defaultDescription, siteName } from '../lib/seo';
 export const metadata: Metadata = {

@@ -1,0 +1,87 @@
+import Image from 'next/image';
+import Link from 'next/link';
+
+export type PortfolioItem = {
+    slug: string;
+    title: string;
+    category: string;
+    description?: string;
+    result?: string;
+    website_url?: string;
+    cover_url: string;
+    caseStudy?: boolean;
+};
+
+export function ProjectPreview({
+    item,
+    sizes,
+    priority = false,
+}: {
+    item: PortfolioItem;
+    sizes: string;
+    priority?: boolean;
+}) {
+    const domain = item.website_url
+        ? new URL(item.website_url).hostname.replace(/^www\./, '')
+        : '';
+
+    return (
+        <div className="device-preview" aria-hidden="true">
+            <div className="device-desktop" dir="ltr">
+                <div className="device-toolbar">
+                    <span className="device-controls"><i /><i /><i /></span>
+                    {domain && <span className="device-address">{domain}</span>}
+                </div>
+                <div className="device-desktop-screen">
+                    <Image src={item.cover_url} alt="" fill sizes={sizes} preload={priority} />
+                </div>
+            </div>
+            <div className="device-phone">
+                <div className="device-phone-screen">
+                    <Image
+                        src={`/portfolio/mobile/${item.slug}.webp`}
+                        alt=""
+                        fill
+                        sizes="(max-width: 600px) 25vw, 128px"
+                    />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export function ProjectCard({
+    item,
+    heading: Heading = 'h2',
+    sizes = '(max-width: 720px) 85vw, 42vw',
+}: {
+    item: PortfolioItem;
+    heading?: 'h2' | 'h3';
+    sizes?: string;
+}) {
+    const caseUrl = `/portfolio/${item.slug}`;
+
+    return (
+        <article className="showcase-card">
+            <ProjectPreview item={item} sizes={sizes} />
+            <div className="showcase-card-body">
+                <span className="showcase-category">{item.category}</span>
+                <Heading>{item.title}</Heading>
+                <p>{item.description ?? item.result}</p>
+                <div className="showcase-actions">
+                    {item.website_url && (
+                        <a
+                            href={item.website_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`مشاهدهٔ وب‌سایت ${item.title}`}
+                        >
+                            مشاهدهٔ وب‌سایت <span aria-hidden="true">↗</span>
+                        </a>
+                    )}
+                    {item.caseStudy && <Link href={caseUrl}>مطالعهٔ پروژه <span aria-hidden="true">←</span></Link>}
+                </div>
+            </div>
+        </article>
+    );
+}

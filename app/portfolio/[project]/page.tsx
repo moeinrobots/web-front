@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Footer, Header, Icon, PageHero } from '../../components';
 import { portfolio } from '../../data';
 import { getItem } from '../../../lib/api';
 import type { Metadata } from 'next';
 import { absoluteUrl, jsonLd, pageMetadata } from '../../../lib/seo';
+import { ProjectPreview } from '../project-card';
 
 export function generateStaticParams() {
     return portfolio.map(({ slug }) => ({ project: slug }));
@@ -59,18 +59,12 @@ export default async function ProjectPage({
                     text={`${item.category}؛ یک تجربه دیجیتال سریع، ساده و هدفمند.`}
                 />
                 <section className="section container case-study">
-                    <div className="case-show">
-                        {item.cover_url && (
-                            <div className="case-site-preview">
-                                <Image
-                                    src={item.cover_url}
-                                    alt={`نمای وب‌سایت ${item.title}`}
-                                    fill
-                                    priority
-                                    sizes="(max-width: 900px) 100vw, 800px"
-                                />
-                            </div>
-                        )}
+                    <div className="case-show case-device-show">
+                        <ProjectPreview
+                            item={{ ...item, slug: project, cover_url: item.cover_url || fallback.cover_url }}
+                            sizes="(max-width: 900px) 80vw, 660px"
+                            priority
+                        />
                     </div>
                     {item.website_url && (
                         <div className="center">

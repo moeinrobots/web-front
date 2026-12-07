@@ -1,4 +1,4 @@
-import type { PortfolioItem } from './portfolio-list';
+import type { PortfolioItem } from './project-card';
 
 const stores = [
     ['aliabadistore.com', 'پرده‌سرای علی‌آبادی', 'ویترین پرده و ملزومات دکوراسیون با دسته‌بندی محصولات بر اساس کاربرد.'],

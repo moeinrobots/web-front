@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Footer, Header, PageHero } from '../components';
+import { Footer, Header } from '../components';
 import { portfolio } from '../data';
 import { PortfolioList } from './portfolio-list';
 import { storefronts } from './storefronts';
@@ -7,55 +7,36 @@ import { pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
     'نمونه‌کارها',
-    'نمونه پروژه‌های طراحی سایت شرکتی، فروشگاه اینترنتی و محصولات آنلاین، همراه با شرح مسئله و خدمات انجام‌شده.',
+    'نمونه‌کارهای طراحی و توسعهٔ وب‌ساز با پیش‌نمایش واقعی دسکتاپ و موبایل و لینک وب‌سایت هر پروژه.',
     '/portfolio',
 );
 
 export default function PortfolioPage() {
+    const projects = [...storefronts, ...portfolio.map((item) => ({ ...item, caseStudy: true }))];
+
     return (
         <>
             <Header />
-            <main>
-                <PageHero
-                    kicker="نمونه‌کارها"
-                    title="پروژه‌هایی با مسئله و راه‌حل مشخص"
-                    text="در هر پروژه تلاش کرده‌ایم طراحی بصری، ساختار محتوا و توسعه فنی در خدمت هدف واقعی کسب‌وکار باشند. در ادامه بخشی از تجربه‌های اجرایی ما را می‌بینید."
-                />
-
-                <section className="section mkt-portfolio-section">
-                    <div className="container">
-                        <div className="mkt-portfolio-intro">
-                            <div>
-                                <span className="eyebrow">منتخب پروژه‌ها</span>
-                                <h2>از تعریف مسئله تا اجرای نهایی</h2>
-                            </div>
-                            <p>
-                                نمونه‌های زیر با تصویری از صفحهٔ اصلی معرفی شده‌اند.
-                                برای بررسی محصولات و تجربهٔ خرید، وب‌سایت هر
-                                پروژه را از طریق کارت آن باز کنید.
-                            </p>
+            <main className="studio-gallery">
+                <section className="studio-gallery-intro">
+                    <div className="container studio-gallery-heading">
+                        <div>
+                            <p className="studio-kicker">طراحی و توسعهٔ وب</p>
+                            <h1>نمونه‌کارهای وب‌ساز</h1>
+                            <p>هر پروژه را در نمای دسکتاپ و موبایل ببینید و وب‌سایت آن را باز کنید.</p>
                         </div>
-                        <PortfolioList items={[...storefronts, ...portfolio]} />
+                        <Link className="studio-button studio-button-primary" href="/contact">
+                            دربارهٔ پروژه‌تان صحبت کنیم <span aria-hidden="true">←</span>
+                        </Link>
                     </div>
                 </section>
 
-                <section className="mkt-inline-cta">
-                    <div className="container">
-                        <div>
-                            <span>پروژه بعدی می‌تواند متعلق به شما باشد</span>
-                            <h2>
-                                اگر مسئله مشخصی دارید، درباره راه‌حل آن گفت‌وگو
-                                کنیم
-                            </h2>
-                            <p>
-                                برای شروع، شرح کوتاهی از کسب‌وکار، مخاطبان و هدف
-                                اصلی پروژه کافی است.
-                            </p>
-                        </div>
-                        <Link className="btn light" href="/contact">
-                            ثبت درخواست پروژه
-                        </Link>
+                <section className="container studio-gallery-content" aria-label="گالری پروژه‌ها">
+                    <div className="studio-gallery-count">
+                        <span>{projects.length.toLocaleString('fa-IR')} پروژه</span>
+                        <span>نمای دسکتاپ و موبایل</span>
                     </div>
+                    <PortfolioList items={projects} />
                 </section>
             </main>
             <Footer />

@@ -4,6 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+const navigation = [
+    ['/', 'صفحه اصلی'],
+    ['/services', 'خدمات'],
+    ['/portfolio', 'نمونه‌کارها'],
+    ['/pricing', 'تعرفه‌ها'],
+    ['/about', 'درباره ما'],
+    ['/blog', 'وبلاگ'],
+    ['/contact', 'تماس با ما'],
+];
+
 const BrandFavicon = () => (
     <img
         className="brand-favicon"
@@ -101,13 +111,16 @@ export function Header() {
                         </button>
                     </div>
                     <div className="nav-links" data-sidebar="menu">
-                        <Link href="/">صفحه اصلی</Link>
-                        <Link href="/services">خدمات</Link>
-                        <Link href="/portfolio">نمونه‌کارها</Link>
-                        <Link href="/pricing">تعرفه‌ها</Link>
-                        <Link href="/about">درباره ما</Link>
-                        <Link href="/blog">وبلاگ</Link>
-                        <Link href="/contact">تماس با ما</Link>
+                        {navigation.map(([href, label]) => (
+                            <Link
+                                key={href}
+                                href={href}
+                                aria-current={pathname === href ? 'page' : undefined}
+                                data-active={pathname === href || pathname.startsWith(href + '/')}
+                            >
+                                {label}
+                            </Link>
+                        ))}
                     </div>
                     <div className="sidebar-foot" data-sidebar="footer">
                         <span>برای شروع پروژه آماده‌اید؟</span>
