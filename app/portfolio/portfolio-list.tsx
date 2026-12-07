@@ -84,7 +84,6 @@ export function PortfolioList({ items }: { items: PortfolioItem[] }) {
                         <div className="mkt-project-body">
                             <div className="mkt-project-meta">
                                 <span>{item.category}</span>
-                                <small>مطالعه موردی</small>
                             </div>
                             <h2>
                                 {item.website_url ? (

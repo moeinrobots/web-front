@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Footer, Header, PageHero } from '../components';
 import { portfolio } from '../data';
-import { PortfolioList, type PortfolioItem } from './portfolio-list';
+import { PortfolioList } from './portfolio-list';
+import { storefronts } from './storefronts';
 import { pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
@@ -29,13 +30,12 @@ export default function PortfolioPage() {
                                 <h2>از تعریف مسئله تا اجرای نهایی</h2>
                             </div>
                             <p>
-                                این مجموعه، حوزه‌های مختلفی از وب‌سایت شرکتی تا
-                                فروشگاه و محصول آنلاین را پوشش می‌دهد. برای
-                                مشاهده فرایند و جزئیات هر پروژه، مطالعه موردی آن
-                                را باز کنید.
+                                نمونه‌های زیر با تصویری از صفحهٔ اصلی معرفی شده‌اند.
+                                برای بررسی محصولات و تجربهٔ خرید، وب‌سایت هر
+                                پروژه را از طریق کارت آن باز کنید.
                             </p>
                         </div>
-                        <PortfolioList items={portfolio as PortfolioItem[]} />
+                        <PortfolioList items={[...storefronts, ...portfolio]} />
                     </div>
                 </section>
 
