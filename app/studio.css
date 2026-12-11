@@ -701,7 +701,7 @@ body > footer {
 }
 
 .studio-hero h1 {
-    font-size: clamp(2.65rem, 5.5vw, 4.65rem);
+    font-size: clamp(2.55rem, 4.7vw, 4rem);
     line-height: 1.24;
 }
 
@@ -845,6 +845,8 @@ body > footer {
 
 .studio-gallery .mkt-portfolio-filter {
     justify-content: flex-start;
+    flex-wrap: wrap;
+    overflow: visible;
     gap: 8px;
     margin-bottom: 12px;
 }
