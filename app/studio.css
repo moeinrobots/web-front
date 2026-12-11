@@ -894,11 +894,6 @@ body > footer {
     align-items: start;
 }
 
-.studio-contact-page .mkt-contact-aside {
-    background: #eaf0e7;
-    border-color: var(--studio-line);
-}
-
 .studio-contact-page form .primary {
     background: var(--studio-blue);
     box-shadow: none;
