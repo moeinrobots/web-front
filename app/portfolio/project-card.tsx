@@ -44,6 +44,7 @@ export function ProjectPreview({
                         alt=""
                         fill
                         sizes="(max-width: 600px) 25vw, 128px"
+                        preload={priority}
                     />
                 </div>
             </div>
