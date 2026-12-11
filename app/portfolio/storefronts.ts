@@ -24,6 +24,30 @@ const stores = [
     ['ghatatbartar-paytakht.ir', 'قطعات برتر پایتخت', 'فروشگاه لوازم یدکی خودرو با ویترین محصولات و معرفی خدمات فروش.'],
 ] as const;
 
+const industries: Record<string, string> = {
+    aliabadistore: 'خانه و دکوراسیون',
+    'mehmandoost-office': 'خانه و دکوراسیون',
+    goliranin: 'خانه و دکوراسیون',
+    smartlifecctv: 'دیجیتال و تجهیزات',
+    almatelstore: 'دیجیتال و تجهیزات',
+    'vista-pc': 'دیجیتال و تجهیزات',
+    bijanphone: 'دیجیتال و تجهیزات',
+    hanypar: 'دیجیتال و تجهیزات',
+    azaryadak98: 'قطعات خودرو',
+    piroozpart: 'قطعات خودرو',
+    payayadak: 'قطعات خودرو',
+    sadidpart: 'قطعات خودرو',
+    deghatyadak: 'قطعات خودرو',
+    'yadakmodern-gharb': 'قطعات خودرو',
+    'ghatatbartar-paytakht': 'قطعات خودرو',
+    'tasisat-roygar': 'برق و تأسیسات',
+    isatisbargh: 'برق و تأسیسات',
+    rasasanatyazd: 'برق و تأسیسات',
+    'bandar-butik': 'پوشاک و سبک زندگی',
+    julianteb: 'پوشاک و سبک زندگی',
+    rojaqeshmshop: 'پوشاک و سبک زندگی',
+};
+
 export const storefronts = stores.map(([domain, title, description]) => {
     const slug = domain.split('.')[0];
 
@@ -32,6 +56,7 @@ export const storefronts = stores.map(([domain, title, description]) => {
         title,
         description,
         category: 'فروشگاه اینترنتی',
+        industry: industries[slug],
         website_url: `https://${domain}/`,
         cover_url: `/portfolio/stores/${slug}.webp`,
     } satisfies PortfolioItem;

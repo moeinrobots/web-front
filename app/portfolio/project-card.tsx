@@ -10,6 +10,7 @@ export type PortfolioItem = {
     website_url?: string;
     cover_url: string;
     caseStudy?: boolean;
+    industry?: string;
 };
 
 export function ProjectPreview({
@@ -65,7 +66,7 @@ export function ProjectCard({
         <article className="showcase-card">
             <ProjectPreview item={item} sizes={sizes} />
             <div className="showcase-card-body">
-                <span className="showcase-category">{item.category}</span>
+                <span className="showcase-category">{item.industry ?? item.category}</span>
                 <Heading>{item.title}</Heading>
                 <p>{item.description ?? item.result}</p>
                 <div className="showcase-actions">

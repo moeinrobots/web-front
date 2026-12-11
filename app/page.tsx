@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ContactCall, Footer, Header } from './components';
-import { faqs, services } from './data';
+import { faqs, portfolio, services } from './data';
 import { getCollection } from '../lib/api';
 import { absoluteUrl, jsonLd } from '../lib/seo';
 import { ProjectCard, ProjectPreview } from './portfolio/project-card';
@@ -31,6 +31,9 @@ const projectSteps = [
 ];
 
 const heroProject = storefronts.find((project) => project.slug === 'goliranin') ?? storefronts[0];
+const featuredProjects = ['mehmandoost-office', 'almatelstore', 'azaryadak98'].flatMap((slug) =>
+    storefronts.filter((project) => project.slug === slug),
+);
 
 export default async function Home() {
     const [liveServices, liveFaqs] = await Promise.all([
@@ -68,19 +71,19 @@ export default async function Home() {
                 <section className="studio-hero">
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
-                            <p className="studio-kicker">طراحی و توسعهٔ وب</p>
-                            <h1>وب‌سایت حرفه‌ای برای <em>کسب‌وکار شما</em></h1>
+                            <p className="studio-kicker">استودیو طراحی وب‌ساز</p>
+                            <h1>برای کسب‌وکارتان <em>سایت بسازید.</em></h1>
                             <p className="studio-lead">
-                                فروشگاه اینترنتی یا سایت شرکتی‌تان را متناسب با برند شما طراحی می‌کنیم،
-                                روی دامنهٔ خودتان راه می‌اندازیم و کار با آن را آموزش می‌دهیم.
+                                برای فروشگاه‌ها و کسب‌وکارها سایت طراحی می‌کنیم.
+                                از چیدن محصولات تا راه‌اندازی روی دامنهٔ شما و آموزش مدیریت سایت.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact">
-                                    مشاورهٔ رایگان <span aria-hidden="true">←</span>
+                                    برآورد رایگان پروژه <span aria-hidden="true">←</span>
                                 </Link>
                                 <Link className="studio-button studio-button-outline" href="/portfolio">دیدن نمونه‌کارها</Link>
                             </div>
-                            <p className="studio-hero-note">برآورد زمان و هزینه پیش از شروع پروژه</p>
+                            <p className="studio-hero-note">پیش از شروع، محدودهٔ کار، زمان و هزینه را با هم مشخص می‌کنیم.</p>
                         </div>
                         <figure className="studio-hero-media">
                             <ProjectPreview item={heroProject} sizes="(max-width: 760px) 85vw, 46vw" priority />
@@ -94,19 +97,27 @@ export default async function Home() {
                     </div>
                 </section>
 
+                <div className="studio-proof">
+                    <div className="container studio-proof-grid">
+                        <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار قابل مشاهده</span><span aria-hidden="true">↖</span></Link>
+                        <Link href="/services/ecommerce-website"><strong>فروشگاه</strong><span>کاتالوگ محصول و خرید آنلاین</span><span aria-hidden="true">↖</span></Link>
+                        <Link href="/services/corporate-website"><strong>سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span><span aria-hidden="true">↖</span></Link>
+                    </div>
+                </div>
+
                 <section className="studio-work" aria-labelledby="featured-work-title">
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
                                 <p className="studio-kicker">نمونه‌کارهای منتخب</p>
-                                <h2 id="featured-work-title">سایت‌هایی که طراحی کرده‌ایم</h2>
+                                <h2 id="featured-work-title">قبل از سفارش، نمونه‌ها را ببینید</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
                                 همهٔ نمونه‌کارها <span aria-hidden="true">←</span>
                             </Link>
                         </div>
                         <div className="showcase-grid home-work-grid">
-                            {storefronts.slice(0, 3).map((item) => (
+                            {featuredProjects.map((item) => (
                                 <ProjectCard key={item.slug} item={item} heading="h3" sizes="(max-width: 760px) 85vw, 28vw" />
                             ))}
                         </div>
@@ -117,8 +128,7 @@ export default async function Home() {
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
-                                <p className="studio-kicker">خدمات وب‌ساز</p>
-                                <h2 id="home-services-title">برای کسب‌وکارتان چه سایتی می‌خواهید؟</h2>
+                                <h2 id="home-services-title">طراحی سایت، متناسب با کاری که انجام می‌دهید</h2>
                             </div>
                             <Link className="studio-text-link" href="/pricing">مشاهدهٔ تعرفه‌ها <span aria-hidden="true">←</span></Link>
                         </div>

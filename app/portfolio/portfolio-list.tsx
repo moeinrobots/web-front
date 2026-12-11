@@ -5,8 +5,8 @@ import { ProjectCard, type PortfolioItem } from './project-card';
 
 export function PortfolioList({ items }: { items: PortfolioItem[] }) {
     const [active, setActive] = useState('');
-    const categories = [...new Set(items.map((item) => item.category))];
-    const visible = active ? items.filter((item) => item.category === active) : items;
+    const categories = [...new Set(items.map((item) => item.industry ?? item.category))];
+    const visible = active ? items.filter((item) => (item.industry ?? item.category) === active) : items;
 
     return (
         <>
@@ -25,6 +25,7 @@ export function PortfolioList({ items }: { items: PortfolioItem[] }) {
                     ))}
                 </div>
             )}
+            <p className="studio-gallery-result" role="status">{visible.length.toLocaleString('fa-IR')} پروژه</p>
             <div className="showcase-grid gallery-grid">
                 {visible.map((item) => <ProjectCard key={item.slug} item={item} />)}
             </div>

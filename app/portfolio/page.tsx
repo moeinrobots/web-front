@@ -32,10 +32,6 @@ export default function PortfolioPage() {
                 </section>
 
                 <section className="container studio-gallery-content" aria-label="گالری پروژه‌ها">
-                    <div className="studio-gallery-count">
-                        <span>{projects.length.toLocaleString('fa-IR')} پروژه</span>
-                        <span>نمای دسکتاپ و موبایل</span>
-                    </div>
                     <PortfolioList items={projects} />
                 </section>
             </main>

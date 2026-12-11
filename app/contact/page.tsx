@@ -1,5 +1,5 @@
 import { ContactForm } from '../contact-form';
-import { ContactCall, Footer, Header, PageHero } from '../components';
+import { ContactCall, Footer, Header } from '../components';
 import { pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
@@ -12,25 +12,24 @@ export default function ContactPage() {
     return (
         <>
             <Header />
-            <main>
-                <PageHero
-                    kicker="ارتباط با ما"
-                    title="برای بررسی دقیق پروژه، از همین‌جا شروع کنیم"
-                    text="شرح کوتاهی از کسب‌وکار و نیازتان بنویسید. درخواست شما بررسی می‌شود و حداکثر تا پایان روز کاری بعد برای هماهنگی گفت‌وگو با شما تماس می‌گیریم."
-                />
+            <main className="studio-contact-page">
+                <section className="studio-contact-intro">
+                    <div className="container">
+                        <p className="studio-kicker">برآورد رایگان پروژه</p>
+                        <h1>برای سایت‌تان چه برنامه‌ای دارید؟</h1>
+                        <p>چند خط دربارهٔ کسب‌وکارتان بنویسید تا دربارهٔ زمان، هزینه و امکانات موردنیاز صحبت کنیم.</p>
+                    </div>
+                </section>
 
-                <section className="section mkt-contact-section">
+                <section className="section mkt-contact-section" aria-label="فرم و راه‌های ارتباط">
                     <div className="container mkt-contact-grid">
                         <ContactForm />
 
                         <aside className="mkt-contact-aside">
                             <div className="mkt-contact-aside-head">
-                                <span>راه‌های ارتباطی</span>
-                                <h2>پاسخ‌گویی روشن و پیگیری منظم</h2>
+                                <h2>تماس مستقیم با وب‌ساز</h2>
                                 <p>
-                                    برای پرسش‌های اولیه می‌توانید مستقیماً تماس
-                                    بگیرید، در تلگرام پیام بدهید یا ایمیل
-                                    بفرستید.
+                                    اگر تماس یا پیام برایتان راحت‌تر است، از این راه‌ها در دسترسیم.
                                 </p>
                             </div>
 
