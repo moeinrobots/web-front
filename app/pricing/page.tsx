@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Footer, Header, PageHero } from '../components';
+import { Footer, Header } from '../components';
 import { pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
@@ -67,119 +67,105 @@ const shared = [
     ],
 ];
 
+const pricingFaqs = [
+    [
+        'قیمت پایه چه زمانی قطعی می‌شود؟',
+        'بعد از بررسی تعداد صفحات، امکانات و وضعیت محتوا، محدوده کار، زمان‌بندی و مبلغ در پیشنهاد مکتوب مشخص می‌شود.',
+    ],
+    [
+        'هزینه دامنه و میزبانی چگونه حساب می‌شود؟',
+        'دامنه، میزبانی، پیامک، درگاه پرداخت و سایر سرویس‌های شخص ثالث جداگانه محاسبه می‌شوند.',
+    ],
+    [
+        'بعد از تحویل، چه مدت پشتیبانی دریافت می‌کنم؟',
+        'پشتیبانی سایت شرکتی پایه ۴۵ روز و سایت شرکتی پیشرفته سه ماه است. دوره پشتیبانی فروشگاه و محصول اختصاصی در پیشنهاد پروژه مشخص می‌شود.',
+    ],
+];
+
 export default function PricingPage() {
     return (
         <>
             <Header />
-            <main>
-                <PageHero
-                    kicker="تعرفه خدمات"
-                    title="برآورد شفاف، متناسب با ابعاد پروژه"
-                    text="هزینه نهایی هر پروژه به تعداد صفحات، امکانات فنی و سطح طراحی اختصاصی بستگی دارد. بازه‌های زیر برای تصمیم‌گیری اولیه در نظر گرفته شده‌اند."
-                />
-
-                <section className="section mkt-pricing-section">
+            <main className="studio-subpage pricing-page">
+                <header className="subpage-hero pricing-hero">
                     <div className="container">
-                        <div className="mkt-pricing-intro">
-                            <div>
-                                <span className="eyebrow">
-                                    انتخاب مسیر مناسب
-                                </span>
-                                <h2>هر بسته، یک نقطه شروع برای گفت‌وگو است</h2>
-                            </div>
-                            <p>
-                                پس از بررسی نیازها، پیشنهاد فنی، زمان‌بندی و
-                                هزینه هر مرحله به‌صورت مکتوب ارائه می‌شود تا پیش
-                                از شروع، محدوده کار برای هر دو طرف روشن باشد.
-                            </p>
-                        </div>
-
-                        <div className="mkt-pricing-grid">
-                            {plans.map((plan) => (
-                                <article
-                                    className={
-                                        plan.popular
-                                            ? 'mkt-price-card featured'
-                                            : 'mkt-price-card'
-                                    }
-                                    key={plan.name}
-                                >
-                                    {plan.popular && (
-                                        <span className="mkt-price-badge">
-                                            پیشنهاد متداول
-                                        </span>
-                                    )}
-                                    <div className="mkt-price-head">
-                                        <h2>{plan.name}</h2>
-                                        <p>{plan.audience}</p>
-                                    </div>
-                                    <strong>{plan.price}</strong>
-                                    <span className="mkt-price-time">
-                                        {plan.time}
-                                    </span>
-                                    <ul>
-                                        {plan.features.map((feature) => (
-                                            <li key={feature}>{feature}</li>
-                                        ))}
-                                    </ul>
-                                    <Link
-                                        className={
-                                            plan.popular
-                                                ? 'btn primary'
-                                                : 'btn secondary'
-                                        }
-                                        href="/contact"
-                                    >
-                                        درخواست برآورد دقیق
-                                    </Link>
-                                </article>
-                            ))}
-                        </div>
-
-                        <div className="mkt-price-note">
-                            <b>درباره مبالغ اعلام‌شده</b>
-                            <p>
-                                مبالغ بالا قیمت پایه هستند و پس از مشخص‌شدن
-                                امکانات نهایی می‌شوند. هزینه دامنه، فضای
-                                میزبانی، سرویس پیامک، درگاه و سایر خدمات شخص
-                                ثالث جداگانه محاسبه خواهد شد.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section className="section pale mkt-shared-section">
-                    <div className="container">
-                        <div className="section-title">
-                            <span>در تمام پروژه‌ها</span>
-                            <h2>اصولی که بخشی از فرایند اجرای ماست</h2>
-                        </div>
-                        <div className="mkt-shared-grid">
-                            {shared.map(([title, text], index) => (
-                                <article key={title}>
-                                    <span>۰{index + 1}</span>
-                                    <h3>{title}</h3>
-                                    <p>{text}</p>
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                <section className="mkt-inline-cta">
-                    <div className="container">
-                        <div>
-                            <span>برای برآورد دقیق‌تر</span>
-                            <h2>نیازهای پروژه را با ما در میان بگذارید</h2>
-                            <p>
-                                پس از یک گفت‌وگوی کوتاه، پیشنهاد اجرایی متناسب
-                                با اولویت‌ها و بودجه شما آماده می‌کنیم.
-                            </p>
-                        </div>
-                        <Link className="btn light" href="/contact">
-                            شروع گفت‌وگو
+                        <p className="studio-kicker">تعرفه خدمات</p>
+                        <h1>هزینه طراحی سایت</h1>
+                        <p className="subpage-lead">
+                            امکانات و قیمت پایه بسته‌ها را مقایسه کنید. مبلغ دقیق پس از بررسی صفحات، قابلیت‌ها و محتوای پروژه مشخص می‌شود.
+                        </p>
+                        <Link className="studio-button studio-button-light" href="/contact">
+                            درخواست برآورد دقیق <span aria-hidden="true">←</span>
                         </Link>
                     </div>
+                </header>
+
+                <section className="container pricing-content" aria-labelledby="plan-heading">
+                    <h2 className="sr-only" id="plan-heading">مقایسه بسته‌های طراحی سایت</h2>
+                    <div className="pricing-plan-grid">
+                        {plans.map((plan) => (
+                            <article className={plan.popular ? 'pricing-card pricing-featured' : 'pricing-card'} key={plan.name}>
+                                <header>
+                                    <h3>{plan.name}</h3>
+                                    <p>{plan.audience}</p>
+                                </header>
+                                <div className="pricing-amount">
+                                    <strong>{plan.price}</strong>
+                                    <p>{plan.time}</p>
+                                </div>
+                                <ul>
+                                    {plan.features.map((feature) => (
+                                        <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>
+                                    ))}
+                                </ul>
+                                <Link
+                                    className={`studio-button ${plan.popular ? 'studio-button-primary' : 'studio-button-outline'}`}
+                                    href="/contact"
+                                    aria-label={`درخواست برآورد برای ${plan.name}`}
+                                >
+                                    درخواست برآورد <span aria-hidden="true">←</span>
+                                </Link>
+                            </article>
+                        ))}
+                    </div>
+                    <p className="pricing-note">
+                        هزینه دامنه، میزبانی و خدمات جانبی مانند پیامک و درگاه جداگانه محاسبه می‌شود.
+                    </p>
+                </section>
+
+                <section className="subpage-section pricing-benefits">
+                    <div className="container">
+                        <div className="subpage-heading"><h2>در هر پروژه چه دریافت می‌کنید؟</h2></div>
+                        <div className="pricing-benefits-grid">
+                            {shared.map(([title, text]) => (
+                                <article key={title}><h3>{title}</h3><p>{text}</p></article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="subpage-section">
+                    <div className="container pricing-questions">
+                        <div className="subpage-heading">
+                            <h2>سؤال‌های متداول درباره هزینه</h2>
+                            <Link className="subpage-link" href="/blog/ecommerce-website-cost-factors">
+                                راهنمای برآورد هزینه فروشگاه ←
+                            </Link>
+                        </div>
+                        <div className="studio-faq-list">
+                            {pricingFaqs.map(([question, answer]) => (
+                                <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="container subpage-cta">
+                    <div>
+                        <h2>برای پروژه خودتان قیمت بگیرید</h2>
+                        <p>نوع سایت و امکانات مدنظرتان را در فرم برآورد بنویسید.</p>
+                    </div>
+                    <Link className="studio-button studio-button-light" href="/contact">رفتن به فرم برآورد</Link>
                 </section>
             </main>
             <Footer />

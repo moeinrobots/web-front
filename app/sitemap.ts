@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl, indexable } from '../lib/seo';
-import { portfolio, posts as fallbackPosts } from './data';
-import { getCollection } from '../lib/api';
-import type { Post } from './blog/page';
+import { portfolio } from './data';
+import { getPublishedPosts } from '../lib/posts';
 import { servicePages } from './services/service-data';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!indexable) return [];
-    const posts = await getCollection<Post>('posts', fallbackPosts);
+    const posts = await getPublishedPosts();
     const routes = [
         '/',
         '/services',
@@ -25,7 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             url: absoluteUrl(`/portfolio/${item.slug}`),
         })),
         ...posts
-            .filter((p) => p.is_published !== false)
             .map((p) => ({
                 url: absoluteUrl(`/blog/${p.slug}`),
             })),

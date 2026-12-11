@@ -1,33 +1,33 @@
 import Link from 'next/link';
-import { Footer, Header, PageHero } from '../components';
+import { Footer, Header } from '../components';
+import { ProjectPreview } from '../portfolio/project-card';
+import { storefronts } from '../portfolio/storefronts';
 import { pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
-    'درباره ما',
-    'با رویکرد، شیوه همکاری و اصول تیم وب‌ساز در طراحی و توسعه وب‌سایت‌های حرفه‌ای آشنا شوید.',
+    'درباره وب‌ساز و روند طراحی سایت',
+    'با روند طراحی وب‌سایت در وب‌ساز آشنا شوید. نمونه‌کار واقعی ببینید و از جلسه شناخت تا تحویل و آموزش، مسیر همکاری را مرور کنید.',
     '/about',
 );
 
-const principles = [
+const project = storefronts.find(({ slug }) => slug === 'mehmandoost-office') ?? storefronts[0];
+
+const steps = [
     {
-        number: '۰۱',
-        title: 'شناخت پیش از طراحی',
-        text: 'کار را با شناخت کسب‌وکار، مخاطبان و هدف پروژه آغاز می‌کنیم. تصمیم‌های طراحی باید پاسخی روشن به یک نیاز واقعی باشند.',
+        title: 'شناخت کسب‌وکار',
+        text: 'مخاطبان، فرایندهای فعلی و اقدام‌هایی را که مشتری باید در سایت انجام دهد مشخص می‌کنیم.',
     },
     {
-        number: '۰۲',
-        title: 'شفافیت در همکاری',
-        text: 'محدوده کار، زمان‌بندی، مسئولیت‌ها و هزینه‌ها پیش از شروع مشخص می‌شوند و وضعیت هر مرحله قابل پیگیری است.',
+        title: 'پیشنهاد مکتوب',
+        text: 'قبل از شروع، محدوده کار، زمان‌بندی و هزینه‌ها را برای بررسی دریافت می‌کنید.',
     },
     {
-        number: '۰۳',
-        title: 'سادگی در تجربه کاربر',
-        text: 'ساختار و رابط را به‌گونه‌ای طراحی می‌کنیم که مخاطب بدون سردرگمی به اطلاعات یا اقدام موردنظر برسد.',
+        title: 'طراحی و اجرا',
+        text: 'طرح اولیه و مسیرهای اصلی را مرور می‌کنیم. بعد از دریافت بازخورد، توسعه و آزمایش را پیش می‌بریم.',
     },
     {
-        number: '۰۴',
-        title: 'کیفیت قابل نگهداری',
-        text: 'محصول نهایی باید سریع، امن و توسعه‌پذیر باشد و تیم شما بتواند محتوای روزمره را به‌سادگی مدیریت کند.',
+        title: 'تحویل و آموزش',
+        text: 'پس از بررسی نهایی، نحوه مدیریت محتوا را آموزش می‌دهیم و پشتیبانی مطابق توافق آغاز می‌شود.',
     },
 ];
 
@@ -35,133 +35,60 @@ export default function AboutPage() {
     return (
         <>
             <Header />
-            <main>
-                <PageHero
-                    kicker="درباره وب‌ساز"
-                    title="همکاری منظم برای ساخت یک وب‌سایت کارآمد"
-                    text="وب‌ساز یک تیم طراحی و توسعه است که به کسب‌وکارها کمک می‌کند حضور دیجیتال منسجم، قابل اعتماد و قابل توسعه‌ای داشته باشند."
-                />
-
-                <section className="section about-story">
-                    <div className="container about-story-grid">
-                        <div className="about-story-copy">
-                            <span className="eyebrow">
-                                نگاه ما به طراحی سایت
-                            </span>
-                            <h2>ظاهر خوب، تنها بخشی از یک پروژه موفق است</h2>
-                            <p>
-                                یک وب‌سایت حرفه‌ای باید در چند سطح درست عمل کند:
-                                پیام کسب‌وکار را روشن منتقل کند، مسیر استفاده
-                                ساده‌ای داشته باشد و از نظر فنی برای رشد آینده
-                                آماده باشد. به همین دلیل طراحی را جدا از محتوا،
-                                فناوری و اهداف تجاری نمی‌بینیم.
+            <main className="studio-subpage">
+                <section className="subpage-hero about-hero">
+                    <div className="container about-hero-grid">
+                        <div>
+                            <p className="studio-kicker">درباره وب‌ساز</p>
+                            <h1>طراحی سایت برای <em>کسب‌وکار شما</em></h1>
+                            <p className="subpage-lead">
+                                در وب‌ساز برای کسب‌وکارها سایت شرکتی و فروشگاه اینترنتی طراحی می‌کنیم.
+                                از ابتدا مشخص می‌کنیم مشتری از چه مسیری باید خدمات یا محصول شما را پیدا کند و
+                                چطور تماس بگیرد یا خرید کند.
                             </p>
-                            <p>
-                                در هر همکاری ابتدا مسئله را تعریف می‌کنیم، سپس
-                                ساختار و اولویت‌ها را مشخص می‌کنیم و بعد به سراغ
-                                طراحی و اجرا می‌رویم. این ترتیب باعث می‌شود
-                                تصمیم‌ها بر پایه نیاز پروژه باشند، نه سلیقه
-                                لحظه‌ای یا الگوهای آماده.
-                            </p>
-                            <Link className="text-link" href="/contact">
-                                درباره پروژه خودتان با ما گفت‌وگو کنید ←
+                            <Link className="studio-button studio-button-primary" href="/portfolio">
+                                نمونه‌کارهای وب‌ساز <span aria-hidden="true">←</span>
                             </Link>
                         </div>
-                        <div className="about-manifesto">
-                            <span>رویکرد ما</span>
-                            <blockquote>
-                                «وب‌سایت زمانی ارزشمند است که کار مخاطب را
-                                ساده‌تر و تصمیم‌گیری او را روشن‌تر کند.»
-                            </blockquote>
-                            <div>
-                                <b>هدف مشخص</b>
-                                <i></i>
-                                <b>طراحی سنجیده</b>
-                                <i></i>
-                                <b>اجرای پایدار</b>
-                            </div>
-                        </div>
+                        <figure className="studio-hero-media">
+                            <ProjectPreview item={project} sizes="(max-width: 760px) 90vw, 45vw" priority />
+                            <figcaption>
+                                <span>نمونه‌کار <strong>{project.title}</strong></span>
+                                <a href={project.website_url} target="_blank" rel="noreferrer">
+                                    مشاهده سایت <span aria-hidden="true">↗</span>
+                                </a>
+                            </figcaption>
+                        </figure>
                     </div>
                 </section>
 
-                <section className="section pale about-principles">
-                    <div className="container">
-                        <div className="section-title">
-                            <span>اصول همکاری</span>
-                            <h2>معیارهایی که کیفیت کار را تعریف می‌کنند</h2>
-                            <p>
-                                این اصول در تمام مراحل، از جلسه نخست تا تحویل و
-                                پشتیبانی، مبنای تصمیم‌گیری ما هستند.
-                            </p>
+                <section className="subpage-section">
+                    <div className="container about-process">
+                        <div className="subpage-heading">
+                            <p className="studio-kicker">مسیر همکاری</p>
+                            <h2>از بررسی پروژه تا تحویل سایت</h2>
+                            <p>در هر مرحله می‌دانید چه خروجی‌ای دریافت می‌کنید و چه زمانی می‌توانید آن را بررسی کنید.</p>
+                            <Link className="subpage-link" href="/pricing">تعرفه و امکانات بسته‌ها ←</Link>
                         </div>
-                        <div className="about-principles-grid">
-                            {principles.map((item) => (
-                                <article key={item.number}>
-                                    <span>{item.number}</span>
-                                    <h3>{item.title}</h3>
-                                    <p>{item.text}</p>
-                                </article>
+                        <ol className="about-steps">
+                            {steps.map(({ title, text }, index) => (
+                                <li key={title}>
+                                    <span className="studio-step-number" aria-hidden="true">
+                                        {(index + 1).toLocaleString('fa-IR')}
+                                    </span>
+                                    <div><h3>{title}</h3><p>{text}</p></div>
+                                </li>
                             ))}
-                        </div>
+                        </ol>
                     </div>
                 </section>
 
-                <section className="section about-working">
-                    <div className="container about-working-grid">
-                        <div>
-                            <span className="eyebrow">شیوه کار</span>
-                            <h2>شما در جریان تصمیم‌ها و پیشرفت پروژه هستید</h2>
-                            <p>
-                                پروژه به مراحل کوتاه و مشخص تقسیم می‌شود. در
-                                پایان هر مرحله خروجی قابل بررسی ارائه می‌کنیم و
-                                پس از دریافت بازخورد، وارد مرحله بعد می‌شویم.
-                            </p>
-                        </div>
-                        <div className="about-working-list">
-                            <article>
-                                <b>جلسه تحلیل</b>
-                                <p>
-                                    اهداف، مخاطبان، محتوا و امکانات موردنیاز را
-                                    بررسی می‌کنیم.
-                                </p>
-                            </article>
-                            <article>
-                                <b>پیشنهاد اجرایی</b>
-                                <p>
-                                    محدوده کار، زمان‌بندی و هزینه هر بخش به‌صورت
-                                    مکتوب ارائه می‌شود.
-                                </p>
-                            </article>
-                            <article>
-                                <b>طراحی و توسعه مرحله‌ای</b>
-                                <p>
-                                    خروجی‌ها در نقاط مشخص ارائه می‌شوند تا فرصت
-                                    بررسی و اصلاح وجود داشته باشد.
-                                </p>
-                            </article>
-                            <article>
-                                <b>تحویل و همراهی</b>
-                                <p>
-                                    پس از آزمون نهایی، آموزش مدیریت سایت و دوره
-                                    پشتیبانی آغاز می‌شود.
-                                </p>
-                            </article>
-                        </div>
+                <section className="container subpage-cta">
+                    <div>
+                        <h2>چه سایتی برای کسب‌وکارتان مناسب است؟</h2>
+                        <p>درباره مشتری‌ها، خدمات و اولویت‌های پروژه‌تان برایمان بنویسید.</p>
                     </div>
-                </section>
-
-                <section className="about-commitment">
-                    <div className="container">
-                        <div>
-                            <span>تعهد ما در هر پروژه</span>
-                            <h2>
-                                ارتباط روشن، تصمیم‌های مستند و خروجی قابل اتکا
-                            </h2>
-                        </div>
-                        <Link className="btn light" href="/contact">
-                            شروع همکاری
-                        </Link>
-                    </div>
+                    <Link className="studio-button studio-button-light" href="/contact">درخواست مشاوره و برآورد</Link>
                 </section>
             </main>
             <Footer />

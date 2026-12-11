@@ -1,12 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Footer, Header, PageHero } from '../components';
-import { posts as fallbackPosts } from '../data';
-import { getCollection } from '../../lib/api';
+import { Footer, Header } from '../components';
+import { formatPostDate, getPublishedPosts, postReadingTime, type Post } from '../../lib/posts';
 import { pageMetadata } from '../../lib/seo';
 
 const blogMetadata = pageMetadata(
-    'مجله وب‌ساز',
-    'مقاله‌های کاربردی درباره طراحی سایت، تجربه کاربری، سئو و مدیریت پروژه‌های دیجیتال.',
+    'مجله طراحی سایت و فروشگاه اینترنتی',
+    'راهنمای راه‌اندازی فروشگاه اینترنتی، برآورد هزینه طراحی سایت و آماده‌کردن محتوای سایت شرکتی را در مجله وب‌ساز بخوانید.',
     '/blog',
 );
 
@@ -17,127 +17,61 @@ export const metadata = {
         types: { 'application/rss+xml': '/feed' },
     },
 };
-export type Post = {
-    slug: string;
-    title: string;
-    excerpt: string;
-    content: string;
-    category: string;
-    cover_url?: string | null;
-    published_at?: string | null;
-    is_published?: boolean;
-};
 
-function date(value?: string | null) {
-    return value
-        ? new Date(value).toLocaleDateString('fa-IR', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-          })
-        : '';
+function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
+    const Heading = featured ? 'h2' : 'h3';
+    const date = formatPostDate(post.published_at);
+    const href = `/blog/${post.slug}`;
+
+    return (
+        <article className={featured ? 'journal-card journal-featured' : 'journal-card'}>
+            <div className="journal-cover" aria-hidden="true">
+                {post.cover_url
+                    ? <div className="journal-screenshot">
+                          <Image
+                              src={post.cover_url}
+                              alt=""
+                              fill
+                              unoptimized={!post.cover_url.startsWith('/')}
+                              sizes={featured ? '(max-width: 740px) 85vw, 42vw' : '(max-width: 740px) 80vw, 27vw'}
+                              preload={featured}
+                          />
+                      </div>
+                    : <div className="journal-letter">وب<span>‌ساز</span></div>}
+            </div>
+            <div className="journal-card-body">
+                <p className="journal-category">{post.category}</p>
+                <Heading><Link href={href}>{post.title}</Link></Heading>
+                <p className="journal-excerpt">{post.excerpt}</p>
+                <div className="journal-card-footer">
+                    <span>{date && <time dateTime={post.published_at ?? undefined}>{date} · </time>}{postReadingTime(post.content)}</span>
+                    <span className="journal-arrow" aria-hidden="true">←</span>
+                </div>
+            </div>
+        </article>
+    );
 }
 
 export default async function BlogPage() {
-    const posts = await getCollection<Post>('posts', fallbackPosts);
-    const [featured, ...rest] = posts;
+    const [featured, ...posts] = await getPublishedPosts();
+
     return (
         <>
             <Header />
-            <main>
-                <PageHero
-                    kicker="مجله وب‌ساز"
-                    title="مطالبی برای تصمیم‌های دقیق‌تر در فضای دیجیتال"
-                    text="تجربه‌های اجرایی و راهنماهای روشن درباره طراحی سایت، تجربه کاربری، سئو و مدیریت بهتر پروژه‌های وب."
-                />
-                <section className="section editorial-blog">
+            <main className="studio-subpage journal-page">
+                <header className="subpage-hero journal-hero">
                     <div className="container">
-                        {featured && (
-                            <article className="featured-post">
-                                <div className="featured-post-cover">
-                                    <span>{featured.category}</span>
-                                    <div>
-                                        <i></i>
-                                        <i></i>
-                                        <i></i>
-                                    </div>
-                                </div>
-                                <div className="featured-post-copy">
-                                    <span className="post-category">
-                                        مطلب منتخب · {featured.category}
-                                    </span>
-                                    <h2>
-                                        <Link href={`/blog/${featured.slug}`}>
-                                            {featured.title}
-                                        </Link>
-                                    </h2>
-                                    <p>{featured.excerpt}</p>
-                                    <div>
-                                        <small>
-                                            {date(featured.published_at)}
-                                        </small>
-                                        <Link href={`/blog/${featured.slug}`}>
-                                            مطالعه مقاله <b>←</b>
-                                        </Link>
-                                    </div>
-                                </div>
-                            </article>
-                        )}
-                        <div className="editorial-heading">
-                            <div>
-                                <span className="eyebrow">تازه‌ترین مطالب</span>
-                                <h2>یادداشت‌ها و راهنماهای کاربردی</h2>
-                            </div>
-                            <p>
-                                محتواها بر اساس پرسش‌های رایج مشتریان و تجربه
-                                پروژه‌های واقعی نوشته می‌شوند.
-                            </p>
-                        </div>
-                        <div className="editorial-grid">
-                            {rest.map((post, index) => (
-                                <article
-                                    className={`editorial-card editorial-tone-${(index % 3) + 1}`}
-                                    key={post.slug}
-                                >
-                                    <Link
-                                        className="editorial-cover"
-                                        href={`/blog/${post.slug}`}
-                                    >
-                                        <span>{post.category}</span>
-                                        <div>
-                                            <i></i>
-                                            <i></i>
-                                            <i></i>
-                                            <b></b>
-                                        </div>
-                                    </Link>
-                                    <div className="editorial-card-body">
-                                        <small>{date(post.published_at)}</small>
-                                        <h2>
-                                            <Link href={`/blog/${post.slug}`}>
-                                                {post.title}
-                                            </Link>
-                                        </h2>
-                                        <p>{post.excerpt}</p>
-                                        <Link
-                                            className="editorial-link"
-                                            href={`/blog/${post.slug}`}
-                                        >
-                                            ادامه مطلب <b>←</b>
-                                        </Link>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                        {!posts.length && (
-                            <div className="blog-empty">
-                                <h2>هنوز مطلبی منتشر نشده است</h2>
-                                <p>
-                                    نوشته‌های تازه به‌زودی در این بخش منتشر
-                                    می‌شوند.
-                                </p>
-                            </div>
-                        )}
+                        <h1>مجله وب‌ساز</h1>
+                        <p className="subpage-lead">
+                            راهنماهای عملی برای سفارش طراحی سایت، راه‌اندازی فروشگاه اینترنتی و مدیریت محتوای سایت.
+                        </p>
+                    </div>
+                </header>
+                <section className="container journal-content" aria-labelledby="latest-posts">
+                    {featured && <PostCard post={featured} featured />}
+                    <h2 id="latest-posts">مقاله‌های مجله</h2>
+                    <div className="journal-grid">
+                        {posts.map((post) => <PostCard key={post.slug} post={post} />)}
                     </div>
                 </section>
             </main>

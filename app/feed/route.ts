@@ -1,8 +1,6 @@
-import { getCollection } from '../../lib/api';
+import { getPublishedPosts } from '../../lib/posts';
 import { siteName } from '../../lib/brand';
 import { absoluteUrl } from '../../lib/seo';
-import { posts as fallbackPosts } from '../data';
-import type { Post } from '../blog/page';
 
 const xmlEntities: Record<string, string> = {
     '&': '&amp;',
@@ -19,8 +17,8 @@ function escapeXml(text: string) {
 export async function GET() {
     const url = absoluteUrl('/blog');
     const self = absoluteUrl('/feed');
-    const posts = await getCollection<Post>('posts', fallbackPosts);
-    const items = posts.filter((post) => post.is_published !== false).map((post) => {
+    const posts = await getPublishedPosts();
+    const items = posts.map((post) => {
         const link = escapeXml(absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`));
         const published = post.published_at ? new Date(post.published_at) : null;
         const date = published && Number.isFinite(published.getTime())

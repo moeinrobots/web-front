@@ -1,15 +1,14 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Footer, Header } from '../../components';
-import { posts } from '../../data';
-import { getItemOrNull } from '../../../lib/api';
-import type { Post } from '../page';
+import { formatPostDate, getPublishedPost, postReadingTime, staticPostSlugs } from '../../../lib/posts';
 import { siteName } from '../../../lib/brand';
 import { absoluteUrl, articleMetadata, jsonLd, logoSchema, organizationId, shareImagePath } from '../../../lib/seo';
 
 export async function generateStaticParams() {
-    return posts.map((post) => ({ post: post.slug }));
+    return Array.from(staticPostSlugs, (post) => ({ post }));
 }
 export async function generateMetadata({
     params,
@@ -17,8 +16,7 @@ export async function generateMetadata({
     params: Promise<{ post: string }>;
 }): Promise<Metadata> {
     const { post } = await params;
-    const fallback = posts.find((item) => item.slug === post);
-    const item = await getItemOrNull<Post>('posts', post, fallback);
+    const item = await getPublishedPost(post);
     return item
         ? articleMetadata(
               item.title,
@@ -36,9 +34,15 @@ export default async function PostPage({
     params: Promise<{ post: string }>;
 }) {
     const { post } = await params;
-    const fallback = posts.find((item) => item.slug === post);
-    const item = await getItemOrNull<Post>('posts', post, fallback);
+    const item = await getPublishedPost(post);
     if (!item) notFound();
+
+    const date = formatPostDate(item.published_at);
+    const related = {
+        'online-store-launch-checklist': { href: '/services/ecommerce-website', label: 'خدمات طراحی فروشگاه' },
+        'ecommerce-website-cost-factors': { href: '/pricing', label: 'تعرفه طراحی سایت' },
+        'corporate-website-content-plan': { href: '/services/corporate-website', label: 'خدمات طراحی سایت شرکتی' },
+    }[post] ?? { href: '/services', label: 'خدمات طراحی سایت' };
     const url = absoluteUrl(`/blog/${post}`);
     const schema = {
         '@context': 'https://schema.org',
@@ -77,46 +81,51 @@ export default async function PostPage({
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
             />
-            <main className="article-page">
-                <header className="article-head">
-                    <div className="container">
-                        <div className="article-crumb">
-                            <Link href="/">خانه</Link>
-                            <span>•</span>
-                            <Link href="/blog">مجله</Link>
-                            <span>•</span>
-                            <b>{item.category}</b>
-                        </div>
-                        <span className="post-category">{item.category}</span>
+            <main className="studio-subpage journal-article">
+                <header className="subpage-hero article-hero">
+                    <div className="container article-column">
+                        <nav className="article-breadcrumb" aria-label="مسیر صفحه">
+                            <Link href="/">خانه</Link><span aria-hidden="true">/</span>
+                            <Link href="/blog">مجله وب‌ساز</Link>
+                        </nav>
+                        <p className="studio-kicker">{item.category}</p>
                         <h1>{item.title}</h1>
-                        <p>{item.excerpt}</p>
-                        <small>
-                            {item.published_at &&
-                                new Date(item.published_at).toLocaleDateString(
-                                    'fa-IR',
-                                    {
-                                        year: 'numeric',
-                                        month: 'long',
-                                        day: 'numeric',
-                                    },
-                                )}
-                        </small>
+                        <p className="subpage-lead">{item.excerpt}</p>
+                        <div className="article-meta">
+                            <b>وب‌ساز</b>
+                            {date && <time dateTime={item.published_at ?? undefined}>{date}</time>}
+                            <span>{postReadingTime(item.content)}</span>
+                        </div>
                     </div>
                 </header>
-                <article className="article-content container">
-                    {item.content
-                        .split(/\n\n+/)
-                        .filter(Boolean)
-                        .map((paragraph, index) => (
-                            <p key={index}>{paragraph}</p>
-                        ))}
-                    <div className="article-end">
-                        <b>
-                            برای اجرای این موضوع در پروژه خودتان نیاز به مشورت
-                            دارید؟
-                        </b>
-                        <Link href="/contact">گفت‌وگو با تیم وب‌ساز ←</Link>
-                    </div>
+                <article className="container article-column article-prose">
+                    {item.cover_url && (
+                        <figure className="article-cover">
+                            <Image
+                                src={item.cover_url}
+                                alt=""
+                                fill
+                                unoptimized={!item.cover_url.startsWith('/')}
+                                sizes="(max-width: 760px) 90vw, 710px"
+                            />
+                        </figure>
+                    )}
+                    {item.content.trim().split(/\r?\n\s*\r?\n/).map((block, index) => {
+                        if (block.startsWith('## ')) return <h2 key={index}>{block.slice(3)}</h2>;
+                        const lines = block.split(/\r?\n/);
+                        if (lines.every((line) => line.startsWith('- '))) {
+                            return <ul key={index}>{lines.map((line, listIndex) => <li key={listIndex}>{line.slice(2)}</li>)}</ul>;
+                        }
+                        return <p key={index}>{block}</p>;
+                    })}
+                    <aside className="article-cta">
+                        <h2>برای اجرای پروژه آماده‌اید؟</h2>
+                        <div className="studio-buttons">
+                            <Link className="studio-button studio-button-primary" href="/contact">درخواست مشاوره و برآورد</Link>
+                            <Link className="studio-button studio-button-outline" href={related.href}>{related.label}</Link>
+                        </div>
+                    </aside>
+                    <Link className="subpage-link" href="/blog">بازگشت به مجله وب‌ساز ←</Link>
                 </article>
             </main>
             <Footer />
