@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import { logoPath, telegramUrl } from '../lib/brand';
 
@@ -61,6 +62,26 @@ export function Header() {
     }, [menuOpen]);
     return (
         <header className="header site-header">
+            <Script id="goftino-loader" strategy="afterInteractive">
+                {`
+                    (() => {
+                        const widgetId = 'k8N3Hy';
+                        const widgetUrl = new URL('https://www.goftino.com/widget/' + widgetId);
+
+                        try {
+                            const session = localStorage.getItem('goftino_' + widgetId);
+                            if (session) widgetUrl.searchParams.set('o', session);
+                        } catch {
+                            // The widget can still load when browser storage is blocked.
+                        }
+
+                        const script = document.createElement('script');
+                        script.async = true;
+                        script.src = widgetUrl.href;
+                        document.head.appendChild(script);
+                    })();
+                `}
+            </Script>
             <div className="container nav site-nav-wrap">
                 <Link className="brand site-brand" href="/">
                     <BrandFavicon />
