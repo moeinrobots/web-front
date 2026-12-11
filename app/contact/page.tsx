@@ -1,10 +1,11 @@
 import { ContactForm } from '../contact-form';
 import { ContactCall, Footer, Header } from '../components';
 import { pageMetadata } from '../../lib/seo';
+import { telegramHandle, telegramUrl } from '../../lib/brand';
 
 export const metadata = pageMetadata(
-    'تماس با ما',
-    'برای بررسی پروژه طراحی سایت، بازطراحی، فروشگاه اینترنتی یا خدمات سئو با تیم وب‌ساز در ارتباط باشید.',
+    'مشاوره و برآورد هزینه طراحی سایت',
+    'برای طراحی فروشگاه اینترنتی یا سایت شرکتی درخواست مشاوره رایگان ثبت کنید یا از طریق تماس و تلگرام با وب‌ساز در ارتباط باشید.',
     '/contact',
 );
 
@@ -49,14 +50,14 @@ export default function ContactPage() {
                             </a>
                             <a
                                 className="mkt-contact-method"
-                                href="https://t.me/WEBSAZ_ADMIN"
+                                href={telegramUrl}
                                 target="_blank"
                                 rel="noreferrer"
                             >
                                 <i>➤</i>
                                 <span>
-                                    <small>پیام‌رسان</small>
-                                    <b>تلگرام</b>
+                                    <small>پشتیبانی تلگرام</small>
+                                    <b dir="ltr">@{telegramHandle}</b>
                                 </span>
                             </a>
                             <div className="mkt-contact-method">

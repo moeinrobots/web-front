@@ -4,11 +4,19 @@ import { posts as fallbackPosts } from '../data';
 import { getCollection } from '../../lib/api';
 import { pageMetadata } from '../../lib/seo';
 
-export const metadata = pageMetadata(
+const blogMetadata = pageMetadata(
     'مجله وب‌ساز',
     'مقاله‌های کاربردی درباره طراحی سایت، تجربه کاربری، سئو و مدیریت پروژه‌های دیجیتال.',
     '/blog',
 );
+
+export const metadata = {
+    ...blogMetadata,
+    alternates: {
+        ...blogMetadata.alternates,
+        types: { 'application/rss+xml': '/feed' },
+    },
+};
 export type Post = {
     slug: string;
     title: string;

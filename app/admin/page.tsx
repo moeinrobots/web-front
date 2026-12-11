@@ -2,11 +2,14 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { logoPath } from '../../lib/brand';
 
 const BrandFavicon = () => (
     <img
         className="brand-favicon"
-        src="/favicon.svg"
+        src={logoPath}
+        width={34}
+        height={34}
         alt=""
         aria-hidden="true"
     />

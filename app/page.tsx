@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ContactCall, Footer, Header } from './components';
 import { faqs, portfolio, services } from './data';
 import { getCollection } from '../lib/api';
-import { absoluteUrl, jsonLd } from '../lib/seo';
+import { siteName, telegramUrl } from '../lib/brand';
+import { absoluteUrl, defaultDescription, jsonLd, logoSchema, organizationId } from '../lib/seo';
 import { ProjectCard, ProjectPreview } from './portfolio/project-card';
 import { storefronts } from './portfolio/storefronts';
 
@@ -47,18 +48,26 @@ export default async function Home() {
         '@context': 'https://schema.org',
         '@graph': [
             {
-                '@type': 'ProfessionalService',
-                '@id': absoluteUrl('/') + '#organization',
-                name: 'وب‌ساز',
+                '@type': 'Organization',
+                '@id': organizationId,
+                name: siteName,
                 url: absoluteUrl('/'),
-                logo: absoluteUrl('/favicon.svg'),
-                description: 'طراحی و توسعهٔ فروشگاه اینترنتی و وب‌سایت شرکتی.',
+                logo: logoSchema,
+                description: defaultDescription,
+                contactPoint: {
+                    '@type': 'ContactPoint',
+                    contactType: 'customer support',
+                    availableLanguage: 'fa',
+                    url: telegramUrl,
+                },
             },
             {
                 '@type': 'WebSite',
                 '@id': absoluteUrl('/') + '#website',
-                name: 'وب‌ساز',
+                name: siteName,
                 url: absoluteUrl('/'),
+                inLanguage: 'fa-IR',
+                publisher: { '@id': organizationId },
             },
         ],
     };

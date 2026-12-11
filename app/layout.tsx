@@ -10,41 +10,17 @@ import './content-pages.css';
 import './portfolio-images.css';
 import './studio.css';
 import './admin.css';
-import { absoluteUrl, defaultDescription, siteName } from '../lib/seo';
+import { logoPath, logoSize, siteName } from '../lib/brand';
+import { defaultDescription, homeTitle, pageMetadata, siteUrl } from '../lib/seo';
+
 export const metadata: Metadata = {
-    metadataBase: new URL(
-        `${process.env.NEXT_PUBLIC_SITE_URL || 'https://websaz.site'}/`,
-    ),
+    ...pageMetadata(`${homeTitle} | ${siteName}`, defaultDescription, '/'),
+    metadataBase: new URL(siteUrl),
     title: {
-        default: 'طراحی سایت حرفه‌ای برای رشد کسب‌وکار | وب‌ساز',
-        template: '%s | وب‌ساز',
+        default: `${homeTitle} | ${siteName}`,
+        template: `%s | ${siteName}`,
     },
-    description: defaultDescription,
-    alternates: { canonical: absoluteUrl('/') },
-    robots: { index: true, follow: true },
-    icons: { icon: '/favicon.svg' },
-    openGraph: {
-        siteName,
-        title: 'طراحی سایت حرفه‌ای برای رشد کسب‌وکار | وب‌ساز',
-        description: defaultDescription,
-        url: absoluteUrl('/'),
-        images: [
-            {
-                url: absoluteUrl('/og.png'),
-                width: 1672,
-                height: 941,
-                alt: 'وب‌ساز؛ طراحی سایت حرفه‌ای',
-            },
-        ],
-        locale: 'fa_IR',
-        type: 'website',
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'طراحی سایت حرفه‌ای برای رشد کسب‌وکار | وب‌ساز',
-        description: defaultDescription,
-        images: [absoluteUrl('/og.png')],
-    },
+    icons: { icon: { url: logoPath, type: 'image/png', sizes: `${logoSize}x${logoSize}` } },
 };
 export default function RootLayout({
     children,

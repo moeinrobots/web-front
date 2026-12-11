@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { logoPath, telegramUrl } from '../lib/brand';
 
 const navigation = [
     ['/', 'صفحه اصلی'],
@@ -17,7 +18,9 @@ const navigation = [
 const BrandFavicon = () => (
     <img
         className="brand-favicon"
-        src="/favicon.svg"
+        src={logoPath}
+        width={34}
+        height={34}
         alt=""
         aria-hidden="true"
     />
@@ -129,7 +132,7 @@ export function Header() {
                         </Link>
                         <ContactCall label="تماس جهت مشاوره" />
                         <a
-                            href="https://t.me/WEBSAZ_ADMIN"
+                            href={telegramUrl}
                             target="_blank"
                             rel="noreferrer"
                         >
@@ -181,7 +184,7 @@ export function Footer() {
                     <b>ارتباط با ما</b>
                     <ContactCall label="تماس جهت مشاوره" />
                     <a
-                        href="https://t.me/WEBSAZ_ADMIN"
+                        href={telegramUrl}
                         target="_blank"
                         rel="noreferrer"
                     >

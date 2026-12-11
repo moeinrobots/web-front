@@ -5,7 +5,8 @@ import { Footer, Header } from '../../components';
 import { posts } from '../../data';
 import { getItemOrNull } from '../../../lib/api';
 import type { Post } from '../page';
-import { absoluteUrl, articleMetadata, jsonLd } from '../../../lib/seo';
+import { siteName } from '../../../lib/brand';
+import { absoluteUrl, articleMetadata, jsonLd, logoSchema, organizationId, shareImagePath } from '../../../lib/seo';
 
 export async function generateStaticParams() {
     return posts.map((post) => ({ post: post.slug }));
@@ -24,7 +25,7 @@ export async function generateMetadata({
               item.excerpt,
               `/blog/${post}`,
               item.published_at,
-              item.cover_url || '/og.png',
+              item.cover_url || shareImagePath,
           )
         : { robots: { index: false, follow: false } };
 }
@@ -48,12 +49,15 @@ export default async function PostPage({
                 description: item.excerpt,
                 datePublished: item.published_at || undefined,
                 mainEntityOfPage: url,
-                image: absoluteUrl(item.cover_url || '/og.png'),
-                author: { '@type': 'Organization', name: 'وب‌ساز', url: absoluteUrl('/') },
+                image: absoluteUrl(item.cover_url || shareImagePath),
+                inLanguage: 'fa-IR',
+                author: { '@type': 'Organization', name: siteName, url: absoluteUrl('/') },
                 publisher: {
                     '@type': 'Organization',
-                    name: 'وب‌ساز',
-                    logo: { '@type': 'ImageObject', url: absoluteUrl('/favicon.svg') },
+                    '@id': organizationId,
+                    name: siteName,
+                    url: absoluteUrl('/'),
+                    logo: logoSchema,
                 },
             },
             {

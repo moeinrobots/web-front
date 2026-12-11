@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Footer, Header, PageHero } from '../../components';
-import { absoluteUrl, jsonLd, pageMetadata } from '../../../lib/seo';
+import { ProjectCard } from '../../portfolio/project-card';
+import { storefronts } from '../../portfolio/storefronts';
+import { siteName } from '../../../lib/brand';
+import { absoluteUrl, jsonLd, organizationId, pageMetadata } from '../../../lib/seo';
 import { servicePages, type ServiceSlug } from '../service-data';
 export function generateStaticParams() {
     return Object.keys(servicePages).map((service) => ({ service }));
@@ -15,6 +18,37 @@ const related: Record<ServiceSlug, ServiceSlug[]> = {
     wordpress: ['corporate-website', 'seo'],
     seo: ['corporate-website', 'ecommerce-website'],
 };
+
+const buyingQuestions: Partial<Record<ServiceSlug, { question: string; answer: string }[]>> = {
+    'ecommerce-website': [
+        {
+            question: 'هزینه طراحی سایت فروشگاهی به چه چیزهایی بستگی دارد؟',
+            answer: 'تعداد و تنوع محصولات، روش ارسال، نوع پرداخت و اتصال به ابزارهای موجود مثل انبار یا حسابداری روی برآورد اثر دارند. اگر این موارد را در فرم بنویسید، برآورد دقیق‌تری می‌گیرید.',
+        },
+        {
+            question: 'برای شروع ساخت فروشگاه اینترنتی چه چیزهایی آماده کنم؟',
+            answer: 'چند نمونه محصول با عکس، توضیحات، قیمت و دسته‌بندی آماده کنید. اگر فروش حضوری یا اینترنتی دارید، روش فعلی ثبت سفارش و ارسال را هم توضیح دهید.',
+        },
+        {
+            question: 'بعد از تحویل، خودم می‌توانم قیمت و موجودی را تغییر دهم؟',
+            answer: 'مدیریت محصول، قیمت و موجودی از پنل فروشگاه انجام می‌شود. در زمان تحویل، کار با بخش‌های موردنیاز را آموزش می‌دهیم.',
+        },
+    ],
+    'corporate-website': [
+        {
+            question: 'یک سایت شرکتی برای شروع به چه صفحه‌هایی نیاز دارد؟',
+            answer: 'معمولاً صفحه اصلی، معرفی شرکت، صفحات مجزای خدمات و صفحه تماس لازم‌اند. اگر پروژه‌های قابل انتشار دارید، بخش نمونه‌کار کمک می‌کند مشتری تجربه شما را بررسی کند.',
+        },
+        {
+            question: 'هزینه طراحی سایت شرکتی چگونه برآورد می‌شود؟',
+            answer: 'تعداد صفحات و خدمات، آمادگی محتوا، زبان‌های موردنیاز و امکاناتی مثل فرم‌های پیشرفته روی قیمت اثر می‌گذارند. تعرفه‌های پایه در صفحه هزینه طراحی سایت در دسترس‌اند.',
+        },
+    ],
+};
+
+const commerceExamples = storefronts.filter(({ slug }) =>
+    ['goliranin', 'mehmandoost-office'].includes(slug),
+);
 export async function generateMetadata({
     params,
 }: {
@@ -35,6 +69,7 @@ export default async function ServicePage({
     const slug = service as ServiceSlug;
     const item = servicePages[slug];
     if (!item) notFound();
+    const questions = buyingQuestions[slug];
     const url = absoluteUrl(`/services/${service}`);
     const schema = {
         '@context': 'https://schema.org',
@@ -45,8 +80,9 @@ export default async function ServicePage({
                 description: item.description,
                 url,
                 provider: {
-                    '@type': 'ProfessionalService',
-                    name: 'وب‌ساز',
+                    '@type': 'Organization',
+                    '@id': organizationId,
+                    name: siteName,
                     url: absoluteUrl('/'),
                 },
             },
@@ -121,6 +157,39 @@ export default async function ServicePage({
                         </article>
                     </div>
                 </section>
+                {slug === 'ecommerce-website' && (
+                    <section className="container studio-section" aria-labelledby="commerce-examples-title">
+                        <div className="studio-section-heading">
+                            <h2 id="commerce-examples-title">نمونه سایت‌های فروشگاهی اجراشده</h2>
+                            <Link className="studio-text-link" href="/portfolio">همه نمونه‌کارها ←</Link>
+                        </div>
+                        <div className="showcase-grid gallery-grid">
+                            {commerceExamples.map((project) => (
+                                <ProjectCard key={project.slug} item={project} heading="h3" />
+                            ))}
+                        </div>
+                    </section>
+                )}
+                {questions && (
+                    <section className="studio-section studio-faq" aria-labelledby="service-buying-title">
+                        <div className="container studio-faq-grid">
+                            <div className="studio-section-heading">
+                                <div>
+                                    <h2 id="service-buying-title">پیش از سفارش طراحی سایت</h2>
+                                    <Link className="studio-text-link" href="/pricing">هزینه و تعرفه طراحی سایت ←</Link>
+                                </div>
+                            </div>
+                            <div className="studio-faq-list">
+                                {questions.map(({ question, answer }) => (
+                                    <details key={question}>
+                                        <summary>{question}</summary>
+                                        <p>{answer}</p>
+                                    </details>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                )}
                 <section className="section pale">
                     <div className="container">
                         <h2>فرایند اجرای پروژه</h2>

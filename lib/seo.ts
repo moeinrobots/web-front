@@ -1,16 +1,26 @@
 import type { Metadata } from 'next';
+import { logoPath, logoSize, siteName } from './brand';
+
 export const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://websaz.site'
-).replace(/\/$/, '');
-export const siteName = 'وب‌ساز';
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://websaz.site'
+).replace(/\/+$/, '');
+export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی';
 export const defaultDescription =
-    'طراحی و توسعه وب‌سایت‌های حرفه‌ای، سریع و هدفمند برای رشد واقعی کسب‌وکارها.';
+    'طراحی سایت فروشگاهی و شرکتی با پنل مدیریت و آموزش تحویل. نمونه‌کارهای واقعی وب‌ساز را ببینید و برای پروژه‌تان برآورد رایگان بگیرید.';
+export const shareImagePath = '/websaz-share.jpg';
+export const indexable = process.env.VERCEL_ENV !== 'preview';
+
 export function absoluteUrl(path = '/') {
-    return new URL(
-        path.startsWith('/') ? path : `/${path}`,
-        `${siteUrl}/`,
-    ).toString();
+    return new URL(path, `${siteUrl}/`).toString();
 }
+
+export const organizationId = `${absoluteUrl('/')}#organization`;
+export const logoSchema = {
+    '@type': 'ImageObject',
+    url: absoluteUrl(logoPath),
+    width: logoSize,
+    height: logoSize,
+};
 export function jsonLd(data: unknown) {
     return JSON.stringify(data).replace(/</g, '\\u003c');
 }
@@ -24,7 +34,7 @@ export function pageMetadata(
     title: string,
     description: string,
     path: string,
-    image = '/og.png',
+    image = shareImagePath,
 ): Metadata {
     const url = absoluteUrl(path);
     const seoTitle = concise(title, 58);
@@ -33,7 +43,7 @@ export function pageMetadata(
         title: seoTitle,
         description: seoDescription,
         alternates: { canonical: url },
-        robots: { index: true, follow: true },
+        robots: { index: indexable, follow: indexable },
         openGraph: {
             title: seoTitle,
             description: seoDescription,
@@ -44,8 +54,8 @@ export function pageMetadata(
             images: [
                 {
                     url: absoluteUrl(image),
-                    width: image === '/og.png' ? 1672 : undefined,
-                    height: image === '/og.png' ? 941 : undefined,
+                    width: image === shareImagePath ? 1200 : undefined,
+                    height: image === shareImagePath ? 630 : undefined,
                     alt: seoTitle,
                 },
             ],
@@ -63,7 +73,7 @@ export function articleMetadata(
     description: string,
     path: string,
     publishedTime?: string | null,
-    image = '/og.png',
+    image = shareImagePath,
 ): Metadata {
     const metadata = pageMetadata(title, description, path, image);
     return {
