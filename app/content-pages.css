@@ -410,6 +410,11 @@
     color: var(--studio-muted);
 }
 
+.pricing-guide-link {
+    display: block;
+    width: fit-content;
+}
+
 .service-feature-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }

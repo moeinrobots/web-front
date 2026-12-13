@@ -61,6 +61,7 @@ export const buyingContent: Partial<Record<ServiceSlug, BuyingContent>> = {
             },
         ],
         guides: [
+            { slug: 'ecommerce-website-development-timeline', label: 'ساخت سایت فروشگاهی چقدر طول می‌کشد؟' },
             { slug: 'online-store-launch-checklist', label: 'چک‌لیست راه‌اندازی فروشگاه اینترنتی' },
             { slug: 'ecommerce-website-cost-factors', label: 'راهنمای برآورد هزینه فروشگاه اینترنتی' },
         ],
@@ -110,6 +111,7 @@ export const buyingContent: Partial<Record<ServiceSlug, BuyingContent>> = {
             },
         ],
         guides: [
+            { slug: 'corporate-website-design-cost', label: 'هزینه طراحی سایت شرکتی چقدر است؟' },
             { slug: 'corporate-website-content-plan', label: 'راهنمای آماده‌کردن محتوای سایت شرکتی' },
             { slug: 'homepage-structure', label: 'ساختار صفحه اصلی یک وب‌سایت حرفه‌ای' },
         ],

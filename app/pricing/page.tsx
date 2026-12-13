@@ -141,6 +141,9 @@ export default function PricingPage() {
                             اگر به فرم‌های اختصاصی یا اتصال به ابزارهای فعلی‌تان نیاز دارید، آن‌ها را در درخواست برآورد ذکر کنید.
                         </p>
                         <Link className="subpage-link" href="/services/corporate-website">امکانات طراحی سایت شرکتی ←</Link>
+                            <Link className="subpage-link pricing-guide-link" href="/blog/corporate-website-design-cost">
+                                مثال‌های برآورد هزینهٔ سایت شرکتی ←
+                            </Link>
                     </article>
                     <article>
                         <h2>هزینه طراحی سایت فروشگاهی</h2>
@@ -149,6 +152,9 @@ export default function PricingPage() {
                             برای شروع برآورد، تعداد تقریبی کالاها و روش فعلی ثبت سفارش را مشخص کنید.
                         </p>
                         <Link className="subpage-link" href="/services/ecommerce-website">امکانات طراحی فروشگاه اینترنتی ←</Link>
+                            <Link className="subpage-link pricing-guide-link" href="/blog/ecommerce-website-development-timeline">
+                                برنامهٔ نمونهٔ ساخت فروشگاه اینترنتی ←
+                            </Link>
                     </article>
                 </section>
 

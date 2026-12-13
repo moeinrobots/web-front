@@ -56,6 +56,8 @@ export default async function PostPage({
 
     const date = formatPostDate(item.published_at);
     const related = {
+        'corporate-website-design-cost': { href: '/services/corporate-website', label: 'خدمات طراحی سایت شرکتی' },
+        'ecommerce-website-development-timeline': { href: '/services/ecommerce-website', label: 'خدمات طراحی سایت فروشگاهی' },
         'online-store-launch-checklist': { href: '/services/ecommerce-website', label: 'خدمات طراحی فروشگاه' },
         'ecommerce-website-cost-factors': { href: '/pricing', label: 'تعرفه طراحی سایت' },
         'corporate-website-content-plan': { href: '/services/corporate-website', label: 'خدمات طراحی سایت شرکتی' },

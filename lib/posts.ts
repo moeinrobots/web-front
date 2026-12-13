@@ -41,7 +41,9 @@ export async function getPublishedPosts(): Promise<Post[]> {
     return [
         ...editorialPosts,
         ...posts.filter((post) => post.is_published !== false && !editorialBySlug.has(post.slug)),
-    ].map(withDefaultCover);
+    ]
+        .sort((a, b) => (Date.parse(b.published_at ?? '') || 0) - (Date.parse(a.published_at ?? '') || 0))
+        .map(withDefaultCover);
 }
 
 export async function getPublishedPost(slug: string) {

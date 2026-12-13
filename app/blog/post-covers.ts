@@ -5,6 +5,16 @@ type PostCover = {
 };
 
 export const postCovers = new Map<string, PostCover>([
+    ['corporate-website-design-cost', {
+        alt: 'دو نفر در دفتر شرکت در حال بررسی یک سند کاری',
+        photographer: 'Thirdman',
+        source: 'https://www.pexels.com/photo/a-business-man-and-a-business-woman-looking-at-the-document-7652132/',
+    }],
+    ['ecommerce-website-development-timeline', {
+        alt: 'کارمند فروشگاه در حال کار با رایانه کنار بسته‌های آمادهٔ ارسال',
+        photographer: 'Tima Miroshnichenko',
+        source: 'https://www.pexels.com/photo/employee-using-a-computer-beside-carton-boxes-6169635/',
+    }],
     ['online-store-launch-checklist', {
         alt: 'آماده‌کردن بسته‌های سفارش فروشگاه اینترنتی کنار لپ‌تاپ',
         photographer: 'Kampus Production',
