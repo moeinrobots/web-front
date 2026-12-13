@@ -719,6 +719,13 @@
     margin-top: 6px;
 }
 
+.article-prose > :is(p, ul) a {
+    color: var(--studio-blue);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
 .article-cta {
     margin: 29px 0 6px;
     padding: clamp(18px, 4vw, 34px);
