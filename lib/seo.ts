@@ -4,7 +4,7 @@ import { logoPath, logoSize, siteName } from './brand';
 export const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://websaz.site'
 ).replace(/\/+$/, '');
-export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی';
+export const homeTitle = 'طراحی سایت برای کسب‌وکارها';
 export const defaultDescription =
     'طراحی سایت فروشگاهی و شرکتی با پنل مدیریت و آموزش تحویل. نمونه‌کارهای واقعی وب‌ساز را ببینید و برای پروژه‌تان برآورد رایگان بگیرید.';
 export const shareImagePath = '/websaz-share.jpg';

@@ -245,6 +245,7 @@
 }
 
 .about-steps h3,
+.service-feature-grid h3,
 .pricing-benefits h3 {
     margin: 0;
     font-size: 1.06rem;
@@ -407,6 +408,42 @@
 .pricing-scope p {
     margin: 8px 0 0;
     color: var(--studio-muted);
+}
+
+.service-feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.service-feature-grid p {
+    margin: 8px 0 0;
+    color: var(--studio-muted);
+    font-size: .92rem;
+    line-height: 1.94;
+}
+
+.service-brief {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--studio-line);
+    border-radius: 18px;
+    background: white;
+}
+
+.service-brief ul, .service-reading {
+    margin: 10px 0 16px;
+    padding-inline-start: 1.2em;
+    list-style: disc;
+}
+
+.service-brief li {
+    color: var(--studio-muted);
+}
+
+.service-reading .subpage-link {
+    margin-top: 9px;
+}
+
+.service-anchor {
+    scroll-margin-top: 90px;
 }
 
 .pricing-questions {

@@ -83,7 +83,7 @@ export default async function Home() {
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
                             <p className="studio-kicker">استودیو طراحی وب‌ساز</p>
-                            <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
+                            <h1>طراحی سایت <em>برای کسب‌وکار شما</em></h1>
                             <p className="studio-lead">
                                 برای فروشگاه‌ها و کسب‌وکارها سایت طراحی می‌کنیم.
                                 از چیدن محصولات تا راه‌اندازی روی دامنهٔ شما و آموزش مدیریت سایت.
@@ -111,8 +111,8 @@ export default async function Home() {
                 <div className="studio-proof">
                     <div className="container studio-proof-grid">
                         <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار قابل مشاهده</span><span aria-hidden="true">↖</span></Link>
-                        <Link href="/services/ecommerce-website"><strong>فروشگاه</strong><span>کاتالوگ محصول و خرید آنلاین</span><span aria-hidden="true">↖</span></Link>
-                        <Link href="/services/corporate-website"><strong>سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span><span aria-hidden="true">↖</span></Link>
+                        <Link href="/services/ecommerce-website"><strong>طراحی سایت فروشگاهی</strong><span>کاتالوگ محصول و خرید آنلاین</span><span aria-hidden="true">↖</span></Link>
+                        <Link href="/services/corporate-website"><strong>طراحی سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span><span aria-hidden="true">↖</span></Link>
                     </div>
                 </div>
 
