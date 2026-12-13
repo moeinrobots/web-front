@@ -1,4 +1,5 @@
 import type { PortfolioItem } from './project-card';
+import { storefrontCaseStudies } from './storefront-case-studies';
 
 const stores = [
     ['aliabadistore.com', 'پرده‌سرای علی‌آبادی', 'ویترین پرده و ملزومات دکوراسیون با دسته‌بندی محصولات بر اساس کاربرد.'],
@@ -59,5 +60,6 @@ export const storefronts = stores.map(([domain, title, description]) => {
         industry: industries[slug],
         website_url: `https://${domain}/`,
         cover_url: `/portfolio/stores/${slug}.webp`,
+        caseStudy: Boolean(storefrontCaseStudies[slug]),
     } satisfies PortfolioItem;
 });

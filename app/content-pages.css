@@ -393,6 +393,22 @@
     background: #fff;
 }
 
+.pricing-scope {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.pricing-scope h2 {
+    font-size: clamp(1.09rem, 2vw, 1.39rem);
+    font-weight: 900;
+}
+
+.pricing-scope p {
+    margin: 8px 0 0;
+    color: var(--studio-muted);
+}
+
 .pricing-questions {
     grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
 }
@@ -632,6 +648,7 @@
     background: #e6efe6;
 }
 
+.case-note > p,
 .article-prose > p,
 .article-prose > ul {
     margin: 0 0 15px;
@@ -641,6 +658,7 @@
     text-wrap: pretty;
 }
 
+.case-note > h2,
 .article-prose > h2 {
     margin: 31px 0 8px;
     color: var(--studio-night);

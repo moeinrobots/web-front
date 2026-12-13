@@ -470,6 +470,10 @@
     border-top: 1px solid var(--studio-line);
 }
 
+.service-guide-links li {
+    display: block;
+}
+
 .studio-faq-list details {
     padding: 0 20px;
 }

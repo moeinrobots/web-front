@@ -5,7 +5,7 @@ import { Footer, Header, PageHero } from '../../components';
 import { ProjectCard } from '../../portfolio/project-card';
 import { storefronts } from '../../portfolio/storefronts';
 import { siteName } from '../../../lib/brand';
-import { absoluteUrl, jsonLd, organizationId, pageMetadata } from '../../../lib/seo';
+import { absoluteUrl, breadcrumbSchema, jsonLd, organizationId, pageMetadata } from '../../../lib/seo';
 import { servicePages, type ServiceSlug } from '../service-data';
 export function generateStaticParams() {
     return Object.keys(servicePages).map((service) => ({ service }));
@@ -47,8 +47,19 @@ const buyingQuestions: Partial<Record<ServiceSlug, { question: string; answer: s
 };
 
 const commerceExamples = storefronts.filter(({ slug }) =>
-    ['goliranin', 'mehmandoost-office'].includes(slug),
+    ['goliranin', 'azaryadak98'].includes(slug),
 );
+
+const buyingGuides: Partial<Record<ServiceSlug, { slug: string; label: string }[]>> = {
+    'ecommerce-website': [
+        { slug: 'online-store-launch-checklist', label: 'چک‌لیست راه‌اندازی فروشگاه اینترنتی' },
+        { slug: 'ecommerce-website-cost-factors', label: 'راهنمای هزینه طراحی فروشگاه اینترنتی' },
+    ],
+    'corporate-website': [
+        { slug: 'corporate-website-content-plan', label: 'راهنمای آماده‌کردن محتوای سایت شرکتی' },
+        { slug: 'homepage-structure', label: 'ساختار صفحه اصلی یک وب‌سایت حرفه‌ای' },
+    ],
+};
 export async function generateMetadata({
     params,
 }: {
@@ -70,6 +81,7 @@ export default async function ServicePage({
     const item = servicePages[slug];
     if (!item) notFound();
     const questions = buyingQuestions[slug];
+    const guides = buyingGuides[slug];
     const url = absoluteUrl(`/services/${service}`);
     const schema = {
         '@context': 'https://schema.org',
@@ -86,29 +98,11 @@ export default async function ServicePage({
                     url: absoluteUrl('/'),
                 },
             },
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'خانه',
-                        item: absoluteUrl('/'),
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: 'خدمات',
-                        item: absoluteUrl('/services'),
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 3,
-                        name: item.title,
-                        item: url,
-                    },
-                ],
-            },
+            breadcrumbSchema([
+                { name: 'خانه', path: '/' },
+                { name: 'خدمات', path: '/services' },
+                { name: item.title, path: `/services/${slug}` },
+            ]),
         ],
     };
     return (
@@ -188,6 +182,20 @@ export default async function ServicePage({
                                 ))}
                             </div>
                         </div>
+                    </section>
+                )}
+                {guides && (
+                    <section className="container studio-section" aria-labelledby="service-guides-title">
+                        <div className="studio-section-heading">
+                            <h2 id="service-guides-title">راهنماهای آماده‌سازی پروژه</h2>
+                        </div>
+                        <ul className="studio-steps service-guide-links">
+                            {guides.map(({ slug: guideSlug, label }) => (
+                                <li key={guideSlug}>
+                                    <Link className="studio-text-link" href={`/blog/${guideSlug}`}>{label} ←</Link>
+                                </li>
+                            ))}
+                        </ul>
                     </section>
                 )}
                 <section className="section pale">

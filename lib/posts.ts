@@ -10,6 +10,7 @@ export type Post = {
     category: string;
     cover_url?: string | null;
     published_at?: string | null;
+    updated_at?: string | null;
     is_published?: boolean;
 };
 
@@ -20,7 +21,7 @@ export const staticPostSlugs = new Set([
     ...fallbackPosts.map((post) => post.slug),
 ]);
 
-export async function getPublishedPosts() {
+export async function getPublishedPosts(): Promise<Post[]> {
     const posts = await getCollection<Post>('posts', fallbackPosts);
     return [
         ...editorialPosts,

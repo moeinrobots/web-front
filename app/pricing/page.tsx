@@ -90,7 +90,7 @@ export default function PricingPage() {
                 <header className="subpage-hero pricing-hero">
                     <div className="container">
                         <p className="studio-kicker">تعرفه خدمات</p>
-                        <h1>هزینه طراحی سایت</h1>
+                        <h1>هزینه طراحی سایت شرکتی و فروشگاهی</h1>
                         <p className="subpage-lead">
                             امکانات و قیمت پایه بسته‌ها را مقایسه کنید. مبلغ دقیق پس از بررسی صفحات، قابلیت‌ها و محتوای پروژه مشخص می‌شود.
                         </p>
@@ -131,6 +131,25 @@ export default function PricingPage() {
                     <p className="pricing-note">
                         هزینه دامنه، میزبانی و خدمات جانبی مانند پیامک و درگاه جداگانه محاسبه می‌شود.
                     </p>
+                </section>
+
+                <section className="container subpage-section pricing-benefits-grid pricing-scope" aria-label="عوامل مؤثر بر هزینه طراحی سایت">
+                    <article>
+                        <h2>هزینه طراحی سایت شرکتی</h2>
+                        <p>
+                            تعداد صفحات خدمات، زبان‌های سایت و آمادگی متن و تصویر روی برآورد اثر می‌گذارند.
+                            اگر به فرم‌های اختصاصی یا اتصال به ابزارهای فعلی‌تان نیاز دارید، آن‌ها را در درخواست برآورد ذکر کنید.
+                        </p>
+                        <Link className="subpage-link" href="/services/corporate-website">امکانات طراحی سایت شرکتی ←</Link>
+                    </article>
+                    <article>
+                        <h2>هزینه طراحی سایت فروشگاهی</h2>
+                        <p>
+                            شیوهٔ دسته‌بندی و مدیریت موجودی، روش‌های پرداخت و ارسال و انتقال اطلاعات از سایت قبلی در قیمت اثر دارند.
+                            برای شروع برآورد، تعداد تقریبی کالاها و روش فعلی ثبت سفارش را مشخص کنید.
+                        </p>
+                        <Link className="subpage-link" href="/services/ecommerce-website">امکانات طراحی فروشگاه اینترنتی ←</Link>
+                    </article>
                 </section>
 
                 <section className="subpage-section pricing-benefits">

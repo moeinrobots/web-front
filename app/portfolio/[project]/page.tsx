@@ -4,11 +4,14 @@ import { Footer, Header, Icon, PageHero } from '../../components';
 import { portfolio } from '../../data';
 import { getItem } from '../../../lib/api';
 import type { Metadata } from 'next';
-import { absoluteUrl, jsonLd, pageMetadata } from '../../../lib/seo';
-import { ProjectPreview } from '../project-card';
+import { absoluteUrl, breadcrumbSchema, jsonLd, pageMetadata } from '../../../lib/seo';
+import { ProjectPreview, type PortfolioItem } from '../project-card';
+import { storefrontCaseStudies, type StorefrontCaseStudy } from '../storefront-case-studies';
+import { storefronts } from '../storefronts';
 
 export function generateStaticParams() {
-    return portfolio.map(({ slug }) => ({ project: slug }));
+    return [...portfolio, ...storefronts.filter((item) => item.caseStudy)]
+        .map(({ slug }) => ({ project: slug }));
 }
 export async function generateMetadata({
     params,
@@ -16,6 +19,11 @@ export async function generateMetadata({
     params: Promise<{ project: string }>;
 }): Promise<Metadata> {
     const { project } = await params;
+    const storefront = storefronts.find((p) => p.slug === project && p.caseStudy);
+    const study = storefront && storefrontCaseStudies[project];
+    if (storefront && study) {
+        return pageMetadata(study.title, study.description, `/portfolio/${project}`, storefront.cover_url);
+    }
     const item = portfolio.find((p) => p.slug === project);
     return item
         ? pageMetadata(
@@ -32,18 +40,21 @@ export default async function ProjectPage({
     params: Promise<{ project: string }>;
 }) {
     const { project } = await params;
+    const storefront = storefronts.find((p) => p.slug === project && p.caseStudy);
+    const study = storefront && storefrontCaseStudies[project];
+    if (storefront && study) {
+        return <StorefrontCasePage item={storefront} study={study} />;
+    }
     const fallback = portfolio.find((p) => p.slug === project);
     if (!fallback) notFound();
     const item = await getItem('projects', project, fallback);
-    const url = absoluteUrl(`/portfolio/${project}`);
     const schema = {
         '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'خانه', item: absoluteUrl('/') },
-            { '@type': 'ListItem', position: 2, name: 'نمونه‌کارها', item: absoluteUrl('/portfolio') },
-            { '@type': 'ListItem', position: 3, name: item.title, item: url },
-        ],
+        ...breadcrumbSchema([
+            { name: 'خانه', path: '/' },
+            { name: 'نمونه‌کارها', path: '/portfolio' },
+            { name: item.title, path: `/portfolio/${project}` },
+        ]),
     };
     return (
         <>
@@ -131,6 +142,73 @@ export default async function ProjectPage({
                         </Link>
                     </div>
                 </section>
+            </main>
+            <Footer />
+        </>
+    );
+}
+
+function StorefrontCasePage({ item, study }: { item: PortfolioItem; study: StorefrontCaseStudy }) {
+    const path = `/portfolio/${item.slug}`;
+    const schema = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebPage',
+                url: absoluteUrl(path),
+                name: study.title,
+                description: study.description,
+                primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(item.cover_url) },
+            },
+            breadcrumbSchema([
+                { name: 'خانه', path: '/' },
+                { name: 'نمونه‌کارها', path: '/portfolio' },
+                { name: item.title, path },
+            ]),
+        ],
+    };
+
+    return (
+        <>
+            <Header />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+            <main className="studio-subpage">
+                <header className="subpage-hero article-hero">
+                    <div className="container article-column">
+                        <nav className="article-breadcrumb" aria-label="مسیر صفحه">
+                            <Link href="/">خانه</Link><span aria-hidden="true">/</span>
+                            <Link href="/portfolio">نمونه‌کارها</Link>
+                        </nav>
+                        <h1>{study.title}</h1>
+                        <p className="subpage-lead">{study.description}</p>
+                    </div>
+                </header>
+                <article className="container article-column article-prose">
+                    <figure className="studio-hero-media">
+                        <ProjectPreview item={item} sizes="(max-width: 760px) 85vw, 680px" priority />
+                        <figcaption>
+                            <span>{item.title} در موبایل و دسکتاپ</span>
+                            <a href={item.website_url} target="_blank" rel="noreferrer">
+                                مشاهدهٔ سایت <span aria-hidden="true">↗</span>
+                            </a>
+                        </figcaption>
+                    </figure>
+                    {study.sections.map(({ title, text }) => (
+                        <section className="case-note" key={title}>
+                            <h2>{title}</h2>
+                            <p>{text}</p>
+                        </section>
+                    ))}
+                    <aside className="article-cta">
+                        <h2>برای فروشگاه اینترنتی خودتان برنامه‌ریزی کنید</h2>
+                        <div className="studio-buttons">
+                            <Link className="studio-button studio-button-primary" href="/services/ecommerce-website">
+                                امکانات طراحی فروشگاه اینترنتی
+                            </Link>
+                            <Link className="studio-button studio-button-outline" href="/pricing">هزینه و تعرفه طراحی سایت</Link>
+                        </div>
+                    </aside>
+                </article>
             </main>
             <Footer />
         </>

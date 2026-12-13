@@ -2,7 +2,23 @@ import type { MetadataRoute } from 'next';
 import { absoluteUrl, indexable } from '../lib/seo';
 import { portfolio } from './data';
 import { getPublishedPosts } from '../lib/posts';
+import { storefronts } from './portfolio/storefronts';
 import { servicePages } from './services/service-data';
+
+const updatedPages: Record<string, string> = {
+    '/': '2026-12-13',
+    '/portfolio': '2026-12-13',
+    '/pricing': '2026-12-13',
+    '/services/corporate-website': '2026-12-13',
+    '/services/ecommerce-website': '2026-12-13',
+};
+
+function validPostDate(value?: string | null) {
+    if (!value) return undefined;
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!indexable) return [];
     const posts = await getPublishedPosts();
@@ -17,15 +33,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...Object.keys(servicePages).map((slug) => `/services/${slug}`),
     ];
     return [
-        ...routes.map((url) => ({
-            url: absoluteUrl(url),
+        ...routes.map((path) => ({
+            url: absoluteUrl(path),
+            lastModified: updatedPages[path],
         })),
         ...portfolio.map((item) => ({
             url: absoluteUrl(`/portfolio/${item.slug}`),
         })),
-        ...posts
-            .map((p) => ({
-                url: absoluteUrl(`/blog/${p.slug}`),
-            })),
+        ...storefronts.filter((item) => item.caseStudy).map((item) => ({
+            url: absoluteUrl(`/portfolio/${item.slug}`),
+            lastModified: '2026-12-13',
+        })),
+        ...posts.map((post) => ({
+            url: absoluteUrl(`/blog/${post.slug}`),
+            lastModified: validPostDate(post.updated_at) ?? validPostDate(post.published_at),
+        })),
     ];
 }

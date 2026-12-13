@@ -27,17 +27,23 @@ export function ProjectPreview({
         : '';
 
     return (
-        <div className="device-preview" aria-hidden="true">
+        <div className="device-preview">
             <div className="device-desktop" dir="ltr">
-                <div className="device-toolbar">
+                <div className="device-toolbar" aria-hidden="true">
                     <span className="device-controls"><i /><i /><i /></span>
                     {domain && <span className="device-address">{domain}</span>}
                 </div>
                 <div className="device-desktop-screen">
-                    <Image src={item.cover_url} alt="" fill sizes={sizes} preload={priority} />
+                    <Image
+                        src={item.cover_url}
+                        alt={`نمای دسکتاپ وب‌سایت ${item.title}`}
+                        fill
+                        sizes={sizes}
+                        preload={priority}
+                    />
                 </div>
             </div>
-            <div className="device-phone">
+            <div className="device-phone" aria-hidden="true">
                 <div className="device-phone-screen">
                     <Image
                         src={`/portfolio/mobile/${item.slug}.webp`}
@@ -81,7 +87,11 @@ export function ProjectCard({
                             مشاهدهٔ وب‌سایت <span aria-hidden="true">↗</span>
                         </a>
                     )}
-                    {item.caseStudy && <Link href={caseUrl}>مطالعهٔ پروژه <span aria-hidden="true">←</span></Link>}
+                    {item.caseStudy && (
+                        <Link href={caseUrl} aria-label={`مطالعهٔ پروژهٔ ${item.title}`}>
+                            مطالعهٔ پروژه <span aria-hidden="true">←</span>
+                        </Link>
+                    )}
                 </div>
             </div>
         </article>

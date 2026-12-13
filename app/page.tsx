@@ -3,7 +3,8 @@ import { ContactCall, Footer, Header } from './components';
 import { faqs, portfolio, services } from './data';
 import { getCollection } from '../lib/api';
 import { siteName, telegramUrl } from '../lib/brand';
-import { absoluteUrl, defaultDescription, jsonLd, logoSchema, organizationId } from '../lib/seo';
+import { absoluteUrl, defaultDescription, jsonLd, logoSchema, organizationId, websiteId } from '../lib/seo';
+import { editorialPosts } from './blog/editorial-posts';
 import { ProjectCard, ProjectPreview } from './portfolio/project-card';
 import { storefronts } from './portfolio/storefronts';
 
@@ -63,8 +64,9 @@ export default async function Home() {
             },
             {
                 '@type': 'WebSite',
-                '@id': absoluteUrl('/') + '#website',
+                '@id': websiteId,
                 name: siteName,
+                alternateName: 'Websaz',
                 url: absoluteUrl('/'),
                 inLanguage: 'fa-IR',
                 publisher: { '@id': organizationId },
@@ -81,7 +83,7 @@ export default async function Home() {
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
                             <p className="studio-kicker">استودیو طراحی وب‌ساز</p>
-                            <h1>طراحی فروشگاه <em>و سایت شرکتی</em></h1>
+                            <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
                             <p className="studio-lead">
                                 برای فروشگاه‌ها و کسب‌وکارها سایت طراحی می‌کنیم.
                                 از چیدن محصولات تا راه‌اندازی روی دامنهٔ شما و آموزش مدیریت سایت.
@@ -187,6 +189,26 @@ export default async function Home() {
                                     <summary>{faq.q}</summary>
                                     <p>{faq.a}</p>
                                 </details>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="studio-section studio-services" aria-labelledby="home-guides-title">
+                    <div className="container">
+                        <div className="studio-section-heading">
+                            <h2 id="home-guides-title">راهنماهای سفارش طراحی سایت</h2>
+                            <Link className="studio-text-link" href="/blog">
+                                مجلهٔ وب‌ساز <span aria-hidden="true">←</span>
+                            </Link>
+                        </div>
+                        <div className="studio-service-grid">
+                            {editorialPosts.map(({ slug, title, excerpt }) => (
+                                <Link className="studio-service" href={`/blog/${slug}`} key={slug}>
+                                    <h3>{title}</h3>
+                                    <p>{excerpt}</p>
+                                    <span className="studio-service-arrow" aria-hidden="true">←</span>
+                                </Link>
                             ))}
                         </div>
                     </div>

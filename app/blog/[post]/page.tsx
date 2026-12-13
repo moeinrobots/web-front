@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { Footer, Header } from '../../components';
 import { formatPostDate, getPublishedPost, postReadingTime, staticPostSlugs } from '../../../lib/posts';
 import { siteName } from '../../../lib/brand';
-import { absoluteUrl, articleMetadata, jsonLd, logoSchema, organizationId, shareImagePath } from '../../../lib/seo';
+import { absoluteUrl, articleMetadata, breadcrumbSchema, jsonLd, logoSchema, organizationId, shareImagePath } from '../../../lib/seo';
 
 export async function generateStaticParams() {
     return Array.from(staticPostSlugs, (post) => ({ post }));
@@ -24,6 +24,7 @@ export async function generateMetadata({
               `/blog/${post}`,
               item.published_at,
               item.cover_url || shareImagePath,
+              item.updated_at,
           )
         : { robots: { index: false, follow: false } };
 }
@@ -52,6 +53,7 @@ export default async function PostPage({
                 headline: item.title,
                 description: item.excerpt,
                 datePublished: item.published_at || undefined,
+                dateModified: item.updated_at || undefined,
                 mainEntityOfPage: url,
                 image: absoluteUrl(item.cover_url || shareImagePath),
                 inLanguage: 'fa-IR',
@@ -64,14 +66,11 @@ export default async function PostPage({
                     logo: logoSchema,
                 },
             },
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    { '@type': 'ListItem', position: 1, name: 'خانه', item: absoluteUrl('/') },
-                    { '@type': 'ListItem', position: 2, name: 'مجله', item: absoluteUrl('/blog') },
-                    { '@type': 'ListItem', position: 3, name: item.title, item: url },
-                ],
-            },
+            breadcrumbSchema([
+                { name: 'خانه', path: '/' },
+                { name: 'مجله', path: '/blog' },
+                { name: item.title, path: `/blog/${post}` },
+            ]),
         ],
     };
     return (

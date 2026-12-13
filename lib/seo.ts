@@ -15,6 +15,7 @@ export function absoluteUrl(path = '/') {
 }
 
 export const organizationId = `${absoluteUrl('/')}#organization`;
+export const websiteId = `${absoluteUrl('/')}#website`;
 export const logoSchema = {
     '@type': 'ImageObject',
     url: absoluteUrl(logoPath),
@@ -23,6 +24,19 @@ export const logoSchema = {
 };
 export function jsonLd(data: unknown) {
     return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+export function breadcrumbSchema(
+    trail: readonly { name: string; path: string }[],
+) {
+    return {
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map(({ name, path }, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name,
+            item: absoluteUrl(path),
+        })),
+    };
 }
 function concise(value: string, maxLength: number) {
     if (value.length <= maxLength) return value;
@@ -74,6 +88,7 @@ export function articleMetadata(
     path: string,
     publishedTime?: string | null,
     image = shareImagePath,
+    modifiedTime?: string | null,
 ): Metadata {
     const metadata = pageMetadata(title, description, path, image);
     return {
@@ -82,6 +97,7 @@ export function articleMetadata(
             ...metadata.openGraph,
             type: 'article',
             publishedTime: publishedTime || undefined,
+            modifiedTime: modifiedTime || undefined,
         },
     };
 }
