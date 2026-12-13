@@ -99,14 +99,24 @@ export default async function PostPage({
                 </header>
                 <article className="container article-column article-prose">
                     {item.cover_url && (
-                        <figure className="article-cover">
-                            <Image
-                                src={item.cover_url}
-                                alt=""
-                                fill
-                                unoptimized={!item.cover_url.startsWith('/')}
-                                sizes="(max-width: 760px) 90vw, 710px"
-                            />
+                        <figure className="article-illustration">
+                            <div className="article-cover">
+                                <Image
+                                    src={item.cover_url}
+                                    alt={item.cover_alt ?? ''}
+                                    fill
+                                    unoptimized={!item.cover_url.startsWith('/')}
+                                    sizes="(max-width: 760px) 90vw, 750px"
+                                />
+                            </div>
+                            {item.cover_credit && (
+                                <figcaption className="article-photo-credit">
+                                    عکس از{' '}
+                                    <a href={item.cover_credit.source} target="_blank" rel="noreferrer" dir="auto">
+                                        {item.cover_credit.photographer}
+                                    </a>
+                                </figcaption>
+                            )}
                         </figure>
                     )}
                     {item.content.trim().split(/\r?\n\s*\r?\n/).map((block, index) => {

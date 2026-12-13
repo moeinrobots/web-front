@@ -1,4 +1,5 @@
 import { editorialPosts } from '../app/blog/editorial-posts';
+import { postCovers } from '../app/blog/post-covers';
 import { posts as fallbackPosts } from '../app/data';
 import { getCollection, getItemOrNull } from './api';
 
@@ -9,12 +10,26 @@ export type Post = {
     content: string;
     category: string;
     cover_url?: string | null;
+    cover_alt?: string;
+    cover_credit?: { photographer: string; source: string };
     published_at?: string | null;
     updated_at?: string | null;
     is_published?: boolean;
 };
 
 const editorialBySlug = new Map<string, Post>(editorialPosts.map((post) => [post.slug, post]));
+
+function withDefaultCover(post: Post): Post {
+    const cover = postCovers.get(post.slug);
+    if (!cover || post.cover_url) return post;
+
+    return {
+        ...post,
+        cover_url: `/blog/covers/${post.slug}.webp`,
+        cover_alt: cover.alt,
+        cover_credit: { photographer: cover.photographer, source: cover.source },
+    };
+}
 
 export const staticPostSlugs = new Set([
     ...editorialBySlug.keys(),
@@ -26,16 +41,16 @@ export async function getPublishedPosts(): Promise<Post[]> {
     return [
         ...editorialPosts,
         ...posts.filter((post) => post.is_published !== false && !editorialBySlug.has(post.slug)),
-    ];
+    ].map(withDefaultCover);
 }
 
 export async function getPublishedPost(slug: string) {
     const editorial = editorialBySlug.get(slug);
-    if (editorial) return editorial;
+    if (editorial) return withDefaultCover(editorial);
 
     const fallback = fallbackPosts.find((post) => post.slug === slug);
     const post = await getItemOrNull<Post>('posts', slug, fallback);
-    return post?.is_published === false ? null : post;
+    return post && post.is_published !== false ? withDefaultCover(post) : null;
 }
 
 const dateFormatter = new Intl.DateTimeFormat('fa-IR', {

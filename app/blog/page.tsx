@@ -25,19 +25,17 @@ function PostCard({ post, featured = false }: { post: Post; featured?: boolean }
 
     return (
         <article className={featured ? 'journal-card journal-featured' : 'journal-card'}>
-            <div className="journal-cover" aria-hidden="true">
-                {post.cover_url
-                    ? <div className="journal-screenshot">
-                          <Image
-                              src={post.cover_url}
-                              alt=""
-                              fill
-                              unoptimized={!post.cover_url.startsWith('/')}
-                              sizes={featured ? '(max-width: 740px) 85vw, 42vw' : '(max-width: 740px) 80vw, 27vw'}
-                              preload={featured}
-                          />
-                      </div>
-                    : <div className="journal-letter">وب<span>‌ساز</span></div>}
+            <div className="journal-cover">
+                {post.cover_url ? (
+                    <Image
+                        src={post.cover_url}
+                        alt={post.cover_alt ?? ''}
+                        fill
+                        unoptimized={!post.cover_url.startsWith('/')}
+                        sizes={featured ? '(max-width: 740px) 92vw, 52vw' : '(max-width: 540px) 92vw, (max-width: 900px) 46vw, 32vw'}
+                        preload={featured}
+                    />
+                ) : <div className="journal-letter" aria-hidden="true">وب<span>‌ساز</span></div>}
             </div>
             <div className="journal-card-body">
                 <p className="journal-category">{post.category}</p>
