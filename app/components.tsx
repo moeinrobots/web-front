@@ -63,6 +63,7 @@ export function Header() {
     }, [menuOpen]);
     return (
         <>
+        <YaldaOffer pause={menuOpen || pathname === '/contact'} />
         <header className="header site-header">
             <Script id="goftino-loader" strategy="afterInteractive">
                 {`
@@ -168,7 +169,6 @@ export function Header() {
                 </Link>
             </div>
         </header>
-        <YaldaOffer pause={menuOpen || pathname === '/contact'} />
         </>
     );
 }

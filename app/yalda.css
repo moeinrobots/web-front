@@ -1,5 +1,12 @@
+@font-face {
+    font-family: 'Yalda Estedad';
+    src: url('/yalda/estedad.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 .yalda-strip {
-    background: #4b1728;
+    background: #640c14;
     color: #fff1e0;
 }
 
@@ -12,6 +19,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 6px 16px;
+    font-family: 'Yalda Estedad', Tahoma, sans-serif;
     font-size: .82rem;
     cursor: pointer;
 }
@@ -29,21 +37,23 @@
 .yalda-dialog {
     inset: 0;
     margin: auto;
-    width: min(760px, calc(100vw - 32px));
+    width: min(560px, calc(100vw - 32px));
     max-width: none;
     max-height: calc(100dvh - 32px);
     padding: 0;
-    border: 1px solid #e6d3c8;
-    border-radius: 24px;
-    background: #fff8f1;
-    color: #291a1e;
-    box-shadow: 0 30px 90px #22111b50;
+    border: 0;
+    border-radius: 20px;
+    background: #290001;
+    color: #fff3da;
+    font-family: 'Yalda Estedad', Tahoma, sans-serif;
+    box-shadow: 0 24px 80px #15050770;
     overflow: auto;
+    overscroll-behavior: contain;
 }
 
 .yalda-dialog::backdrop {
-    background: #181519b5;
-    backdrop-filter: blur(4px);
+    background: #11090bbb;
+    backdrop-filter: blur(5px);
 }
 
 body:has(.yalda-dialog[open]) {
@@ -51,151 +61,120 @@ body:has(.yalda-dialog[open]) {
 }
 
 .yalda-panel {
-    display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    align-items: stretch;
     position: relative;
-    min-height: 365px;
+    container-type: inline-size;
 }
 
 .yalda-close {
     position: absolute;
-    inset-inline-end: 14px;
-    top: 14px;
+    top: clamp(8px, 2.6cqw, 15px);
+    inset-inline-start: clamp(8px, 2.6cqw, 15px);
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 1px solid #decbc6;
-    background: #fff8f1;
-    color: #571729;
-    font-size: 1.5rem;
-    line-height: 1;
+    background: #23010285;
+    color: #ffecd3;
+    font: 25px/1 Arial, sans-serif;
     cursor: pointer;
 }
 
-.yalda-visual {
+.yalda-poster {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    min-height: 240px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 12px;
-    background: radial-gradient(ellipse at 20% 5%, #ac3c4c 0, transparent 70%), linear-gradient(135deg,#63162d,#30111d);
-    color: #fff0c8;
+    text-align: center;
 }
 
-.yalda-orbit {
-    position: absolute;
-    z-index: -1;
-    width: min(42vw, 290px);
-    aspect-ratio: 1;
-    border: 1px solid #e9b8734f;
-    border-radius: 50%;
-    box-shadow: 0 0 0 12px #e6a46a0c, 0 0 0 26px #e6a46a0a;
-}
-
-.yalda-orbit-first {
-    inset-block-start: -108px;
-    inset-inline-start: -90px;
-}
-
-.yalda-orbit-second {
-    inset-block-end: -126px;
-    inset-inline-end: -96px;
-}
-
-.yalda-number {
-    display: flex;
-    align-items: baseline;
-    font-size: clamp(5.1rem, 11vw, 7.6rem);
-    font-weight: 900;
-    letter-spacing: -.075em;
-    line-height: 1;
-}
-
-.yalda-number span {
-    font-size: .44em;
-    margin-inline-start: .12em;
-}
-
-.yalda-visual-label {
-    margin-top: 15px;
-    font-weight: 800;
-    font-size: 1.02rem;
-}
-
-.yalda-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    padding: 48px clamp(22px, 5vw, 45px) 28px;
+.yalda-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(black 80%, transparent);
 }
 
 .yalda-eyebrow {
-    color: #93354a;
-    font-size: .78rem;
-    font-weight: 900;
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: max(45px, 13cqw);
+    margin: 0;
+    color: #ffe0ad;
+    font-size: clamp(13px, 3.4cqw, 19px);
+    font-weight: 650;
+}
+
+.yalda-eyebrow::before,
+.yalda-eyebrow::after {
+    content: '';
+    width: 9cqw;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffce8acc);
+}
+
+.yalda-eyebrow::before {
+    transform: scaleX(-1);
+}
+
+.yalda-copy {
+    position: relative;
+    margin-top: -15cqw;
+    padding: 0 12px 4.5cqw;
 }
 
 .yalda-copy h2 {
     margin: 0;
-    font-size: clamp(1.7rem, 3.9vw, 2.45rem);
-    line-height: 1.45;
+    color: #fff3da;
+    font-size: clamp(23px, 6.5cqw, 36px);
+    line-height: 1.5;
     font-weight: 900;
 }
 
-.yalda-copy p {
-    margin: 0;
-    line-height: 1.95;
-}
-
 #yalda-description {
-    color: #604750;
-    font-size: .92rem;
-}
-
-.yalda-copy .yalda-deadline {
-    color: #7d2942;
-    font-size: .83rem;
-    font-weight: 800;
+    margin: 3px 0 0;
+    color: #f3c6a9;
+    font-size: clamp(13px, 3cqw, 16px);
+    font-weight: 500;
 }
 
 .yalda-cta {
     display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 5px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: #671a32;
-    color: #fff9eb;
-    font-size: .89rem;
-    font-weight: 900;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: clamp(54px, 12cqw, 65px);
+    background: #ffbf66;
+    color: #460809;
+    font-size: clamp(16px, 3.6cqw, 19px);
+    font-weight: 850;
+    transition: background-color .18s ease;
 }
 
 .yalda-cta:hover {
-    background: #86243b;
-}
-
-.yalda-price-link {
-    align-self: center;
-    color: #671a32;
-    font-size: .84rem;
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: .25em;
+    background: #ffd495;
+    color: #460809;
 }
 
 .yalda-dialog :is(a, button):focus-visible {
-    outline: 2px solid #96485c;
-    outline-offset: 3px;
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .yalda-dialog[open] {
+        animation: yalda-enter .3s ease-out;
+    }
+
+    @keyframes yalda-enter {
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(.98);
+        }
+    }
 }
 
 .yalda-old-price {
@@ -238,28 +217,5 @@ body:has(.yalda-dialog[open]) {
     .yalda-strip button {
         font-size: .72rem;
         gap: 5px 9px;
-    }
-
-    .yalda-panel {
-        grid-template-columns: minmax(0, 1fr);
-        min-height: auto;
-    }
-
-    .yalda-visual {
-        min-height: 150px;
-        padding: 15px 12px;
-    }
-
-    .yalda-number {
-        font-size: 4.4rem;
-    }
-
-    .yalda-copy {
-        padding: 18px 22px 22px;
-        gap: 8px;
-    }
-
-    .yalda-copy h2 {
-        font-size: 1.6rem;
     }
 }

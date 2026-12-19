@@ -72,10 +72,10 @@ export function YaldaOffer({ pause = false }: { pause?: boolean }) {
     return (
         <>
             <div className="yalda-strip">
-                <button type="button" onClick={openOffer}>
+                <button type="button" onClick={openOffer} aria-haspopup="dialog">
                     <span>جشنواره یلدا</span>
                     <strong>۳۰٪ تخفیف طراحی سایت</strong>
-                    <span className="yalda-strip-link">دریافت تخفیف ←</span>
+                    <span className="yalda-strip-link">دریافت تخفیف</span>
                 </button>
             </div>
             <dialog
@@ -91,26 +91,19 @@ export function YaldaOffer({ pause = false }: { pause?: boolean }) {
                     <button className="yalda-close" type="button" aria-label="بستن جشنواره" onClick={() => dialog.current?.close()} autoFocus>
                         ×
                     </button>
-                    <div className="yalda-visual" aria-hidden="true">
-                        <div className="yalda-orbit yalda-orbit-first" />
-                        <div className="yalda-orbit yalda-orbit-second" />
-                        <div className="yalda-number">۳۰<span>٪</span></div>
-                        <span className="yalda-visual-label">تخفیف طراحی سایت</span>
+                    <div className="yalda-poster">
+                        <p className="yalda-eyebrow">جشنواره یلدای وب‌ساز</p>
+                        <img src="/yalda/offer-30.webp" alt="" width={1536} height={1024} />
+                        <div className="yalda-copy">
+                            <h2 id="yalda-title">
+                                <span className="sr-only">۳۰ درصد </span>تخفیف طراحی سایت
+                            </h2>
+                            <p id="yalda-description">فروشگاهی، شرکتی و اختصاصی</p>
+                        </div>
                     </div>
-                    <div className="yalda-copy">
-                        <p className="yalda-eyebrow">جشنواره شب یلدا</p>
-                        <h2 id="yalda-title">یلدا، شروع یک سایت تازه</h2>
-                        <p id="yalda-description">
-                            سایت فروشگاهی، شرکتی و اختصاصی خود را با ۳۰ درصد تخفیف هزینه طراحی سفارش دهید.
-                        </p>
-                        <p className="yalda-deadline">فرصت ثبت درخواست تا {yaldaOffer.deadline}</p>
-                        <Link className="yalda-cta" href={yaldaOffer.contactUrl} onClick={() => dialog.current?.close()}>
-                            ثبت درخواست و دریافت تخفیف <span aria-hidden="true">←</span>
-                        </Link>
-                        <Link className="yalda-price-link" href="/pricing" onClick={() => dialog.current?.close()}>
-                            مشاهده تعرفه‌های جشنواره
-                        </Link>
-                    </div>
+                    <Link className="yalda-cta" href={yaldaOffer.contactUrl} onClick={() => dialog.current?.close()}>
+                        همین حالا سایت خودتو با تخفیف تهیه کن
+                    </Link>
                 </div>
             </dialog>
         </>

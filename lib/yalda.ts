@@ -3,7 +3,6 @@ export const yaldaOffer = {
     discount: 30,
     start: Date.parse('2026-12-19T00:00:00+03:30'),
     end: Date.parse('2026-12-23T00:00:00+03:30'),
-    deadline: 'پایان ۱ دی',
     contactUrl: '/contact?campaign=yalda-1405#project-form',
 };
 
