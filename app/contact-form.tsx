@@ -1,8 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { isYaldaActive, isYaldaProject } from '../lib/yalda';
+import { useYaldaActive } from './yalda-offer';
 
 export function ContactForm() {
+    const yaldaActive = useYaldaActive();
+    const [projectType, setProjectType] = useState('طراحی سایت شرکتی');
     const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
         'idle',
     );
@@ -12,12 +16,15 @@ export function ContactForm() {
         setStatus('sending');
         const formElement = event.currentTarget;
         const form = new FormData(formElement);
+        const requestedProject = String(form.get('projectType') || '');
+        const description = String(form.get('message') || '');
+        const claim = isYaldaActive() && isYaldaProject(requestedProject);
         const payload = {
             name: String(form.get('name') || ''),
             phone: String(form.get('phone') || ''),
             email: String(form.get('email') || ''),
-            projectType: String(form.get('projectType') || ''),
-            message: String(form.get('message') || ''),
+            projectType: requestedProject,
+            message: claim ? 'جشنواره یلدا ۱۴۰۵ | مشمول تخفیف ۳۰ درصدی هزینه طراحی سایت\n\n' + description : description,
             website: String(form.get('website') || ''),
         };
 
@@ -34,13 +41,20 @@ export function ContactForm() {
             if (!response.ok) throw new Error();
             setStatus('done');
             formElement.reset();
+            setProjectType('طراحی سایت شرکتی');
         } catch {
             setStatus('error');
         }
     }
 
     return (
-        <form className="contact-form mkt-contact-form" onSubmit={submit}>
+        <form id="project-form" className="contact-form mkt-contact-form" onSubmit={submit}>
+            {yaldaActive && isYaldaProject(projectType) && (
+                <div className="yalda-form-note">
+                    <strong>۳۰٪ تخفیف جشنواره یلدا</strong>
+                    <span>درخواست شما با تخفیف طراحی سایت ثبت می‌شود.</span>
+                </div>
+            )}
             <div className="contact-form-head">
                 <span>فرم بررسی پروژه</span>
                 <h2>درباره پروژه‌تان بنویسید</h2>
@@ -94,7 +108,7 @@ export function ContactForm() {
                 </label>
                 <label>
                     نوع پروژه
-                    <select name="projectType" defaultValue="طراحی سایت شرکتی">
+                    <select name="projectType" value={projectType} onChange={(event) => setProjectType(event.target.value)}>
                         <option>طراحی سایت شرکتی</option>
                         <option>فروشگاه اینترنتی</option>
                         <option>طراحی محصول اختصاصی</option>
@@ -111,6 +125,7 @@ export function ContactForm() {
                     rows={6}
                     required
                     minLength={10}
+                    maxLength={yaldaActive && isYaldaProject(projectType) ? 2900 : 3000}
                     placeholder="حوزه فعالیت، هدف اصلی وب‌سایت، امکانات موردنیاز و زمان تقریبی مدنظرتان را بنویسید."
                 />
             </label>

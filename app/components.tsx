@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import { logoPath, telegramUrl } from '../lib/brand';
+import { YaldaOffer } from './yalda-offer';
 
 const navigation = [
     ['/', 'صفحه اصلی'],
@@ -61,6 +62,7 @@ export function Header() {
         };
     }, [menuOpen]);
     return (
+        <>
         <header className="header site-header">
             <Script id="goftino-loader" strategy="afterInteractive">
                 {`
@@ -166,6 +168,8 @@ export function Header() {
                 </Link>
             </div>
         </header>
+        <YaldaOffer pause={menuOpen || pathname === '/contact'} />
+        </>
     );
 }
 export function Footer() {

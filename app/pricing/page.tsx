@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Footer, Header } from '../components';
 import { pageMetadata } from '../../lib/seo';
+import { YaldaPrice } from '../yalda-offer';
 
 export const metadata = pageMetadata(
     'هزینه و تعرفه طراحی سایت شرکتی و فروشگاهی',
@@ -12,7 +13,7 @@ const plans = [
     {
         name: 'سایت شرکتی پایه',
         audience: 'مناسب مجموعه‌های خدماتی و شرکت‌های کوچک',
-        price: 'شروع از ۳۸ میلیون تومان',
+        price: 38_000_000,
         time: 'زمان اجرا: حدود ۴ تا ۶ هفته',
         features: [
             'طراحی تا ۵ صفحه اصلی بر پایه هویت بصری برند',
@@ -25,7 +26,7 @@ const plans = [
     {
         name: 'سایت شرکتی پیشرفته',
         audience: 'مناسب برندهای در حال توسعه و شرکت‌های چندخدمتی',
-        price: 'شروع از ۶۸ میلیون تومان',
+        price: 68_000_000,
         time: 'زمان اجرا: حدود ۶ تا ۸ هفته',
         popular: true,
         features: [
@@ -39,7 +40,7 @@ const plans = [
     {
         name: 'فروشگاه و محصول اختصاصی',
         audience: 'مناسب فروش آنلاین و فرایندهای نرم‌افزاری ویژه',
-        price: 'برآورد پس از جلسه تحلیل',
+        price: undefined,
         time: 'زمان اجرا: از ۸ هفته',
         features: [
             'تحلیل فرایندها و تدوین محدوده دقیق پروژه',
@@ -110,7 +111,7 @@ export default function PricingPage() {
                                     <p>{plan.audience}</p>
                                 </header>
                                 <div className="pricing-amount">
-                                    <strong>{plan.price}</strong>
+                                    <YaldaPrice price={plan.price} />
                                     <p>{plan.time}</p>
                                 </div>
                                 <ul>

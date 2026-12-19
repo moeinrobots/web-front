@@ -1,0 +1,265 @@
+.yalda-strip {
+    background: #4b1728;
+    color: #fff1e0;
+}
+
+.yalda-strip button {
+    display: flex;
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 12px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: .82rem;
+    cursor: pointer;
+}
+
+.yalda-strip strong {
+    color: #ffe4a0;
+    font-weight: 900;
+}
+
+.yalda-strip-link {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.yalda-dialog {
+    inset: 0;
+    margin: auto;
+    width: min(760px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #e6d3c8;
+    border-radius: 24px;
+    background: #fff8f1;
+    color: #291a1e;
+    box-shadow: 0 30px 90px #22111b50;
+    overflow: auto;
+}
+
+.yalda-dialog::backdrop {
+    background: #181519b5;
+    backdrop-filter: blur(4px);
+}
+
+body:has(.yalda-dialog[open]) {
+    overflow: hidden;
+}
+
+.yalda-panel {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    position: relative;
+    min-height: 365px;
+}
+
+.yalda-close {
+    position: absolute;
+    inset-inline-end: 14px;
+    top: 14px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #decbc6;
+    background: #fff8f1;
+    color: #571729;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.yalda-visual {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    min-height: 240px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+    background: radial-gradient(ellipse at 20% 5%, #ac3c4c 0, transparent 70%), linear-gradient(135deg,#63162d,#30111d);
+    color: #fff0c8;
+}
+
+.yalda-orbit {
+    position: absolute;
+    z-index: -1;
+    width: min(42vw, 290px);
+    aspect-ratio: 1;
+    border: 1px solid #e9b8734f;
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px #e6a46a0c, 0 0 0 26px #e6a46a0a;
+}
+
+.yalda-orbit-first {
+    inset-block-start: -108px;
+    inset-inline-start: -90px;
+}
+
+.yalda-orbit-second {
+    inset-block-end: -126px;
+    inset-inline-end: -96px;
+}
+
+.yalda-number {
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(5.1rem, 11vw, 7.6rem);
+    font-weight: 900;
+    letter-spacing: -.075em;
+    line-height: 1;
+}
+
+.yalda-number span {
+    font-size: .44em;
+    margin-inline-start: .12em;
+}
+
+.yalda-visual-label {
+    margin-top: 15px;
+    font-weight: 800;
+    font-size: 1.02rem;
+}
+
+.yalda-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px clamp(22px, 5vw, 45px) 28px;
+}
+
+.yalda-eyebrow {
+    color: #93354a;
+    font-size: .78rem;
+    font-weight: 900;
+}
+
+.yalda-copy h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.9vw, 2.45rem);
+    line-height: 1.45;
+    font-weight: 900;
+}
+
+.yalda-copy p {
+    margin: 0;
+    line-height: 1.95;
+}
+
+#yalda-description {
+    color: #604750;
+    font-size: .92rem;
+}
+
+.yalda-copy .yalda-deadline {
+    color: #7d2942;
+    font-size: .83rem;
+    font-weight: 800;
+}
+
+.yalda-cta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 5px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #671a32;
+    color: #fff9eb;
+    font-size: .89rem;
+    font-weight: 900;
+}
+
+.yalda-cta:hover {
+    background: #86243b;
+}
+
+.yalda-price-link {
+    align-self: center;
+    color: #671a32;
+    font-size: .84rem;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.yalda-dialog :is(a, button):focus-visible {
+    outline: 2px solid #96485c;
+    outline-offset: 3px;
+}
+
+.yalda-old-price {
+    display: block;
+    margin: 0 0 4px;
+    color: #63585b;
+    font-size: .84rem;
+}
+
+.yalda-price-badge {
+    display: block;
+    width: fit-content;
+    margin-top: 7px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    color: #782436;
+    background: #fae4e6;
+    font-size: .78rem;
+    font-weight: 900;
+}
+
+#project-form {
+    scroll-margin-top: 95px;
+}
+
+.yalda-form-note {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 15px;
+    padding: 12px 16px;
+    border: 1px solid #e8bfc5;
+    border-radius: 12px;
+    background: #fff1ef;
+    color: #76243a;
+    font-size: .84rem;
+}
+
+@media (max-width: 580px) {
+    .yalda-strip button {
+        font-size: .72rem;
+        gap: 5px 9px;
+    }
+
+    .yalda-panel {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+    }
+
+    .yalda-visual {
+        min-height: 150px;
+        padding: 15px 12px;
+    }
+
+    .yalda-number {
+        font-size: 4.4rem;
+    }
+
+    .yalda-copy {
+        padding: 18px 22px 22px;
+        gap: 8px;
+    }
+
+    .yalda-copy h2 {
+        font-size: 1.6rem;
+    }
+}
