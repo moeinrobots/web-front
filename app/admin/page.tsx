@@ -49,7 +49,7 @@ type PostDraft = {
 };
 type Filter = 'all' | Lead['status'];
 type Section = 'requests' | 'posts';
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+const API = '/api';
 const statusLabels: Record<Lead['status'], string> = {
     new: 'جدید',
     contacted: 'تماس گرفته شد',

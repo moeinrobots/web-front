@@ -30,7 +30,7 @@ export function ContactForm() {
 
         try {
             const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'}/leads`,
+                '/api/leads',
                 {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
