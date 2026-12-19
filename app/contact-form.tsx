@@ -98,7 +98,7 @@ export function ContactForm() {
 
             <div className="form-row">
                 <label>
-                    ایمیل <small>اختیاری</small>
+                    <span>ایمیل <small>اختیاری</small></span>
                     <input
                         name="email"
                         type="email"

@@ -64,6 +64,16 @@
     color: #8a95aa;
     margin-right: 3px;
 }
+.mkt-contact-form .form-row {
+    align-items: end;
+}
+.mkt-contact-form .form-row label {
+    min-width: 0;
+}
+.mkt-contact-form .form-row :is(input, select) {
+    width: 100%;
+    height: calc(1.8em + 26px);
+}
 .mkt-contact-form input,
 .mkt-contact-form select,
 .mkt-contact-form textarea {
