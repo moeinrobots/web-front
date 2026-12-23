@@ -85,8 +85,8 @@ export default async function Home() {
                             <p className="studio-kicker">استودیو طراحی وب‌ساز</p>
                             <h1>طراحی سایت <em>برای کسب‌وکار شما</em></h1>
                             <p className="studio-lead">
-                                برای فروشگاه‌ها و کسب‌وکارها سایت طراحی می‌کنیم.
-                                از چیدن محصولات تا راه‌اندازی روی دامنهٔ شما و آموزش مدیریت سایت.
+                                برای فروش آنلاین محصولات یا دریافت سفارش خدمات، سایت فروشگاهی و شرکتی طراحی می‌کنیم.
+                                سایت را روی دامنهٔ شما راه‌اندازی می‌کنیم و مدیریت آن را به شما آموزش می‌دهیم.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact">

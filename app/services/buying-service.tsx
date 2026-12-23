@@ -1,3 +1,4 @@
+import { portfolio } from '../data';
 import Link from 'next/link';
 import { ProjectCard, ProjectPreview, type PortfolioItem } from '../portfolio/project-card';
 import type { BuyingContent } from './buying-content';
@@ -57,6 +58,13 @@ export function BuyingService({ title, intro, buying, projects }: Props) {
                 <div className="showcase-grid gallery-grid">
                     {projects.map((project) => <ProjectCard key={project.slug} item={project} heading="h3" />)}
                 </div>
+                {buying.projectSlugs.includes('goliranin') && (
+                    <nav className="actions" aria-label="نمونه‌کارهای بیشتر فروشگاهی">
+                        {portfolio.map(({ slug, title }) => (
+                            <Link key={slug} className="subpage-link" href={`/portfolio/${slug}`}>{title}</Link>
+                        ))}
+                    </nav>
+                )}
             </section>
 
             <section className="subpage-section pricing-benefits service-anchor" id="service-cost" aria-labelledby="service-cost-title">

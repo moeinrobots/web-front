@@ -9,6 +9,17 @@ import { ProjectPreview, type PortfolioItem } from '../project-card';
 import { storefrontCaseStudies, type StorefrontCaseStudy } from '../storefront-case-studies';
 import { storefronts } from '../storefronts';
 
+const examples: Record<string, [string, string]> = {
+    'jamin-carpet': ['فرش', 'مشتری ممکن است یک طرح را برای پذیرایی و راهرو بخواهد. در کاتالوگ جامین، انتخاب اندازه و رنگ در کنار مشخصات فنی به او کمک می‌کند همان طرح را در ابعاد مناسب هر فضا بررسی کند.'],
+    shikotip: ['عطر و ادکلن', 'در شیکوتیپ، خریدار آشنا با برند زارا می‌تواند سراغ مجموعه‌های آن برود. برای کسی که نام عطر را به خاطر ندارد، دسته‌بندی بر اساس رایحه نقطهٔ شروع دیگری برای انتخاب است.'],
+    bamshi: ['پوشاک', 'در ویترین بامشی، عکس مدل‌ها نقش اصلی را دارد. مشتری روی موبایل ابتدا برش و ظاهر لباس‌ها را در هر مجموعه مقایسه می‌کند و سپس مدل دلخواهش را برای بررسی بیشتر انتخاب می‌کند.'],
+    'rooznameh-divari': ['لوازم‌تحریر', 'برای خرید مدرسه، تفکیک نوشت‌افزار، کتاب و اکسسوری انتخاب را ساده‌تر می‌کند. در روزنامه دیواری، راهنمای خرید در کنار دسته‌بندی‌ها به والدینی کمک می‌کند که هنوز محصول مشخصی انتخاب نکرده‌اند.'],
+};
+
+function projectTitle(slug: string, name: string) {
+    return examples[slug] ? `طراحی سایت فروشگاهی ${examples[slug][0]} | ${name}` : name;
+}
+
 export function generateStaticParams() {
     return [...portfolio, ...storefronts.filter((item) => item.caseStudy)]
         .map(({ slug }) => ({ project: slug }));
@@ -27,7 +38,7 @@ export async function generateMetadata({
     const item = portfolio.find((p) => p.slug === project);
     return item
         ? pageMetadata(
-              `${item.title} | ${item.category}`,
+              projectTitle(project, item.title),
               item.description || item.result,
               `/portfolio/${project}`,
               item.cover_url,
@@ -66,8 +77,8 @@ export default async function ProjectPage({
             <main>
                 <PageHero
                     kicker="مطالعه موردی"
-                    title={item.title}
-                    text={`${item.category}؛ یک تجربه دیجیتال سریع، ساده و هدفمند.`}
+                    title={projectTitle(project, item.title)}
+                    text={item.result}
                 />
                 <section className="section container case-study">
                     <div className="case-show case-device-show">
@@ -114,9 +125,8 @@ export default async function ProjectPage({
                         <article>
                             <h2>راهکار وب‌ساز</h2>
                             <p>
-                                ساختار محتوا و مسیرهای اصلی کاربر متناسب با
-                                محصولات و نیازهای واقعی کسب‌وکار طراحی و برای
-                                نمایش درست در موبایل بهینه شد.
+                                {examples[project]?.[1] ?? item.result}{' '}
+                                <Link className="text-link" href="/services/ecommerce-website">امکانات طراحی سایت فروشگاهی</Link>
                             </p>
                         </article>
                     </div>
@@ -200,10 +210,10 @@ function StorefrontCasePage({ item, study }: { item: PortfolioItem; study: Store
                         </section>
                     ))}
                     <aside className="article-cta">
-                        <h2>برای فروشگاه اینترنتی خودتان برنامه‌ریزی کنید</h2>
+                        <h2>{study.corporate ? 'برای شرکت شما چه سایتی مناسب است؟' : 'برای فروشگاه اینترنتی خودتان برنامه‌ریزی کنید'}</h2>
                         <div className="studio-buttons">
-                            <Link className="studio-button studio-button-primary" href="/services/ecommerce-website">
-                                امکانات طراحی فروشگاه اینترنتی
+                            <Link className="studio-button studio-button-primary" href={study.corporate ? '/services/corporate-website' : '/services/ecommerce-website'}>
+                                {study.corporate ? 'امکانات طراحی سایت شرکتی' : 'امکانات طراحی فروشگاه اینترنتی'}
                             </Link>
                             <Link className="studio-button studio-button-outline" href="/pricing">هزینه و تعرفه طراحی سایت</Link>
                         </div>

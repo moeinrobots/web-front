@@ -144,6 +144,9 @@ export default async function ServicePage({
                                 </div>
                             </>
                         )}
+                        {slug === 'seo' && <Link className="text-link" href="/blog/technical-seo-basics">راهنمای سئوی فنی سایت</Link>}
+                        {slug === 'ui-ux' && <Link className="text-link" href="/blog/website-redesign-signs">چه زمانی به بازطراحی سایت نیاز داریم؟</Link>}
+                        {slug === 'custom-website' && <Link className="text-link" href="/blog/website-project-brief">برای برآورد پروژه چه اطلاعاتی آماده کنیم؟</Link>}
                         <h2>خدمات مرتبط</h2>
                         <div className="actions">
                             {related[slug].map((key) => (

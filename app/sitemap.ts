@@ -6,11 +6,14 @@ import { storefronts } from './portfolio/storefronts';
 import { servicePages } from './services/service-data';
 
 const updatedPages: Record<string, string> = {
-    '/': '2026-12-13',
-    '/portfolio': '2026-12-13',
+    '/': '2026-12-23',
+    '/services/seo': '2026-12-23',
+    '/services/custom-website': '2026-12-23',
+    '/services/ui-ux': '2026-12-23',
+    '/portfolio': '2026-12-23',
     '/pricing': '2026-12-13',
-    '/services/corporate-website': '2026-12-13',
-    '/services/ecommerce-website': '2026-12-13',
+    '/services/corporate-website': '2026-12-23',
+    '/services/ecommerce-website': '2026-12-23',
 };
 
 function validPostDate(value?: string | null) {
@@ -39,10 +42,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
         ...portfolio.map((item) => ({
             url: absoluteUrl(`/portfolio/${item.slug}`),
+            lastModified: '2026-12-23',
         })),
         ...storefronts.filter((item) => item.caseStudy).map((item) => ({
             url: absoluteUrl(`/portfolio/${item.slug}`),
-            lastModified: '2026-12-13',
+            lastModified: '2026-12-23',
         })),
         ...posts.map((post) => ({
             url: absoluteUrl(`/blog/${post.slug}`),
