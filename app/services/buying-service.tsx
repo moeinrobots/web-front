@@ -25,7 +25,7 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
             <header className="studio-hero offer-hero">
                 <div className="container studio-hero-grid">
                     <div>
-                        <p className="studio-kicker">طراحی اختصاصی با همکاری مستقیم و آنلاین</p>
+                        <p className="studio-kicker">همکاری مستقیم و آنلاین با طراح مستقل</p>
                         <h1>{title}</h1>
                         <p className="studio-lead">{intro}</p>
                         <dl className="offer-facts">

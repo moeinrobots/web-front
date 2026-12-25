@@ -12,6 +12,7 @@ import './studio.css';
 import './showroom.css';
 import './details.css';
 import './offers.css';
+import './journal.css';
 import './admin.css';
 import './yalda.css';
 import { logoPath, logoSize, siteName } from '../lib/brand';
