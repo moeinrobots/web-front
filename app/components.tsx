@@ -89,7 +89,7 @@ export function Header() {
                 <Link className="brand site-brand" href="/">
                     <BrandFavicon />
                     <span>
-                        وب‌ساز<small>طراحی برای رشد</small>
+                        وب‌ساز
                     </span>
                 </Link>
                 <button
@@ -125,7 +125,7 @@ export function Header() {
                         <Link className="brand site-brand" href="/">
                             <BrandFavicon />
                             <span>
-                                وب‌ساز<small>طراحی برای رشد</small>
+                                وب‌ساز
                             </span>
                         </Link>
                         <button
@@ -165,7 +165,7 @@ export function Header() {
                     </div>
                 </nav>
                 <Link className="btn primary nav-cta" href="/contact">
-                    <span className="nav-cta-dot"></span>درخواست مشاوره رایگان
+                    <span className="nav-cta-dot"></span>مشاورهٔ رایگان
                 </Link>
             </div>
         </header>

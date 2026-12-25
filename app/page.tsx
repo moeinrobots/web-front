@@ -5,7 +5,8 @@ import { getCollection } from '../lib/api';
 import { siteName, telegramUrl } from '../lib/brand';
 import { absoluteUrl, defaultDescription, jsonLd, logoSchema, organizationId, serviceAreas, websiteId } from '../lib/seo';
 import { editorialPosts } from './blog/editorial-posts';
-import { ProjectCard, ProjectPreview } from './portfolio/project-card';
+import { WorkPreview } from './work-preview';
+import { ProjectCard } from './portfolio/project-card';
 import { storefronts } from './portfolio/storefronts';
 
 const serviceRoutes: Record<string, string> = {
@@ -83,30 +84,22 @@ export default async function Home() {
                 <section className="studio-hero">
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
-                            <p className="studio-kicker">طراح مستقل وب‌ساز · همکاری آنلاین</p>
+                            <p className="studio-kicker">همکاری آنلاین و مستقیم با طراح مستقل</p>
                             <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
                             <p className="studio-lead">
-                                برای فروش محصولات یا معرفی خدماتتان، سایتی روی دامنهٔ خودتان طراحی می‌کنم.
-                                پیش از اجرا طرح را تأیید می‌کنید و هنگام تحویل، کار با پنل مدیریت را یاد می‌گیرید.
+                                برای کسب‌وکارتان سایتی می‌سازم که مشتری بتواند محصول بخرد یا درخواست خدمات ثبت کند.
+                                از تأیید طرح تا آموزش مدیریت سایت، مستقیم با من در ارتباطید.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact">
-                                    برآورد رایگان هزینه <span aria-hidden="true">←</span>
+                                    برآورد رایگان هزینه
                                 </Link>
                                 <Link className="studio-button studio-button-outline" href="/portfolio">دیدن نمونه‌کارها</Link>
                             </div>
-                            <p className="studio-hero-note">پیش از سفارش، <Link className="subpage-link" href="/pricing">قیمت و زمان اجرا</Link> را ببینید.{' '}
+                            <p className="studio-hero-note"><Link className="subpage-link" href="/pricing">تعرفه و زمان اجرا</Link><span aria-hidden="true">·</span>{' '}
                                 <a className="subpage-link" href={telegramUrl} target="_blank" rel="noreferrer">گفت‌وگو در تلگرام</a></p>
                         </div>
-                        <figure className="studio-hero-media">
-                            <ProjectPreview item={heroProject} sizes="(max-width: 760px) 85vw, 46vw" priority />
-                            <figcaption>
-                                <span>نمونه‌کار <strong>{heroProject.title}</strong></span>
-                                <a href={heroProject.website_url} target="_blank" rel="noreferrer">
-                                    دیدن سایت <span aria-hidden="true">↗</span>
-                                </a>
-                            </figcaption>
-                        </figure>
+                        <WorkPreview projects={[heroProject, ...featuredProjects]} />
                     </div>
                 </section>
 
@@ -123,7 +116,7 @@ export default async function Home() {
                         <div className="studio-section-heading">
                             <div>
                                 <p className="studio-kicker">نمونه‌کارهای منتخب</p>
-                                <h2 id="featured-work-title">قبل از سفارش، نمونه‌ها را ببینید</h2>
+                                <h2 id="featured-work-title">از ایده تا سایت واقعی</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
                                 همهٔ نمونه‌کارها <span aria-hidden="true">←</span>
@@ -141,7 +134,7 @@ export default async function Home() {
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
-                                <h2 id="home-services-title">طراحی سایت، متناسب با کاری که انجام می‌دهید</h2>
+                                <h2 id="home-services-title">خدمات طراحی و توسعهٔ سایت</h2>
                             </div>
                             <Link className="studio-text-link" href="/pricing">مشاهدهٔ تعرفه‌ها <span aria-hidden="true">←</span></Link>
                         </div>
