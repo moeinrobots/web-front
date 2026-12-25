@@ -1,8 +1,10 @@
+import { WorkPreview } from '../work-preview';
+import { corporateBase, customStoreDuration } from '../pricing/terms';
 import { storefrontCaseStudies } from '../portfolio/storefront-case-studies';
 import { storefronts } from '../portfolio/storefronts';
 import { portfolio } from '../data';
 import Link from 'next/link';
-import { ProjectCard, ProjectPreview, type PortfolioItem } from '../portfolio/project-card';
+import { ProjectCard, type PortfolioItem } from '../portfolio/project-card';
 import type { BuyingContent } from './buying-content';
 
 type Props = {
@@ -14,42 +16,37 @@ type Props = {
 };
 
 export function BuyingService({ service, title, intro, buying, projects }: Props) {
-    const [preview] = projects;
+    const shop = service === 'ecommerce-website';
+    const contact = shop ? '/contact?project=store#project-form' : '/contact?project=company#project-form';
+    const action = shop ? 'برآورد رایگان فروشگاه' : 'برآورد رایگان سایت شرکتی';
 
     return (
         <>
-            <header className="subpage-hero about-hero service-hero">
-                <div className="container about-hero-grid">
+            <header className="studio-hero offer-hero">
+                <div className="container studio-hero-grid">
                     <div>
-                        <p className="studio-kicker">همکاری آنلاین با طراح مستقل در سراسر ایران</p>
+                        <p className="studio-kicker">طراحی اختصاصی با همکاری مستقیم و آنلاین</p>
                         <h1>{title}</h1>
-                        <p className="subpage-lead">{intro}</p>
+                        <p className="studio-lead">{intro}</p>
+                        <dl className="offer-facts">
+                            <div><dt>هزینهٔ طراحی</dt><dd>{shop ? 'متناسب با امکانات' : `از ${(corporateBase.price / 1e6).toLocaleString('fa-IR')} میلیون تومان`}</dd></div>
+                            <div><dt>زمان اجرا</dt><dd>{shop ? customStoreDuration : corporateBase.duration}</dd></div>
+                        </dl>
                         <div className="studio-buttons">
-                            <Link className="studio-button studio-button-primary" href="/contact">
-                                برآورد رایگان پروژه <span aria-hidden="true">←</span>
-                            </Link>
-                            <a className="studio-button studio-button-outline" href="#service-examples">
-                                دیدن نمونه‌کارها
-                            </a>
+                            <Link className="studio-button studio-button-primary" href={contact}>{action}</Link>
+                            <a className="studio-button studio-button-outline" href="#service-examples">دیدن نمونه‌کارها</a>
                         </div>
+                        <p className="studio-hero-note"><a className="subpage-link" href="#service-cost">هزینه چطور محاسبه می‌شود؟</a></p>
                     </div>
-                    {preview && (
-                        <figure className="studio-hero-media">
-                            <ProjectPreview item={preview} sizes="(max-width: 760px) 90vw, 45vw" priority />
-                            <figcaption>
-                                <span>نمونه‌کار <strong>{preview.title}</strong></span>
-                                <a className="studio-text-link" href="#service-cost">هزینه و تعرفه ←</a>
-                            </figcaption>
-                        </figure>
-                    )}
+                    {projects.length > 0 && <WorkPreview projects={projects} />}
                 </div>
             </header>
 
             <section className="container subpage-section" aria-labelledby="service-features">
                 <div className="subpage-heading"><h2 id="service-features">{buying.featuresTitle}</h2></div>
                 <div className="pricing-benefits-grid service-feature-grid">
-                    {buying.features.map(({ title: feature, text }) => (
-                        <article key={feature}><h3>{feature}</h3><p>{text}</p></article>
+                    {buying.features.map(({ title: feature, text }, index) => (
+                        <article key={feature}><span className="feature-step" aria-hidden="true">{'۰۱۲۳۴'[index+1]}</span><h3>{feature}</h3><p>{text}</p></article>
                     ))}
                 </div>
             </section>
@@ -84,7 +81,7 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
                         <ul>
                             {buying.brief.map((item) => <li key={item}>{item}</li>)}
                         </ul>
-                        <Link className="studio-button studio-button-primary" href="/contact">درخواست مشاوره و برآورد</Link>
+                        <Link className="studio-button studio-button-primary" href={contact}>درخواست مشاوره و برآورد</Link>
                     </div>
                 </div>
             </section>
@@ -105,6 +102,13 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
                         ))}
                     </div>
                 </div>
+            </section>
+            <section className="container subpage-cta">
+                <div>
+                    <h2>{shop ? 'چه محصولی می‌فروشید؟' : 'کدام خدمات را می‌خواهید معرفی کنید؟'}</h2>
+                    <p>{shop ? 'تعداد تقریبی کالاها و روش ارسال را بنویسید تا هزینه و زمان ساخت فروشگاهتان را بررسی کنم.' : 'خدمات اصلی و هدف سایت را بنویسید تا برای تعداد صفحات و بودجهٔ شما پیشنهاد بدهم.'}</p>
+                </div>
+                <Link className="studio-button studio-button-light" href={contact}>{action}</Link>
             </section>
         </>
     );

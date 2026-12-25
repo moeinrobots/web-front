@@ -83,7 +83,7 @@ export default async function ServicePage({
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
             />
-            <main className={buying ? 'studio-subpage' : undefined}>
+            <main className={buying ? 'studio-subpage offer-page' : undefined}>
                 <nav className="container crumb" aria-label="مسیر صفحه">
                     <Link href="/">خانه</Link>
                     <span>›</span>

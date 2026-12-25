@@ -37,6 +37,13 @@ export function ContactForm() {
 
     const yaldaActive = useYaldaActive();
     const [projectType, setProjectType] = useState('طراحی سایت شرکتی');
+    const [plan, setPlan] = useState('');
+    useEffect(() => {
+        const choice = new URLSearchParams(window.location.search).get('project');
+        if (choice === 'store') setProjectType('فروشگاه اینترنتی');
+        if (choice === 'base') setPlan('سایت شرکتی پایه');
+        if (choice === 'advanced') setPlan('سایت شرکتی پیشرفته');
+    }, []);
     const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
         'idle',
     );
@@ -47,7 +54,7 @@ export function ContactForm() {
         const formElement = event.currentTarget;
         const form = new FormData(formElement);
         const requestedProject = String(form.get('projectType') || '');
-        const description = String(form.get('message') || '');
+        const description = (plan ? plan + '\n' : '') + String(form.get('message') || '');
         const claim = isYaldaActive() && isYaldaProject(requestedProject);
         const payload = {
             name: String(form.get('name') || ''),
@@ -70,6 +77,7 @@ export function ContactForm() {
             );
             if (!response.ok) throw new Error();
             setStatus('done');
+            setPlan('');
             formElement.reset();
             setProjectType('طراحی سایت شرکتی');
         } catch {
@@ -93,6 +101,7 @@ export function ContactForm() {
                 </p>
             </div>
 
+            {plan && <div className="chosen-plan">بستهٔ انتخابی شما، {plan}<button type="button" onClick={() => setPlan('')}>حذف انتخاب</button></div>}
             <input
                 className="hp"
                 name="website"
@@ -137,7 +146,7 @@ export function ContactForm() {
                 </label>
                 <label>
                     نوع پروژه
-                    <select name="projectType" value={projectType} onChange={(event) => setProjectType(event.target.value)}>
+                    <select name="projectType" value={projectType} onChange={(event) => { setProjectType(event.target.value); setPlan(''); }}>
                         <option>طراحی سایت شرکتی</option>
                         <option>فروشگاه اینترنتی</option>
                         <option>طراحی محصول اختصاصی</option>
@@ -155,7 +164,7 @@ export function ContactForm() {
                     rows={6}
                     required
                     minLength={10}
-                    maxLength={yaldaActive && isYaldaProject(projectType) ? 2900 : 3000}
+                    maxLength={yaldaActive && isYaldaProject(projectType) ? 2900 : plan ? 2950 : 3000}
                     placeholder="هدفتان و امکاناتی را که نیاز دارید بنویسید."
                     aria-label="شرح کوتاه پروژه"
                     aria-describedby="brief-example"

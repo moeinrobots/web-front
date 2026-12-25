@@ -13,7 +13,8 @@ export const metadata = pageMetadata(
 const plans = [
     {
         name: 'سایت شرکتی پایه',
-        audience: 'مناسب مجموعه‌های خدماتی و شرکت‌های کوچک',
+        key: 'base', short: 'شرکتی پایه', tag: 'تا ۵ صفحه', action: 'برآورد سایت پایه',
+        audience: 'برای معرفی کسب‌وکار، خدمات و راه‌های تماس',
         price: corporateBase.price,
         time: `زمان اجرا: ${corporateBase.duration}`,
         features: [
@@ -26,7 +27,8 @@ const plans = [
     },
     {
         name: 'سایت شرکتی پیشرفته',
-        audience: 'مناسب برندهای در حال توسعه و شرکت‌های چندخدمتی',
+        key: 'advanced', short: 'شرکتی پیشرفته', tag: 'تا ۱۰ صفحه', action: 'برآورد سایت پیشرفته',
+        audience: 'برای معرفی چند خدمت، انتشار مقاله و دریافت استعلام',
         price: corporateAdvanced.price,
         time: `زمان اجرا: ${corporateAdvanced.duration}`,
         popular: true,
@@ -39,8 +41,9 @@ const plans = [
         ],
     },
     {
-        name: 'فروشگاه و محصول اختصاصی',
-        audience: 'مناسب فروش آنلاین و فرایندهای نرم‌افزاری ویژه',
+        name: 'فروشگاه اینترنتی',
+        key: 'store', short: 'فروشگاهی', tag: 'امکانات سفارشی', action: 'برآورد فروشگاه',
+        audience: 'برای مدیریت کالا، پرداخت و پیگیری سفارش‌ها',
         price: undefined,
         time: `زمان اجرا: ${customStoreDuration}`,
         features: [
@@ -80,7 +83,7 @@ const pricingFaqs = [
     ],
     [
         'بعد از تحویل، چه مدت پشتیبانی دریافت می‌کنم؟',
-        'پشتیبانی سایت شرکتی پایه ۴۵ روز و سایت شرکتی پیشرفته سه ماه است. دوره پشتیبانی فروشگاه و محصول اختصاصی در پیشنهاد پروژه مشخص می‌شود.',
+        'پشتیبانی سایت شرکتی پایه ۴۵ روز و سایت شرکتی پیشرفته سه ماه است. دوره پشتیبانی فروشگاه اینترنتی در پیشنهاد پروژه مشخص می‌شود.',
     ],
 ];
 
@@ -91,14 +94,14 @@ export default function PricingPage() {
             <main className="studio-subpage pricing-page">
                 <header className="subpage-hero pricing-hero">
                     <div className="container">
-                        <p className="studio-kicker">تعرفه خدمات</p>
+                        <p className="studio-kicker">تعرفهٔ طراحی سایت</p>
                         <h1>هزینه طراحی سایت شرکتی و فروشگاهی</h1>
                         <p className="subpage-lead">
-                            امکانات و قیمت پایه بسته‌ها را مقایسه کنید. مبلغ دقیق پس از بررسی صفحات، قابلیت‌ها و محتوای پروژه مشخص می‌شود.
+                            هزینه و زمان اجرا را مقایسه کنید. پیش از شروع، جزئیات کار و مبلغ نهایی را در یک پیشنهاد مکتوب دریافت می‌کنید.
                         </p>
-                        <Link className="studio-button studio-button-light" href="/contact">
-                            درخواست برآورد دقیق <span aria-hidden="true">←</span>
-                        </Link>
+                        <nav className="plan-jumps" aria-label="انتخاب بسته">
+                            {plans.map(plan => <a key={plan.key} href={'#'+plan.key}>{plan.short}</a>)}
+                        </nav>
                     </div>
                 </header>
 
@@ -106,8 +109,9 @@ export default function PricingPage() {
                     <h2 className="sr-only" id="plan-heading">مقایسه بسته‌های طراحی سایت</h2>
                     <div className="pricing-plan-grid">
                         {plans.map((plan) => (
-                            <article className={plan.popular ? 'pricing-card pricing-featured' : 'pricing-card'} key={plan.name}>
+                            <article id={plan.key} className={plan.popular ? 'pricing-card pricing-featured' : 'pricing-card'} key={plan.name}>
                                 <header>
+                                    <span className="plan-tag">{plan.tag}</span>
                                     <h3>{plan.name}</h3>
                                     <p>{plan.audience}</p>
                                 </header>
@@ -122,16 +126,17 @@ export default function PricingPage() {
                                 </ul>
                                 <Link
                                     className={`studio-button ${plan.popular ? 'studio-button-primary' : 'studio-button-outline'}`}
-                                    href="/contact"
+                                    href={`/contact?project=${plan.key}#project-form`}
                                     aria-label={`درخواست برآورد برای ${plan.name}`}
                                 >
-                                    درخواست برآورد <span aria-hidden="true">←</span>
+                                    {plan.action}
                                 </Link>
                             </article>
                         ))}
                     </div>
                     <p className="pricing-note">
                         هزینه دامنه، میزبانی و خدمات جانبی مانند پیامک و درگاه جداگانه محاسبه می‌شود.
+                        {' '}<Link className="studio-text-link" href="/services/custom-website">طراحی محصول اختصاصی ←</Link>
                     </p>
                 </section>
 
@@ -192,7 +197,7 @@ export default function PricingPage() {
                         <h2>برای پروژه خودتان قیمت بگیرید</h2>
                         <p>نوع سایت و امکانات مدنظرتان را در فرم برآورد بنویسید.</p>
                     </div>
-                    <Link className="studio-button studio-button-light" href="/contact">رفتن به فرم برآورد</Link>
+                    <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست برآورد رایگان</Link>
                 </section>
             </main>
             <Footer />
