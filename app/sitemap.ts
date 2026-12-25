@@ -12,7 +12,7 @@ const updatedPages: Record<string, string> = {
     '/services/seo': '2026-12-23',
     '/services/custom-website': '2026-12-25',
     '/services/ui-ux': '2026-12-23',
-    '/portfolio': '2026-12-23',
+    '/portfolio': '2026-12-25',
     '/pricing': '2026-12-13',
     '/services/corporate-website': '2026-12-25',
     '/services/ecommerce-website': '2026-12-23',
@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
         ...storefronts.filter((item) => item.caseStudy).map((item) => ({
             url: absoluteUrl(`/portfolio/${item.slug}`),
-            lastModified: '2026-12-23',
+            lastModified: ['goliranin', 'azaryadak98', 'isatisbargh'].includes(item.slug) ? '2026-12-23' : '2026-12-25',
         })),
         ...posts.map((post) => ({
             url: absoluteUrl(`/blog/${post.slug}`),

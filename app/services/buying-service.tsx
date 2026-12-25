@@ -1,16 +1,19 @@
+import { storefrontCaseStudies } from '../portfolio/storefront-case-studies';
+import { storefronts } from '../portfolio/storefronts';
 import { portfolio } from '../data';
 import Link from 'next/link';
 import { ProjectCard, ProjectPreview, type PortfolioItem } from '../portfolio/project-card';
 import type { BuyingContent } from './buying-content';
 
 type Props = {
+    service: string;
     title: string;
     intro: string;
     buying: BuyingContent;
     projects: PortfolioItem[];
 };
 
-export function BuyingService({ title, intro, buying, projects }: Props) {
+export function BuyingService({ service, title, intro, buying, projects }: Props) {
     const [preview] = projects;
 
     return (
@@ -58,9 +61,10 @@ export function BuyingService({ title, intro, buying, projects }: Props) {
                 <div className="showcase-grid gallery-grid">
                     {projects.map((project) => <ProjectCard key={project.slug} item={project} heading="h3" />)}
                 </div>
-                {buying.projectSlugs.includes('goliranin') && (
+                {service === 'ecommerce-website' && (
                     <nav className="actions" aria-label="نمونه‌کارهای بیشتر فروشگاهی">
-                        {portfolio.map(({ slug, title }) => (
+                        {[...storefronts.filter(item => item.caseStudy && !buying.projectSlugs.includes(item.slug)
+                            && !storefrontCaseStudies[item.slug]?.corporate), ...portfolio].map(({ slug, title }) => (
                             <Link key={slug} className="subpage-link" href={`/portfolio/${slug}`}>{title}</Link>
                         ))}
                     </nav>

@@ -92,7 +92,7 @@ export default async function ServicePage({
                     <span aria-current="page">{item.title}</span>
                 </nav>
                 {buying ? (
-                    <BuyingService title={item.title} intro={item.intro} buying={buying} projects={projects} />
+                    <BuyingService service={slug} title={item.title} intro={item.intro} buying={buying} projects={projects} />
                 ) : (
                     <>
                         <PageHero kicker="خدمات وب‌ساز" title={item.title} text={item.intro} />

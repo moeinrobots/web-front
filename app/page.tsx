@@ -33,7 +33,7 @@ const projectSteps = [
 ];
 
 const heroProject = storefronts.find((project) => project.slug === 'goliranin') ?? storefronts[0];
-const featuredProjects = ['mehmandoost-office', 'almatelstore', 'azaryadak98'].flatMap((slug) =>
+const featuredProjects = ['mehmandoost-office', 'babystyle-store', 'dibakalaa'].flatMap((slug) =>
     storefronts.filter((project) => project.slug === slug),
 );
 
@@ -192,6 +192,14 @@ export default async function Home() {
                                     <Link className="subpage-link" href="/services/ecommerce-website">سایت فروشگاهی</Link> مناسب است.
                                     اگر قیمت به بازدید محل یا مشخصات سفارش بستگی دارد، مثل اجرای تأسیسات، با{' '}
                                     <Link className="subpage-link" href="/services/corporate-website">سایت شرکتی و فرم استعلام قیمت</Link> شروع کنید.
+                                </p>
+                            </details>
+                            <details>
+                                <summary>نمونهٔ طراحی سایت برای یک تولیدی در مشهد دارید؟</summary>
+                                <p>
+                                    در <Link className="subpage-link" href="/portfolio/mehmandoost-office">پروژهٔ مبلمان اداری مهماندوست</Link> می‌توانید
+                                    کاتالوگ محصولات را روی گوشی و دسکتاپ ببینید. اگر تولیدی شما هم سفارش با ابعاد یا رنگ سفارشی می‌پذیرد،
+                                    برای برآورد اولیه یک عکس محصول و گزینه‌هایی را که روی قیمت تأثیر دارند بفرستید.
                                 </p>
                             </details>
                             {liveFaqs.slice(0, 5).map((faq) => (
