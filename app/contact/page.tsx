@@ -16,9 +16,9 @@ export default function ContactPage() {
             <main className="studio-contact-page">
                 <section className="studio-contact-intro">
                     <div className="container">
-                        <p className="studio-kicker">برآورد رایگان پروژه</p>
+                        <p className="studio-kicker">مشاورهٔ آنلاین یا تلفنی با طراح مستقل</p>
                         <h1>برای سایت‌تان چه برنامه‌ای دارید؟</h1>
-                        <p>برای برآورد رایگان، نوع فعالیت و امکانات موردنیازتان را بنویسید. مثلاً «فروشگاه پوشاک با ۵۰ محصول، ارسال با پیک در مشهد و پست به سایر شهرها».</p>
+                        <p>برای برآورد رایگان، نوع فعالیت و امکانات موردنیازتان را بنویسید. مثلاً «فروشگاه پوشاک با ۵۰ محصول، ارسال با پیک و پست».</p>
                     </div>
                 </section>
 
@@ -56,7 +56,7 @@ export default function ContactPage() {
                             >
                                 <i>➤</i>
                                 <span>
-                                    <small>پشتیبانی تلگرام</small>
+                                    <small>گفت‌وگوی مستقیم با طراح در تلگرام</small>
                                     <b dir="ltr">@{telegramHandle}</b>
                                 </span>
                             </a>
@@ -69,10 +69,9 @@ export default function ContactPage() {
                             </div>
 
                             <div className="mkt-meeting-note">
-                                <b>جلسه آنلاین یا تلفنی</b>
+                                <b>همکاری کاملاً غیرحضوری</b>
                                 <p>
-                                    جلسه‌های بررسی پروژه با هماهنگی قبلی،
-                                    به‌صورت آنلاین یا تلفنی برگزار می‌شوند.
+                                    دفتر پذیرش حضوری ندارم. برای هماهنگی جلسهٔ آنلاین یا تماس تلفنی، فرم را پر کنید یا در تلگرام پیام بدهید.
                                 </p>
                             </div>
                         </aside>

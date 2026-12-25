@@ -12,9 +12,9 @@ const navigation = [
     ['/services', 'خدمات'],
     ['/portfolio', 'نمونه‌کارها'],
     ['/pricing', 'تعرفه‌ها'],
-    ['/about', 'درباره ما'],
+    ['/about', 'درباره طراح'],
     ['/blog', 'وبلاگ'],
-    ['/contact', 'تماس با ما'],
+    ['/contact', 'تماس با طراح'],
 ];
 
 const BrandFavicon = () => (
@@ -181,8 +181,7 @@ export function Footer() {
                         <BrandFavicon /> وب‌ساز
                     </Link>
                     <p>
-                        طراحی و توسعه وب‌سایت‌های مدرن، سریع و هدفمند برای رشد
-                        واقعی کسب‌وکارها.
+                        طراحی سایت فروشگاهی و شرکتی با همکاری مستقیم و آنلاین در سراسر ایران.
                     </p>
                 </div>
                 <div>
@@ -201,12 +200,12 @@ export function Footer() {
                 <div>
                     <b>دسترسی سریع</b>
                     <Link href="/portfolio">نمونه‌کارها</Link>
-                    <Link href="/about">درباره ما</Link>
+                    <Link href="/about">درباره طراح</Link>
                     <Link href="/blog">مجله وب‌ساز</Link>
-                    <Link href="/contact">تماس با ما</Link>
+                    <Link href="/contact">تماس با طراح</Link>
                 </div>
                 <div>
-                    <b>ارتباط با ما</b>
+                    <b>ارتباط مستقیم</b>
                     <ContactCall label="تماس جهت مشاوره" />
                     <a
                         href={telegramUrl}

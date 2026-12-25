@@ -15,7 +15,7 @@ const updatedPages: Record<string, string> = {
     '/portfolio': '2026-12-25',
     '/pricing': '2026-12-13',
     '/services/corporate-website': '2026-12-25',
-    '/services/ecommerce-website': '2026-12-23',
+    '/services/ecommerce-website': '2026-12-25',
 };
 
 function validPostDate(value?: string | null) {

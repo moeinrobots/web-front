@@ -27,9 +27,9 @@ const serviceIcons: Record<string, string> = {
 };
 
 const projectSteps = [
-    { title: 'شناخت و برآورد', text: 'هدف و نیازهای سایت را بررسی می‌کنیم و محدوده، زمان و هزینهٔ پروژه را مشخص می‌کنیم.' },
-    { title: 'طراحی و توسعه', text: 'ساختار صفحات و رابط کاربری را طراحی می‌کنیم و پس از تأیید شما توسعه را شروع می‌کنیم.' },
-    { title: 'انتشار و تحویل', text: 'سایت را روی دامنهٔ شما منتشر می‌کنیم و شیوهٔ کار با آن را توضیح می‌دهیم.' },
+    { title: 'شناخت و برآورد', text: 'نیازهای سایت را بررسی می‌کنم و پیشنهاد مکتوب شامل امکانات، زمان و هزینه را می‌فرستم.' },
+    { title: 'طراحی و توسعه', text: 'طرح اولیه را آنلاین می‌بینید و نظر می‌دهید. پس از تأیید شما پیاده‌سازی را شروع می‌کنم.' },
+    { title: 'انتشار و تحویل', text: 'سایت را روی دامنهٔ شما منتشر می‌کنم و کار با پنل مدیریت را آنلاین آموزش می‌دهم.' },
 ];
 
 const heroProject = storefronts.find((project) => project.slug === 'goliranin') ?? storefronts[0];
@@ -83,11 +83,11 @@ export default async function Home() {
                 <section className="studio-hero">
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
-                            <p className="studio-kicker">استودیو طراحی وب‌ساز</p>
-                            <h1>طراحی سایت <em>در مشهد</em></h1>
+                            <p className="studio-kicker">وب‌ساز · همکاری مستقیم با طراح مستقل</p>
+                            <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
                             <p className="studio-lead">
-                                برای کسب‌وکارهای مشهد و سراسر ایران، سایت فروشگاهی و شرکتی طراحی می‌کنیم.
-                                سایت را روی دامنهٔ شما راه‌اندازی می‌کنیم و مدیریت آن را به شما آموزش می‌دهیم.
+                                از هر جای ایران می‌توانید آنلاین با من کار کنید.
+                                طرح اولیه را با هم بررسی می‌کنیم، بعد سایت را روی دامنهٔ شما راه‌اندازی می‌کنم و مدیریت آن را به شما یاد می‌دهم.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact">
@@ -95,7 +95,8 @@ export default async function Home() {
                                 </Link>
                                 <Link className="studio-button studio-button-outline" href="/portfolio">دیدن نمونه‌کارها</Link>
                             </div>
-                            <p className="studio-hero-note">پیش از شروع، محدودهٔ کار، زمان و هزینه را با هم مشخص می‌کنیم.</p>
+                            <p className="studio-hero-note">پیش از شروع، زمان و هزینه را مکتوب می‌فرستم.{' '}
+                                <a className="subpage-link" href={telegramUrl} target="_blank" rel="noreferrer">گفت‌وگو در تلگرام</a></p>
                         </div>
                         <figure className="studio-hero-media">
                             <ProjectPreview item={heroProject} sizes="(max-width: 760px) 85vw, 46vw" priority />
@@ -186,9 +187,15 @@ export default async function Home() {
                         </div>
                         <div className="studio-faq-list">
                             <details>
-                                <summary>برای فروش در مشهد، سایت فروشگاهی لازم دارم یا سایت شرکتی؟</summary>
+                                <summary>برای سفارش سایت باید حضوری مراجعه کنم؟</summary>
+                                <p>خیر. من طراح مستقل هستم و دفتر پذیرش حضوری ندارم. از مشاوره تا تحویل، مستقیم با من در ارتباطید. برای شروع، در{' '}
+                                    <Link className="subpage-link" href="/contact">فرم برآورد رایگان</Link> بنویسید چه می‌فروشید یا چه خدمتی ارائه می‌دهید.
+                                </p>
+                            </details>
+                            <details>
+                                <summary>سایت فروشگاهی لازم دارم یا سایت شرکتی؟</summary>
                                 <p>
-                                    اگر مشتری باید رنگ و سایز را انتخاب کند و هزینهٔ ارسال با پیک در مشهد یا پست به شهرهای دیگر را ببیند،{' '}
+                                    اگر مشتری باید رنگ و سایز را انتخاب کند و هزینهٔ ارسال با پیک یا پست را ببیند،{' '}
                                     <Link className="subpage-link" href="/services/ecommerce-website">سایت فروشگاهی</Link> مناسب است.
                                     اگر قیمت به بازدید محل یا مشخصات سفارش بستگی دارد، مثل اجرای تأسیسات، با{' '}
                                     <Link className="subpage-link" href="/services/corporate-website">سایت شرکتی و فرم استعلام قیمت</Link> شروع کنید.

@@ -4,9 +4,9 @@ import { logoPath, logoSize, siteName } from './brand';
 export const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://websaz.site'
 ).replace(/\/+$/, '');
-export const homeTitle = 'طراحی سایت در مشهد | نمونه‌کار و تعرفه طراحی سایت';
+export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی | سفارش آنلاین و تعرفه';
 export const defaultDescription =
-    'طراحی سایت فروشگاهی و شرکتی در مشهد و همکاری آنلاین در سراسر ایران. نمونه‌کارهای وب‌ساز و تعرفه‌ها را مقایسه کنید و برآورد رایگان زمان و هزینه بگیرید.';
+    'برای طراحی سایت فروشگاهی یا شرکتی مستقیم با طراح مستقل وب‌ساز در ارتباط باشید. نمونه‌کار و تعرفه را ببینید و از هر جای ایران برآورد رایگان بگیرید.';
 export const shareImagePath = '/websaz-share.jpg';
 export const indexable = process.env.VERCEL_ENV !== 'preview';
 
@@ -15,7 +15,6 @@ export function absoluteUrl(path = '/') {
 }
 
 export const serviceAreas = [
-    { '@type': 'City', name: 'مشهد' },
     { '@type': 'Country', name: 'ایران' },
 ];
 export const organizationId = `${absoluteUrl('/')}#organization`;
