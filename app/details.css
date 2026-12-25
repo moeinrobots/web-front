@@ -126,3 +126,28 @@
     .studio-gallery .studio-gallery-intro h1 {font-size:clamp(1.55rem,6.8vw,2.4rem)}
     .studio-gallery .studio-gallery-content {padding-top:20px}
 }
+#project-form #brief-example {
+    display:block;
+    margin:6px 0 10px;
+    padding:10px 14px;
+    font-size:.86rem;
+    line-height:1.9;
+    font-weight:450;
+    background:#edf6ed;
+    border-inline-start:3px solid #498464;
+    border-radius:10px;
+    color:#27523e;
+}
+#project-form input[dir=ltr] {text-align:right}
+#project-form .form-message:empty {display:none}
+@media (max-width:900px) {
+    body:has(#project-form[data-in-chat-area]) iframe#goftino_w.goftino-wakeup {
+        visibility:hidden !important;
+        pointer-events:none !important;
+    }
+    #project-form :is(input,textarea,select):not(.hp) {
+        font-size:16px;
+        scroll-margin-block:96px;
+    }
+    #project-form .contact-submit-row button {min-height:50px}
+}

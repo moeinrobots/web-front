@@ -1,10 +1,40 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isYaldaActive, isYaldaProject } from '../lib/yalda';
 import { useYaldaActive } from './yalda-offer';
 
+const examples: Record<string, string> = {
+    'طراحی سایت شرکتی': 'برای شرکت معماری‌ام سایتی می‌خواهم که پروژه‌هایم را نمایش دهد و فرم درخواست مشاوره داشته باشد.',
+    'فروشگاه اینترنتی': '۵۰ مدل لباس دارم. مشتری باید رنگ و سایز را انتخاب کند، آنلاین پرداخت کند و روش ارسال را مشخص کند.',
+    'طراحی محصول اختصاصی': 'برای آموزشگاهم سامانه‌ای می‌خواهم که هنرجو بتواند کلاس رزرو کند و برنامه‌اش را ببیند.',
+    'بازطراحی و بهبود سایت': 'در سایت فعلی، پیدا کردن محصولات در موبایل سخت است. می‌خواهم جست‌وجو و دسته‌بندی بهتر شود.',
+    'سئو و بهینه‌سازی': 'می‌خواهم صفحات محصولاتم برای جست‌وجوهایی مثل «خرید فرش دستباف» بیشتر دیده شوند.',
+};
+
 export function ContactForm() {
+    const formRef = useRef<HTMLFormElement>(null);
+    useEffect(() => {
+        const form = formRef.current;
+        if (!form || !window.IntersectionObserver) return;
+        // Observe only the bottom strip occupied by the floating chat launcher.
+        let observer: IntersectionObserver | undefined;
+        function observeLauncherArea() {
+            observer?.disconnect();
+            if (!form) return;
+            observer = new IntersectionObserver(([entry]) => {
+                form.toggleAttribute('data-in-chat-area', entry.isIntersecting);
+            }, { rootMargin: `-${Math.max(0, window.innerHeight - 108)}px 0px 0px 0px` });
+            observer.observe(form);
+        }
+        observeLauncherArea();
+        window.addEventListener('resize', observeLauncherArea);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener('resize', observeLauncherArea);
+        };
+    }, []);
+
     const yaldaActive = useYaldaActive();
     const [projectType, setProjectType] = useState('طراحی سایت شرکتی');
     const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
@@ -48,7 +78,7 @@ export function ContactForm() {
     }
 
     return (
-        <form id="project-form" className="contact-form mkt-contact-form" onSubmit={submit}>
+        <form ref={formRef} id="project-form" className="contact-form mkt-contact-form" onSubmit={submit}>
             {yaldaActive && isYaldaProject(projectType) && (
                 <div className="yalda-form-note">
                     <strong>۳۰٪ تخفیف جشنواره یلدا</strong>
@@ -85,7 +115,7 @@ export function ContactForm() {
                 <label>
                     شماره تماس
                     <input
-                        name="phone"
+                        name="phone" type="tel" dir="ltr"
                         required
                         minLength={8}
                         inputMode="tel"
@@ -100,7 +130,7 @@ export function ContactForm() {
                     <span>ایمیل <small>اختیاری</small></span>
                     <input
                         name="email"
-                        type="email"
+                        type="email" dir="ltr"
                         autoComplete="email"
                         placeholder="name@company.com"
                     />
@@ -119,13 +149,16 @@ export function ContactForm() {
 
             <label>
                 شرح کوتاه پروژه
+                <span id="brief-example" aria-live="polite">مثلاً {examples[projectType]}</span>
                 <textarea
                     name="message"
                     rows={6}
                     required
                     minLength={10}
                     maxLength={yaldaActive && isYaldaProject(projectType) ? 2900 : 3000}
-                    placeholder="حوزه فعالیت، هدف اصلی وب‌سایت، امکانات موردنیاز و زمان تقریبی مدنظرتان را بنویسید."
+                    placeholder="هدفتان و امکاناتی را که نیاز دارید بنویسید."
+                    aria-label="شرح کوتاه پروژه"
+                    aria-describedby="brief-example"
                 />
             </label>
 
@@ -137,7 +170,7 @@ export function ContactForm() {
                 >
                     {status === 'sending'
                         ? 'در حال ثبت درخواست…'
-                        : 'ثبت درخواست بررسی پروژه'}
+                        : 'درخواست برآورد رایگان'}
                 </button>
                 <small>
                     اطلاعات شما فقط برای بررسی همین درخواست استفاده می‌شود.
