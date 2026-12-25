@@ -83,19 +83,19 @@ export default async function Home() {
                 <section className="studio-hero">
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
-                            <p className="studio-kicker">وب‌ساز · همکاری مستقیم با طراح مستقل</p>
+                            <p className="studio-kicker">طراح مستقل وب‌ساز · همکاری آنلاین</p>
                             <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
                             <p className="studio-lead">
-                                از هر جای ایران می‌توانید آنلاین با من کار کنید.
-                                طرح اولیه را با هم بررسی می‌کنیم، بعد سایت را روی دامنهٔ شما راه‌اندازی می‌کنم و مدیریت آن را به شما یاد می‌دهم.
+                                برای فروش محصولات یا معرفی خدماتتان، سایتی روی دامنهٔ خودتان طراحی می‌کنم.
+                                پیش از اجرا طرح را تأیید می‌کنید و هنگام تحویل، کار با پنل مدیریت را یاد می‌گیرید.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact">
-                                    برآورد رایگان پروژه <span aria-hidden="true">←</span>
+                                    برآورد رایگان هزینه <span aria-hidden="true">←</span>
                                 </Link>
                                 <Link className="studio-button studio-button-outline" href="/portfolio">دیدن نمونه‌کارها</Link>
                             </div>
-                            <p className="studio-hero-note">پیش از شروع، زمان و هزینه را مکتوب می‌فرستم.{' '}
+                            <p className="studio-hero-note">پیش از سفارش، <Link className="subpage-link" href="/pricing">قیمت و زمان اجرا</Link> را ببینید.{' '}
                                 <a className="subpage-link" href={telegramUrl} target="_blank" rel="noreferrer">گفت‌وگو در تلگرام</a></p>
                         </div>
                         <figure className="studio-hero-media">
@@ -187,8 +187,8 @@ export default async function Home() {
                         </div>
                         <div className="studio-faq-list">
                             <details>
-                                <summary>برای سفارش سایت باید حضوری مراجعه کنم؟</summary>
-                                <p>خیر. من طراح مستقل هستم و دفتر پذیرش حضوری ندارم. از مشاوره تا تحویل، مستقیم با من در ارتباطید. برای شروع، در{' '}
+                                <summary>سفارش آنلاین سایت چطور پیش می‌رود؟</summary>
+                                <p>ابتدا تلفنی یا آنلاین دربارهٔ نیازتان صحبت می‌کنیم. سپس امکانات، هزینه و زمان اجرا را مکتوب می‌فرستم. برای شروع، در{' '}
                                     <Link className="subpage-link" href="/contact">فرم برآورد رایگان</Link> بنویسید چه می‌فروشید یا چه خدمتی ارائه می‌دهید.
                                 </p>
                             </details>
@@ -202,7 +202,7 @@ export default async function Home() {
                                 </p>
                             </details>
                             <details>
-                                <summary>نمونهٔ طراحی سایت برای یک تولیدی در مشهد دارید؟</summary>
+                                <summary>نمونهٔ طراحی سایت برای یک تولیدی دارید؟</summary>
                                 <p>
                                     در <Link className="subpage-link" href="/portfolio/mehmandoost-office">پروژهٔ مبلمان اداری مهماندوست</Link> می‌توانید
                                     کاتالوگ محصولات را روی گوشی و دسکتاپ ببینید. اگر تولیدی شما هم سفارش با ابعاد یا رنگ سفارشی می‌پذیرد،
@@ -242,8 +242,8 @@ export default async function Home() {
                 <section className="container studio-contact">
                     <div className="studio-contact-panel">
                         <div>
-                            <h2>دربارهٔ سایت بعدی‌تان صحبت کنیم</h2>
-                            <p>کمی از کسب‌وکارتان بگویید تا مسیر اجرا و هزینهٔ تقریبی را بررسی کنیم.</p>
+                            <h2>هزینهٔ سایت شما چقدر می‌شود؟</h2>
+                            <p>برای برآورد اولیه کافی است بگویید چه می‌فروشید یا چه خدماتی ارائه می‌دهید و مشتری چه کاری باید در سایت انجام دهد.</p>
                         </div>
                         <div className="studio-buttons">
                             <Link className="studio-button studio-button-light" href="/contact">درخواست مشاورهٔ رایگان <span aria-hidden="true">←</span></Link>

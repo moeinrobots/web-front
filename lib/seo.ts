@@ -4,9 +4,9 @@ import { logoPath, logoSize, siteName } from './brand';
 export const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://websaz.site'
 ).replace(/\/+$/, '');
-export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی | سفارش آنلاین و تعرفه';
+export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی | نمونه‌کار و قیمت';
 export const defaultDescription =
-    'برای طراحی سایت فروشگاهی یا شرکتی مستقیم با طراح مستقل وب‌ساز در ارتباط باشید. نمونه‌کار و تعرفه را ببینید و از هر جای ایران برآورد رایگان بگیرید.';
+    'نمونه‌کارهای طراحی سایت فروشگاهی و شرکتی را ببینید، تعرفه‌ها را مقایسه کنید و پیش از سفارش، برآورد رایگان هزینه و زمان اجرا را مستقیم از طراح بگیرید.';
 export const shareImagePath = '/websaz-share.jpg';
 export const indexable = process.env.VERCEL_ENV !== 'preview';
 
