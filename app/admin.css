@@ -23,8 +23,8 @@
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 15% 15%, #294faa 0, transparent 35%),
-        radial-gradient(circle at 90% 80%, #1c3474 0, transparent 35%), #071737;
+        radial-gradient(circle at 15% 15%, #22684f 0, transparent 35%),
+        radial-gradient(circle at 90% 80%, #175540 0, transparent 35%), #0a3027;
     color: #fff;
     padding: 58px clamp(40px, 7vw, 110px);
     display: flex;
@@ -37,7 +37,7 @@
     position: absolute;
     width: 360px;
     height: 360px;
-    border: 1px solid rgba(119, 151, 255, 0.16);
+    border: 1px solid rgba(184, 232, 183, 0.16);
     border-radius: 50%;
     left: -120px;
     bottom: -120px;
@@ -61,7 +61,7 @@
     width: 34px;
     height: 34px;
     border-radius: 11px;
-    background: linear-gradient(135deg, #3157f6, #7a68ff);
+    background: linear-gradient(135deg, #16563f, #398664);
     display: grid;
     place-items: center;
 }
@@ -76,7 +76,7 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.07);
     border-radius: 30px;
-    color: #b9c9ff;
+    color: #d9ffa0;
     font-size: 10px;
 }
 .login-showcase h1 {
@@ -85,7 +85,7 @@
     margin: 19px 0 12px;
 }
 .login-showcase p {
-    color: #aebbd9;
+    color: #c6e1d3;
     font-size: 13px;
     max-width: 530px;
 }
@@ -100,10 +100,10 @@
     background: rgba(255, 255, 255, 0.07);
     border-radius: 8px;
     padding: 6px 10px;
-    color: #d2dcf4;
+    color: #e0efe6;
 }
 .login-showcase > small {
-    color: #7383a8;
+    color: #a0c8b3;
 }
 .login-form-wrap {
     display: grid;
@@ -148,7 +148,7 @@
 }
 .login-input:focus-within {
     border-color: var(--blue);
-    box-shadow: 0 0 0 4px rgba(49, 87, 246, 0.08);
+    box-shadow: 0 0 0 4px rgba(42, 121, 86, 0.08);
     background: #fff;
 }
 .login-input > span {
@@ -208,7 +208,7 @@
 }
 .dashboard {
     min-height: 100vh;
-    background: #f5f7fb;
+    background: #f6f9f5;
     padding-right: 255px;
     overflow-x: clip;
 }
@@ -219,7 +219,7 @@
     top: 0;
     bottom: 0;
     width: 255px;
-    background: #08152f;
+    background: #0a3027;
     color: #fff;
     padding: 24px 17px;
     display: flex;
@@ -244,7 +244,7 @@
     display: grid;
     place-items: center;
     border-radius: 11px;
-    background: linear-gradient(135deg, #3157f6, #7160ff);
+    background: linear-gradient(135deg, #16563f, #398664);
 }
 .admin-logo > span {
     display: flex;
@@ -269,7 +269,7 @@
     align-items: center;
     gap: 11px;
     border-radius: 10px;
-    color: #93a1bf;
+    color: #bed7ca;
     font-size: 11px;
     font-weight: 700;
     transition: 0.2s;
@@ -281,18 +281,18 @@
 .admin-sidebar nav a.active {
     background: linear-gradient(
         90deg,
-        rgba(49, 87, 246, 0.24),
-        rgba(49, 87, 246, 0.08)
+        rgba(42, 121, 86, 0.24),
+        rgba(42, 121, 86, 0.08)
     );
     color: #fff;
 }
 .admin-sidebar nav a.active {
-    box-shadow: inset -3px 0 #5272ff;
+    box-shadow: inset -3px 0 #d9ffa0;
 }
 .admin-sidebar nav em {
     font-style: normal;
     margin-right: auto;
-    background: #3157f6;
+    background: #16563f;
     color: #fff;
     min-width: 21px;
     height: 21px;
@@ -331,8 +331,8 @@
     display: grid;
     place-items: center;
     border-radius: 11px;
-    background: #e5eaff;
-    color: #3157f6;
+    background: #d9ffa0;
+    color: #16563f;
     font-weight: 900;
 }
 .admin-user > div {
@@ -421,8 +421,8 @@
     font-size: 18px;
 }
 .stat.blue .stat-icon {
-    background: #edf2ff;
-    color: #3157f6;
+    background: #e7f4e7;
+    color: #16563f;
 }
 .stat.purple .stat-icon {
     background: #f1edff;
@@ -516,12 +516,12 @@
     margin-right: 6px;
 }
 .admin-filters button.active {
-    background: #edf2ff;
-    color: #3157f6;
+    background: #e7f4e7;
+    color: #16563f;
     font-weight: 800;
 }
 .admin-filters button.active span {
-    background: #3157f6;
+    background: #16563f;
     color: #fff;
 }
 .lead-list {
@@ -549,8 +549,8 @@
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: linear-gradient(145deg, #eef2ff, #dfe7ff);
-    color: #3157f6;
+    background: linear-gradient(145deg, #eff8ee, #d6ecdc);
+    color: #16563f;
     font-weight: 900;
 }
 .lead-person > div {
@@ -610,11 +610,11 @@
 }
 .lead-action a {
     font-size: 8px;
-    color: #3157f6;
+    color: #16563f;
 }
 .status-new {
-    background: #edf2ff;
-    color: #3157f6;
+    background: #e7f4e7;
+    color: #16563f;
 }
 .status-contacted {
     background: #f2edff;
@@ -683,7 +683,7 @@
 .admin-loading i {
     width: 8px;
     height: 8px;
-    background: #3157f6;
+    background: #16563f;
     border-radius: 50%;
     animation: load 1s infinite alternate;
 }
@@ -717,7 +717,7 @@
     border: 0;
     border-radius: 10px;
     background: transparent;
-    color: #93a1bf;
+    color: #bed7ca;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -731,18 +731,18 @@
 .admin-sidebar nav button.active {
     background: linear-gradient(
         90deg,
-        rgba(49, 87, 246, 0.24),
-        rgba(49, 87, 246, 0.08)
+        rgba(42, 121, 86, 0.24),
+        rgba(42, 121, 86, 0.08)
     );
     color: #fff;
 }
 .admin-sidebar nav button.active {
-    box-shadow: inset -3px 0 #5272ff;
+    box-shadow: inset -3px 0 #d9ffa0;
 }
 .admin-sidebar nav button em {
     font-style: normal;
     margin-right: auto;
-    background: #3157f6;
+    background: #16563f;
     color: #fff;
     min-width: 21px;
     height: 21px;
@@ -797,8 +797,8 @@
     border-radius: 12px;
     display: grid;
     place-items: center;
-    background: #edf2ff;
-    color: #3157f6;
+    background: #e7f4e7;
+    color: #16563f;
     font-weight: 900;
 }
 .post-admin-info > div {
@@ -844,7 +844,7 @@
     gap: 4px;
 }
 .post-admin-date a {
-    color: #3157f6;
+    color: #16563f;
     font-size: 8px;
     font-weight: 800;
 }
@@ -875,7 +875,7 @@
     align-items: center;
 }
 .post-editor-head span {
-    color: #3157f6;
+    color: #16563f;
     font-size: 8px;
     font-weight: 900;
 }
@@ -936,8 +936,8 @@
 }
 .post-editor input:focus,
 .post-editor textarea:focus {
-    border-color: #758bfa;
-    box-shadow: 0 0 0 3px rgba(49, 87, 246, 0.07);
+    border-color: #39795e;
+    box-shadow: 0 0 0 3px rgba(42, 121, 86, 0.07);
 }
 .post-editor-side > .btn {
     width: 100%;
@@ -977,7 +977,7 @@
     transition: 0.2s;
 }
 .publish-switch > input:checked + span {
-    background: #3157f6;
+    background: #16563f;
 }
 .publish-switch > input:checked + span:after {
     transform: translateX(-15px);
@@ -1198,4 +1198,27 @@
     border-radius: 11px;
     object-fit: cover;
     display: block;
+}
+.admin-shell,.dashboard {
+    --blue:#16563f;
+    --blue2:#246748;
+    --muted:#4e655a;
+    --line:#dce7df;
+    color:#10382c;
+}
+:is(.admin-shell,.dashboard) .btn.primary {background:#104833;box-shadow:0 6px 16px #1048331a}
+:is(.admin-shell,.dashboard) .btn.primary:hover {background:#196147}
+.login-showcase h1 {color:white}
+.login-showcase .brand-favicon {background:white;border-radius:10px;padding:3px}
+.login-form-wrap {background:#f5f8f4}
+.admin-login {background:white;border:1px solid #dce7df;border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:0 12px 42px #1543310a}
+.admin-login h2 {font-weight:850;font-size:1.75rem}
+.admin-login>label,.admin-login>p,.admin-login>a,.login-kicker {font-size:.87rem}
+.login-input {border-color:#d6e3da;background:#fafcf9}
+.login-input input {font-size:1rem}
+.login-input button {font-size:.78rem}
+.admin-login .login-submit {margin-top:16px;font-size:.95rem}
+@media(max-width:600px){
+    .admin-shell .login-form-wrap {padding:16px}
+    .admin-login .login-mobile-brand {margin-bottom:26px}
 }

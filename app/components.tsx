@@ -219,7 +219,7 @@ export function Footer() {
             </div>
             <div className="copyright container">
                 <span>© ۱۴۰۵ وب‌ساز؛ همه حقوق محفوظ است.</span>
-                <span>حریم خصوصی · قوانین و مقررات</span>
+                <span><Link href="/services">خدمات</Link> · <Link href="/pricing">تعرفه‌ها</Link></span>
             </div>
         </footer>
     );

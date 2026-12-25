@@ -9,6 +9,8 @@ const examples: Record<string, string> = {
     'فروشگاه اینترنتی': '۵۰ مدل لباس دارم. مشتری باید رنگ و سایز را انتخاب کند، آنلاین پرداخت کند و روش ارسال را مشخص کند.',
     'طراحی محصول اختصاصی': 'برای آموزشگاهم سامانه‌ای می‌خواهم که هنرجو بتواند کلاس رزرو کند و برنامه‌اش را ببیند.',
     'بازطراحی و بهبود سایت': 'در سایت فعلی، پیدا کردن محصولات در موبایل سخت است. می‌خواهم جست‌وجو و دسته‌بندی بهتر شود.',
+    'طراحی سایت وردپرس': 'سایتی برای معرفی خدمات می‌خواهم که خودم بتوانم مقاله منتشر کنم و تصاویر پروژه‌ها را تغییر دهم.',
+    'طراحی رابط و تجربه کاربری': 'مشتری در موبایل برای پیدا کردن محصول و انتخاب سایز مشکل دارد. طرح صفحات خرید را می‌خواهم.',
     'سئو و بهینه‌سازی': 'می‌خواهم صفحات محصولاتم برای جست‌وجوهایی مثل «خرید فرش دستباف» بیشتر دیده شوند.',
 };
 
@@ -41,6 +43,10 @@ export function ContactForm() {
     useEffect(() => {
         const choice = new URLSearchParams(window.location.search).get('project');
         if (choice === 'store') setProjectType('فروشگاه اینترنتی');
+        if (choice === 'seo') setProjectType('سئو و بهینه‌سازی');
+        if (choice === 'custom-website') setProjectType('طراحی محصول اختصاصی');
+        if (choice === 'wordpress') setProjectType('طراحی سایت وردپرس');
+        if (choice === 'ui-ux') setProjectType('طراحی رابط و تجربه کاربری');
         if (choice === 'base') setPlan('سایت شرکتی پایه');
         if (choice === 'advanced') setPlan('سایت شرکتی پیشرفته');
     }, []);
@@ -147,11 +153,7 @@ export function ContactForm() {
                 <label>
                     نوع پروژه
                     <select name="projectType" value={projectType} onChange={(event) => { setProjectType(event.target.value); setPlan(''); }}>
-                        <option>طراحی سایت شرکتی</option>
-                        <option>فروشگاه اینترنتی</option>
-                        <option>طراحی محصول اختصاصی</option>
-                        <option>بازطراحی و بهبود سایت</option>
-                        <option>سئو و بهینه‌سازی</option>
+                        {Object.keys(examples).map(type => <option key={type}>{type}</option>)}
                     </select>
                 </label>
             </div>

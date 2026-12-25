@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Footer, Header, PageHero } from '../../components';
+import { Footer, Header } from '../../components';
 import { storefronts } from '../../portfolio/storefronts';
 import { siteName } from '../../../lib/brand';
 import { absoluteUrl, breadcrumbSchema, jsonLd, organizationId, pageMetadata, serviceAreas } from '../../../lib/seo';
 import { servicePages, type ServiceSlug } from '../service-data';
 import { buyingContent } from '../buying-content';
+import { SpecialistService } from '../specialist-service';
 import { BuyingService } from '../buying-service';
 
 export function generateStaticParams() {
@@ -29,7 +30,7 @@ export async function generateMetadata({
     const { service } = await params;
     const slug = service as ServiceSlug;
     const item = servicePages[slug];
-    if (!item) return { robots: { index: false, follow: false } };
+    if (!Object.hasOwn(servicePages, slug)) return { robots: { index: false, follow: false } };
 
     const buying = buyingContent[slug];
     const project = storefronts.find(({ slug }) => slug === buying?.projectSlugs[0]);
@@ -48,7 +49,7 @@ export default async function ServicePage({
     const { service } = await params;
     const slug = service as ServiceSlug;
     const item = servicePages[slug];
-    if (!item) notFound();
+    if (!Object.hasOwn(servicePages, slug)) notFound();
     const buying = buyingContent[slug];
     const projects = buying ? storefronts.filter(({ slug }) => buying.projectSlugs.includes(slug)) : [];
     const url = absoluteUrl(`/services/${service}`);
@@ -83,7 +84,7 @@ export default async function ServicePage({
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
             />
-            <main className={buying ? 'studio-subpage offer-page' : undefined}>
+            <main className="studio-subpage offer-page">
                 <nav className="container crumb" aria-label="مسیر صفحه">
                     <Link href="/">خانه</Link>
                     <span>›</span>
@@ -94,60 +95,10 @@ export default async function ServicePage({
                 {buying ? (
                     <BuyingService service={slug} title={item.title} intro={item.intro} buying={buying} projects={projects} />
                 ) : (
-                    <>
-                        <PageHero kicker="خدمات وب‌ساز" title={item.title} text={item.intro} />
-                        <section className="section container">
-                            <div className="split">
-                                <article>
-                                    <h2>این خدمت برای چه کسب‌وکارهایی مناسب است؟</h2>
-                                    <p>{item.audience}</p>
-                                    <h2>خروجی همکاری</h2>
-                                    <ul>
-                                        {item.deliverables.map((feature) => <li key={feature}>{feature}</li>)}
-                                    </ul>
-                                </article>
-                                <article>
-                                    <h2>مزیت‌های این راهکار</h2>
-                                    <ul>
-                                        {item.benefits.map((feature) => <li key={feature}>{feature}</li>)}
-                                    </ul>
-                                    <p>محدوده دقیق، زمان‌بندی و هزینه پس از بررسی نیازهای پروژه مشخص می‌شود.</p>
-                                </article>
-                            </div>
-                        </section>
-                    </>
+                    <SpecialistService slug={slug} />
                 )}
                 <section className="section pale">
                     <div className="container">
-                        {!buying && (
-                            <>
-                                <h2>فرایند اجرای پروژه</h2>
-                                <div className="steps">
-                                    {[
-                                        'شناخت نیاز و هدف',
-                                        'طراحی ساختار و رابط',
-                                        'پیاده‌سازی و آزمون',
-                                        'تحویل و پشتیبانی',
-                                    ].map((step, index) => (
-                                        <div key={step}>
-                                            <span>{index + 1}</span>
-                                            <b>{step}</b>
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="actions">
-                                    <Link className="btn primary" href="/contact">
-                                        درخواست بررسی پروژه
-                                    </Link>
-                                    <Link className="btn secondary" href={item.related}>
-                                        {item.relatedLabel}
-                                    </Link>
-                                </div>
-                            </>
-                        )}
-                        {slug === 'seo' && <Link className="text-link" href="/blog/technical-seo-basics">راهنمای سئوی فنی سایت</Link>}
-                        {slug === 'ui-ux' && <Link className="text-link" href="/blog/website-redesign-signs">چه زمانی به بازطراحی سایت نیاز داریم؟</Link>}
-                        {slug === 'custom-website' && <Link className="text-link" href="/blog/website-project-brief">برای برآورد پروژه چه اطلاعاتی آماده کنیم؟</Link>}
                         <h2>خدمات مرتبط</h2>
                         <div className="actions">
                             {related[slug].map((key) => (

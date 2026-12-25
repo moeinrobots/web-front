@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Footer, Header, Icon, PageHero } from '../../components';
+import { Footer, Header } from '../../components';
 import { portfolio } from '../../data';
 import { getItem } from '../../../lib/api';
 import type { Metadata } from 'next';
@@ -59,106 +59,27 @@ export default async function ProjectPage({
     const fallback = portfolio.find((p) => p.slug === project);
     if (!fallback) notFound();
     const item = await getItem('projects', project, fallback);
-    const schema = {
-        '@context': 'https://schema.org',
-        ...breadcrumbSchema([
-            { name: 'خانه', path: '/' },
-            { name: 'نمونه‌کارها', path: '/portfolio' },
-            { name: item.title, path: `/portfolio/${project}` },
-        ]),
-    };
-    return (
-        <>
-            <Header />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
-            />
-            <main>
-                <PageHero
-                    kicker="مطالعه موردی"
-                    title={projectTitle(project, item.title)}
-                    text={item.result}
-                />
-                <section className="section container case-study">
-                    <div className="case-show case-device-show">
-                        <ProjectPreview
-                            item={{ ...item, slug: project, cover_url: item.cover_url || fallback.cover_url }}
-                            sizes="(max-width: 900px) 80vw, 660px"
-                            priority
-                        />
-                    </div>
-                    {item.website_url && (
-                        <div className="center">
-                            <a
-                                className="btn primary"
-                                href={item.website_url}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                مشاهده وب‌سایت زنده
-                            </a>
-                        </div>
-                    )}
-                    <div className="case-intro">
-                        <div>
-                            <span>دستاورد کلیدی</span>
-                            <strong>{item.result}</strong>
-                        </div>
-                        <div>
-                            <span>خدمات</span>
-                            <strong>استراتژی، UI/UX، توسعه</strong>
-                        </div>
-                        <div>
-                            <span>نوع پروژه</span>
-                            <strong>{item.category}</strong>
-                        </div>
-                    </div>
-                    <div className="split case-body">
-                        <article>
-                            <h2>معرفی پروژه</h2>
-                            <p>
-                                {item.description ||
-                                    'طراحی و توسعه یک تجربه ساده و قابل اعتماد که اطلاعات را شفاف ارائه دهد و کاربران را با کمترین اصطکاک به اقدام اصلی برساند.'}
-                            </p>
-                        </article>
-                        <article>
-                            <h2>راهکار وب‌ساز</h2>
-                            <p>
-                                {examples[project]?.[1] ?? item.result}{' '}
-                                <Link className="text-link" href="/services/ecommerce-website">امکانات طراحی سایت فروشگاهی</Link>
-                            </p>
-                        </article>
-                    </div>
-                    <div className="case-points">
-                        {(
-                            item.services || [
-                                'شناخت نیاز کسب‌وکار',
-                                'طراحی رابط کاربری',
-                                'پیاده‌سازی واکنش‌گرا',
-                                'بهینه‌سازی تجربه خرید',
-                            ]
-                        ).map((x, i) => (
-                            <div key={x}>
-                                <Icon value={`${i + 1}`} />
-                                <b>{x}</b>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="next-case">
-                        <h2>پروژه بعدی شما می‌تواند اینجا باشد.</h2>
-                        <Link className="btn primary" href="/contact">
-                            شروع یک پروژه جدید
-                        </Link>
-                    </div>
-                </section>
-            </main>
-            <Footer />
-        </>
-    );
+    return <StorefrontCasePage
+        item={{ ...item, slug: project, cover_url: item.cover_url || fallback.cover_url }}
+        study={{
+            title: projectTitle(project, item.title),
+            description: item.result || fallback.result,
+            sections: [
+                { title: 'معرفی پروژه', text: item.description || fallback.description },
+                { title: 'مسیر انتخاب محصول', text: examples[project][1] },
+            ],
+        }}
+        services={item.services || fallback.services}
+    />;
 }
 
-function StorefrontCasePage({ item, study }: { item: PortfolioItem; study: StorefrontCaseStudy }) {
+function StorefrontCasePage({ item, study, services }: {
+    item: PortfolioItem; study: StorefrontCaseStudy; services?: string[];
+}) {
+    const cases = [...storefronts.filter(project => project.caseStudy), ...portfolio];
+    const next = cases[(cases.findIndex(project => project.slug === item.slug) + 1) % cases.length];
+    const contact = study.corporate ? '/contact?project=company#project-form' : '/contact?project=store#project-form';
+    const service = study.corporate ? '/services/corporate-website' : '/services/ecommerce-website';
     const path = `/portfolio/${item.slug}`;
     const schema = {
         '@context': 'https://schema.org',
@@ -182,43 +103,67 @@ function StorefrontCasePage({ item, study }: { item: PortfolioItem; study: Store
         <>
             <Header />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-            <main className="studio-subpage">
-                <header className="subpage-hero article-hero">
-                    <div className="container article-column">
-                        <nav className="article-breadcrumb" aria-label="مسیر صفحه">
-                            <Link href="/">خانه</Link><span aria-hidden="true">/</span>
-                            <Link href="/portfolio">نمونه‌کارها</Link>
-                        </nav>
-                        <h1>{study.title}</h1>
-                        <p className="subpage-lead">{study.description}</p>
+            <main className="studio-subpage offer-page case-page">
+                <nav className="container crumb" aria-label="مسیر صفحه">
+                    <Link href="/">خانه</Link><span aria-hidden="true">›</span>
+                    <Link href="/portfolio">نمونه‌کارها</Link><span aria-hidden="true">›</span>
+                    <span aria-current="page">{item.title}</span>
+                </nav>
+                <header className="studio-hero offer-hero">
+                    <div className="container studio-hero-grid">
+                        <div>
+                            <p className="studio-kicker">{study.corporate ? 'نمونه‌کار شرکتی' : 'نمونه‌کار فروشگاهی'}</p>
+                            <h1>{study.title}</h1>
+                            <p className="studio-lead">{study.description}</p>
+                            <div className="studio-buttons">
+                                <Link className="studio-button studio-button-primary" href={contact}>برآورد پروژهٔ مشابه</Link>
+                                {item.website_url && <a className="studio-button studio-button-outline" href={item.website_url} target="_blank" rel="noreferrer">مشاهدهٔ سایت ↗</a>}
+                            </div>
+                        </div>
+                        <figure className="case-viewer">
+                            <div className="work-stage">
+                                <ProjectPreview item={item} sizes="(max-width: 860px) 94vw, 48vw" priority />
+                            </div>
+                            <fieldset>
+                                <legend className="sr-only">نمای پروژهٔ {item.title}</legend>
+                                <label><input type="radio" name="device" value="both" defaultChecked />هر دو</label>
+                                <label><input type="radio" name="device" value="desktop" />دسکتاپ</label>
+                                <label><input type="radio" name="device" value="mobile" />موبایل</label>
+                            </fieldset>
+                        </figure>
                     </div>
                 </header>
-                <article className="container article-column article-prose">
-                    <figure className="studio-hero-media">
-                        <ProjectPreview item={item} sizes="(max-width: 760px) 85vw, 680px" priority />
-                        <figcaption>
-                            <span>{item.title} در موبایل و دسکتاپ</span>
-                            <a href={item.website_url} target="_blank" rel="noreferrer">
-                                مشاهدهٔ سایت <span aria-hidden="true">↗</span>
-                            </a>
-                        </figcaption>
-                    </figure>
-                    {study.sections.map(({ title, text }) => (
-                        <section className="case-note" key={title}>
-                            <h2>{title}</h2>
-                            <p>{text}</p>
-                        </section>
-                    ))}
-                    <aside className="article-cta">
-                        <h2>{study.corporate ? 'برای شرکت شما چه سایتی مناسب است؟' : 'برای فروشگاه اینترنتی خودتان برنامه‌ریزی کنید'}</h2>
-                        <div className="studio-buttons">
-                            <Link className="studio-button studio-button-primary" href={study.corporate ? '/services/corporate-website' : '/services/ecommerce-website'}>
-                                {study.corporate ? 'امکانات طراحی سایت شرکتی' : 'امکانات طراحی فروشگاه اینترنتی'}
-                            </Link>
-                            <Link className="studio-button studio-button-outline" href="/pricing">هزینه و تعرفه طراحی سایت</Link>
-                        </div>
-                    </aside>
-                </article>
+                <section className="container subpage-section">
+                    <div className="subpage-heading">
+                        <p className="studio-kicker">نگاهی به جزئیات</p>
+                        <h2>طراحی سایت {item.title}</h2>
+                    </div>
+                    {services && <ul className="case-tags">{services.map(text => <li key={text}>{text}</li>)}</ul>}
+                    <div className="case-insights">
+                        {study.sections.map(({title,text},index) => (
+                            <article key={title}>
+                                <span className="feature-step" aria-hidden="true">{(index+1).toLocaleString('fa-IR')}</span>
+                                <h3>{title}</h3>
+                                <p>{text}</p>
+                            </article>
+                        ))}
+                    </div>
+                    <div className="actions">
+                        <Link className="subpage-link" href={service}>{study.corporate ? 'امکانات طراحی سایت شرکتی' : 'امکانات طراحی سایت فروشگاهی'} ←</Link>
+                        <Link className="subpage-link" href="/pricing">هزینه و تعرفهٔ طراحی سایت ←</Link>
+                    </div>
+                </section>
+                <section className="container subpage-cta">
+                    <div>
+                        <h2>کدام بخش این پروژه را برای سایتتان می‌خواهید؟</h2>
+                        <p>نام {item.title} و امکانات مدنظرتان را بنویسید تا زمان و هزینهٔ اجرا را بررسی کنم.</p>
+                    </div>
+                    <Link className="studio-button studio-button-light" href={contact}>درخواست برآورد رایگان</Link>
+                </section>
+                <nav className="container case-nav" aria-label="مرور نمونه‌کارها">
+                    <Link href="/portfolio">همهٔ نمونه‌کارها</Link>
+                    <Link href={'/portfolio/'+next.slug}>پروژهٔ بعدی، {next.title} ←</Link>
+                </nav>
             </main>
             <Footer />
         </>

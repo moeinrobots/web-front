@@ -49,7 +49,7 @@ export function ProjectPreview({
                         src={`/portfolio/mobile/${item.slug}.webp`}
                         alt=""
                         fill
-                        sizes="(max-width: 600px) 25vw, 128px"
+                        sizes={priority ? '(max-width: 860px) 46vw, 225px' : '(max-width: 600px) 25vw, 128px'}
                         preload={priority}
                     />
                 </div>
