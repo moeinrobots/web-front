@@ -2,26 +2,11 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { ArticleBody } from '../article-body';
 import { Footer, Header } from '../../components';
 import { formatPostDate, getPublishedPost, getPublishedPosts, postReadingTime, staticPostSlugs } from '../../../lib/posts';
 import { siteName } from '../../../lib/brand';
 import { absoluteUrl, articleMetadata, breadcrumbSchema, jsonLd, logoSchema, organizationId, shareImagePath } from '../../../lib/seo';
-
-function renderInlineLinks(text: string): ReactNode[] {
-    const parts: ReactNode[] = [];
-    let offset = 0;
-
-    for (const match of text.matchAll(/\[([^\]\r\n]+)\]\((\/(?:[a-z0-9]+(?:[/-][a-z0-9]+)*\/?)?)\)/g)) {
-        const [markup, label, href] = match;
-        const index = match.index;
-        parts.push(text.slice(offset, index), <Link href={href} key={index}>{label}</Link>);
-        offset = index + markup.length;
-    }
-
-    parts.push(text.slice(offset));
-    return parts;
-}
 
 export async function generateStaticParams() {
     return Array.from(staticPostSlugs, (post) => ({ post }));
@@ -158,20 +143,7 @@ export default async function PostPage({
                         <details><summary>فهرست مقاله</summary>{contents}</details>
                     </nav>}
                     <article className="article-prose">
-                        {blocks.map((block, index) => {
-                            if (block.startsWith('## ')) return <h2 id={'section-' + index} key={index}>{block.slice(3)}</h2>;
-                            const lines = block.split(/\r?\n/);
-                            if (lines.every((line) => line.startsWith('- '))) {
-                                return (
-                                    <ul key={index}>
-                                        {lines.map((line, listIndex) => (
-                                            <li key={listIndex}>{renderInlineLinks(line.slice(2))}</li>
-                                        ))}
-                                    </ul>
-                                );
-                            }
-                            return <p key={index}>{renderInlineLinks(block)}</p>;
-                        })}
+                        <ArticleBody blocks={blocks} />
                         <aside className="article-cta">
                             <h2>{store ? 'برای فروشگاهتان برآورد هزینه می‌خواهید؟' : 'برای سایتتان از کجا شروع کنیم؟'}</h2>
                             <p>{store ? 'نوع محصولات و روش ارسال را بنویسید تا امکانات و هزینهٔ اجرا را بررسی کنم.' : 'کمی دربارهٔ کسب‌وکارتان بنویسید تا دربارهٔ امکانات، هزینه و زمان اجرا صحبت کنیم.'}</p>

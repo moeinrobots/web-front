@@ -2,6 +2,10 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { ArticleBody } from '../blog/article-body';
+import { editorialPosts } from '../blog/editorial-posts';
+import { postCovers } from '../blog/post-covers';
+import { PanelIcon } from './panel-icon';
 import { logoPath } from '../../lib/brand';
 
 const BrandFavicon = () => (
@@ -34,6 +38,7 @@ type Post = {
     category: string;
     cover_url?: string | null;
     is_published: boolean;
+    fixed?: boolean;
     published_at?: string | null;
     created_at: string;
 };
@@ -67,11 +72,30 @@ const emptyPost: PostDraft = {
     isPublished: false,
 };
 
+function toDraft(post: Post): PostDraft {
+    return {
+        id: post.id, slug: post.slug, title: post.title, excerpt: post.excerpt,
+        content: post.content, category: post.category, coverUrl: post.cover_url || '',
+        isPublished: post.is_published,
+    };
+}
+
+const fa = (value: number) => value.toLocaleString('fa-IR');
+const digits = (text: string) => text.replace(/[۰-۹٠-٩]/g, d => String(d.charCodeAt(0) & 15));
+const normalize = (text: string) => digits(text).toLowerCase().replace(/ك/g, 'ک').replace(/[يى]/g, 'ی').replace(/[\s\u200c\u064b-\u065fـ()-]/g, '');
+const fixedPosts: Post[] = editorialPosts.map(post => ({
+    ...post, id: post.slug, is_published: true, fixed: true, created_at: post.published_at,
+}));
+const cover = (slug: string, url?: string | null) =>
+    url || (postCovers.has(slug) ? '/blog/covers/' + slug + '.webp' : '');
+const dateLabel = (iso: string) => new Date(iso).toLocaleDateString('fa-IR', {day:'numeric', month:'long', year:'numeric'});
+
 export default function AdminPage() {
     const [token, setToken] = useState('');
     const [leads, setLeads] = useState<Lead[]>([]);
     const [posts, setPosts] = useState<Post[]>([]);
     const [section, setSection] = useState<Section>('requests');
+    const [initialDraft, setInitialDraft] = useState<PostDraft>(emptyPost);
     const [draft, setDraft] = useState<PostDraft | null>(null);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
@@ -79,7 +103,8 @@ export default function AdminPage() {
     const [saving, setSaving] = useState(false);
     const [filter, setFilter] = useState<Filter>('all');
     const [search, setSearch] = useState('');
-    const [menuOpen, setMenuOpen] = useState(false);
+    const [pending, setPending] = useState('');
+    const [order, setOrder] = useState('newest');
     const [showPass, setShowPass] = useState(false);
     useEffect(() => {
         const saved = localStorage.getItem('websaz_admin_token');
@@ -114,10 +139,12 @@ export default function AdminPage() {
             ]);
             if (!leadResponse.ok || !postResponse.ok) throw new Error();
             setLeads((await leadResponse.json()).data);
-            setPosts((await postResponse.json()).data);
+            const list: Post[] = (await postResponse.json()).data;
+            setPosts([...list.filter(row => !fixedPosts.some(post => post.slug === row.slug)), ...fixedPosts]
+                .sort((a,b) => Date.parse(b.published_at || b.created_at) - Date.parse(a.published_at || a.created_at)));
         } catch (e) {
             if ((e as Error).message !== 'UNAUTHORIZED')
-                setError('ارتباط با سرور یا پایگاه داده برقرار نیست.');
+                setError('دریافت اطلاعات انجام نشد. دوباره به‌روزرسانی کنید.');
         } finally {
             setLoading(false);
         }
@@ -138,13 +165,13 @@ export default function AdminPage() {
                 signal: AbortSignal.timeout(8000),
             });
             if (!response.ok) {
-                setError('ایمیل یا رمز عبور صحیح نیست.');
+                setError(response.status === 401 ? 'ایمیل یا رمز عبور صحیح نیست.' : 'ورود انجام نشد. کمی بعد دوباره تلاش کنید.');
                 return;
             }
             const body = await response.json();
             localStorage.setItem('websaz_admin_token', body.token);
             setToken(body.token);
-            void loadAll(body.token);
+            await loadAll(body.token);
         } catch {
             setError('اتصال به سرور ممکن نیست؛ وضعیت بک‌اند را بررسی کنید.');
         } finally {
@@ -152,25 +179,31 @@ export default function AdminPage() {
         }
     }
     async function changeLead(id: string, status: Lead['status']) {
-        setLeads((current) =>
-            current.map((item) =>
-                item.id === id ? { ...item, status } : item,
-            ),
-        );
+        if (pending) return;
+        setPending(id);
+        setError('');
+        setNotice('');
         try {
             const response = await authFetch(`/admin/leads/${id}`, token, {
                 method: 'PATCH',
                 body: JSON.stringify({ status }),
             });
             if (!response.ok) throw new Error();
+            setLeads(current => current.map(item => item.id === id ? { ...item, status } : item));
+            setNotice('وضعیت درخواست به «' + statusLabels[status] + '» تغییر کرد.');
         } catch {
-            setError('تغییر وضعیت ذخیره نشد.');
-            void loadAll();
+            setError('تغییر وضعیت ذخیره نشد. دوباره تلاش کنید.');
+        } finally {
+            setPending('');
         }
     }
     async function savePost(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (!draft) return;
+        if (!draft || saving) return;
+        if (posts.some(p => p.slug === draft.slug && p.id !== draft.id)) {
+            setError('این نامک قبلاً استفاده شده است. نام دیگری انتخاب کنید.');
+            return;
+        }
         setSaving(true);
         setError('');
         setNotice('');
@@ -197,6 +230,8 @@ export default function AdminPage() {
                     : 'پیش‌نویس مقاله ذخیره شد.',
             );
             setDraft(null);
+            setInitialDraft(emptyPost);
+            window.scrollTo({top:0});
             await loadAll();
         } catch (e) {
             setError((e as Error).message || 'ذخیره مقاله انجام نشد.');
@@ -212,6 +247,7 @@ export default function AdminPage() {
         )
             return;
         setError('');
+        setNotice('');
         try {
             const response = await authFetch(`/admin/posts/${post.id}`, token, {
                 method: 'DELETE',
@@ -226,16 +262,10 @@ export default function AdminPage() {
         }
     }
     function editPost(post: Post) {
-        setDraft({
-            id: post.id,
-            slug: post.slug,
-            title: post.title,
-            excerpt: post.excerpt,
-            content: post.content,
-            category: post.category,
-            coverUrl: post.cover_url || '',
-            isPublished: post.is_published,
-        });
+        setNotice('');
+        const next = toDraft(post);
+        setInitialDraft(next);
+        setDraft(next);
         setSection('posts');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -244,19 +274,20 @@ export default function AdminPage() {
         setToken('');
         setLeads([]);
         setPosts([]);
+        setDraft(null);
+        setInitialDraft(emptyPost);
+        setNotice('');
+        setSearch('');
+        setFilter('all');
+        setShowPass(false);
+        setSection('requests');
     }
-    const visible = useMemo(
-        () =>
-            leads.filter(
-                (item) =>
-                    (filter === 'all' || item.status === filter) &&
-                    (!search ||
-                        `${item.name} ${item.phone} ${item.email || ''} ${item.project_type}`
-                            .toLowerCase()
-                            .includes(search.toLowerCase())),
-            ),
-        [leads, filter, search],
-    );
+    const visible = useMemo(() => {
+        const query = normalize(search);
+        return leads.filter(item => (filter === 'all' || item.status === filter) &&
+            (!query || normalize([item.name,item.phone,item.email,item.project_type,item.message].join(' ')).includes(query)))
+            .sort((a,b) => (order === 'newest' ? 1 : -1) * (Date.parse(b.created_at) - Date.parse(a.created_at)));
+    }, [leads, filter, search, order]);
     const counts = useMemo(
         () => ({
             all: leads.length,
@@ -268,6 +299,19 @@ export default function AdminPage() {
         }),
         [leads],
     );
+    const dirty = !!draft && (Object.keys(draft) as (keyof PostDraft)[]).some(key => draft[key] !== initialDraft[key]);
+    useEffect(() => {
+        if (!dirty) return;
+        function warn(event: BeforeUnloadEvent) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+        window.addEventListener('beforeunload', warn);
+        return () => window.removeEventListener('beforeunload', warn);
+    }, [dirty]);
+    const articles = section === 'posts';
+    const discard = () => !dirty
+        || window.confirm('از ویرایشگر خارج شوید؟ تغییرات ذخیره‌نشده از دست می‌روند.');
     if (!token)
         return (
             <Login
@@ -278,504 +322,180 @@ export default function AdminPage() {
                 submit={login}
             />
         );
+
     return (
-        <div className={`dashboard ${menuOpen ? 'menu-open' : ''}`}>
-            <button
-                className="admin-scrim"
-                aria-label="بستن منو"
-                onClick={() => setMenuOpen(false)}
-            />
-            <aside className="admin-sidebar">
-                <div className="admin-logo">
-                    <BrandFavicon />
-                    <span>
-                        وب‌ساز<small>پنل مدیریت</small>
-                    </span>
-                </div>
-                <nav>
-                    <button
-                        className={section === 'requests' ? 'active' : ''}
-                        onClick={() => {
-                            setSection('requests');
-                            setMenuOpen(false);
-                        }}
-                    >
-                        <span>◦</span>درخواست‌ها<em>{counts.new}</em>
-                    </button>
-                    <button
-                        className={section === 'posts' ? 'active' : ''}
-                        onClick={() => {
-                            setSection('posts');
-                            setMenuOpen(false);
-                        }}
-                    >
-                        <span>▤</span>مدیریت بلاگ<em>{posts.length}</em>
-                    </button>
-                    <Link href="/" target="_blank">
-                        <span>↗</span>مشاهده سایت
-                    </Link>
-                </nav>
-                <div className="admin-help">
-                    <b>
-                        {section === 'posts'
-                            ? 'مدیریت محتوا'
-                            : 'پیگیری درخواست‌ها'}
-                    </b>
-                    <p>
-                        {section === 'posts'
-                            ? 'مقاله‌ها را به‌صورت پیش‌نویس ذخیره کنید و پس از بازبینی منتشر کنید.'
-                            : 'درخواست‌های جدید را بررسی و وضعیت پیگیری را ثبت کنید.'}
-                    </p>
-                </div>
-                <div className="admin-user">
-                    <span>م</span>
-                    <div>
-                        <b>مدیر وب‌ساز</b>
-                        <small>دسترسی مدیریت سایت</small>
+        <div className="desk">
+            <header className="desk-bar">
+                <div className="desk-width">
+                    <div className="desk-logo"><BrandFavicon /> وب‌ساز <small>مدیریت</small></div>
+                    <nav aria-label="مدیریت سایت">
+                        {(['requests','posts'] as const).map(key =>
+                            <button key={key} aria-pressed={section===key} onClick={() => {
+                                setSection(key);
+                                setNotice('');
+                            }}>
+                                <PanelIcon name={key==='requests'?'inbox':'post'} />
+                                {key==='requests'?'درخواست‌ها':'مقاله‌ها'}
+                                <span>{fa(key==='requests'?counts.new:posts.length)}</span>
+                            </button>)}
+                    </nav>
+                    <div className="desk-tools">
+                        <Link href="/" target="_blank" aria-label="مشاهدهٔ سایت"><PanelIcon name="visit"/><span>مشاهدهٔ سایت</span></Link>
+                        <button aria-label="خروج" disabled={saving} onClick={() => {if(discard()) logout();}}><PanelIcon name="exit"/><span>خروج</span></button>
                     </div>
-                    <button onClick={logout} title="خروج">
-                        ↪
-                    </button>
                 </div>
-            </aside>
-            <main className="admin-content">
-                <header className="admin-top">
-                    <button
-                        className="admin-menu"
-                        onClick={() => setMenuOpen(true)}
-                        aria-label="بازکردن منو"
-                    >
-                        ☰
-                    </button>
+            </header>
+            <main className="desk-width">
+                <header className="desk-title">
                     <div>
-                        <h1>
-                            {section === 'posts'
-                                ? 'مدیریت بلاگ'
-                                : 'مدیریت درخواست‌ها'}
-                        </h1>
-                        <p>
-                            {section === 'posts'
-                                ? 'نوشته‌های سایت را ایجاد، ویرایش و منتشر کنید.'
-                                : 'آخرین وضعیت درخواست‌های مشاوره را بررسی کنید.'}
-                        </p>
+                        <p>مدیریت وب‌ساز / {articles?'مجله':'پیگیری مشتریان'}</p>
+                        <h1>{articles ? draft ? 'ویرایشگر مقاله' : 'مدیریت مقاله‌ها' : 'درخواست‌های مشتریان'}</h1>
                     </div>
-                    <div className="admin-top-actions">
-                        <button
-                            className="refresh"
-                            onClick={() => loadAll()}
-                            disabled={loading}
-                        >
-                            ↻ <span>به‌روزرسانی</span>
+                    <div className="desk-tools">
+                        <button disabled={loading || !!pending || saving} aria-label="به‌روزرسانی" onClick={()=>loadAll()}>
+                            <PanelIcon name="refresh"/><span>{loading?'در حال دریافت…':'به‌روزرسانی'}</span>
                         </button>
-                        <div className="admin-avatar">م</div>
+                        {articles && !draft && <button className="desk-main" onClick={()=>{setNotice('');setInitialDraft(emptyPost);setDraft({...emptyPost});}}>
+                            <PanelIcon name="plus"/>مقالهٔ جدید
+                        </button>}
                     </div>
                 </header>
-                {error && (
-                    <div className="admin-alert global">
-                        <span>!</span>
-                        {error}
-                        <button onClick={() => setError('')}>بستن</button>
-                    </div>
-                )}
-                {notice && (
-                    <div className="admin-notice">
-                        ✓ {notice}
-                        <button onClick={() => setNotice('')}>×</button>
-                    </div>
-                )}
-                {section === 'requests' ? (
-                    <RequestsView
-                        leads={visible}
-                        counts={counts}
-                        filter={filter}
-                        setFilter={setFilter}
-                        search={search}
-                        setSearch={setSearch}
-                        loading={loading}
-                        change={changeLead}
-                    />
-                ) : (
-                    <PostsView
-                        posts={posts}
-                        loading={loading}
-                        draft={draft}
-                        setDraft={setDraft}
-                        save={savePost}
-                        edit={editPost}
-                        remove={removePost}
-                        saving={saving}
-                    />
-                )}
-                <p className="admin-copy">وب‌ساز · پنل مدیریت سایت</p>
+                {error && <div role="alert" className="desk-note failure">{error}<button onClick={()=>setError('')}>بستن</button></div>}
+                {notice && <div role="status" className="desk-note">{notice}<button onClick={()=>setNotice('')}>بستن</button></div>}
+                {articles ? draft ?
+                    <PostEditor draft={draft} setDraft={value=>{if(value || discard()) setDraft(value);}} save={savePost} saving={saving}/>
+                    : <PostsView posts={posts} loading={loading} edit={editPost} remove={removePost}/>
+                : <>
+                    <section className="desk-metrics" aria-label="خلاصهٔ درخواست‌ها">
+                        {([
+                            ['new','درخواست جدید','inbox'],['contacted','تماس گرفته شده','phone'],
+                            ['qualified','مناسب همکاری','check'],['all','همهٔ درخواست‌ها','all']
+                        ] as const).map(([key,label,icon])=>
+                            <button key={key} aria-pressed={filter===key} onClick={()=>{setSearch('');setFilter(key);}}>
+                                <PanelIcon name={icon}/><strong>{fa(counts[key])}</strong><span>{label}</span>
+                            </button>)}
+                    </section>
+                    <section className="desk-box">
+                        <div className="desk-actions">
+                            <Search value={search} set={setSearch} label="نام، تلفن، ایمیل یا شرح پروژه"/>
+                            <select aria-label="ترتیب درخواست‌ها" value={order} onChange={event=>setOrder(event.target.value)}>
+                                <option value="newest">جدیدترین ابتدا</option>
+                                <option value="oldest">قدیمی‌ترین ابتدا</option>
+                            </select>
+                        </div>
+                        <div className="desk-tabs">
+                            {(Object.keys(counts) as Filter[]).map(key=>
+                                <button key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>
+                                    {key==='all'?'همه':statusLabels[key]} <span>{fa(counts[key])}</span>
+                                </button>)}
+                        </div>
+                        <div className="desk-results" role="status">{loading?'در حال دریافت…':fa(visible.length)+' درخواست'}</div>
+                        {visible.map(item=><LeadCard key={item.id} item={item} change={changeLead} pending={pending} loading={loading}/>)}
+                        {!visible.length && !loading && <Empty filtered={!!search || filter!=='all'} reset={()=>{setFilter('all');setSearch('');}}/>}
+                    </section>
+                </>}
             </main>
         </div>
     );
 }
 
-function RequestsView({
-    leads,
-    counts,
-    filter,
-    setFilter,
-    search,
-    setSearch,
-    loading,
-    change,
-}: {
-    leads: Lead[];
-    counts: Record<Filter, number>;
-    filter: Filter;
-    setFilter: (v: Filter) => void;
-    search: string;
-    setSearch: (v: string) => void;
-    loading: boolean;
-    change: (id: string, status: Lead['status']) => void;
+function Search({value,set,label}:{value:string;set:(v:string)=>void;label:string}) {
+    return <label className="desk-search"><PanelIcon name="search"/><input type="search" aria-label={label} placeholder={label} value={value} onChange={event=>set(event.target.value)}/></label>;
+}
+
+function Empty({filtered,reset}:{filtered:boolean;reset:()=>void}) {
+    return <div className="desk-empty"><PanelIcon name="inbox"/><p>{filtered?'نتیجه‌ای با این مشخصات پیدا نشد.':'هنوز موردی ثبت نشده است.'}</p>
+        {filtered && <button onClick={reset}>پاک کردن فیلترها</button>}</div>;
+}
+
+function LeadCard({item,change,pending,loading}:{
+    item: Lead; change:(id:string,status:Lead['status'])=>void; pending:string; loading:boolean;
 }) {
+    const [expanded,setExpanded] = useState(false);
+    const [copy,setCopy] = useState('');
+    const phone = digits(item.phone).replace(/[^+0-9]/g,'');
+    const long = item.message.length > 170;
     return (
-        <>
-            <section className="admin-stats" id="overview">
-                <Stat
-                    icon="✦"
-                    tone="blue"
-                    value={counts.new}
-                    label="درخواست جدید"
-                    hint="نیازمند بررسی"
-                />
-                <Stat
-                    icon="☎"
-                    tone="purple"
-                    value={counts.contacted}
-                    label="تماس گرفته‌شده"
-                    hint="در حال پیگیری"
-                />
-                <Stat
-                    icon="✓"
-                    tone="green"
-                    value={counts.qualified}
-                    label="مشتری مناسب"
-                    hint="فرصت همکاری"
-                />
-                <Stat
-                    icon="◎"
-                    tone="orange"
-                    value={counts.all}
-                    label="کل درخواست‌ها"
-                    hint="از ابتدای ثبت"
-                />
-            </section>
-            <section className="admin-card">
-                <div className="admin-card-head">
-                    <div>
-                        <h2>درخواست‌های مشاوره</h2>
-                        <p>اطلاعات تماس و مرحله پیگیری مشتریان</p>
-                    </div>
-                    <label className="admin-search">
-                        <span>⌕</span>
-                        <input
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            placeholder="جست‌وجوی نام، شماره یا نوع پروژه..."
-                        />
-                    </label>
-                </div>
-                <div className="admin-filters">
-                    {(
-                        [
-                            'all',
-                            'new',
-                            'contacted',
-                            'qualified',
-                            'closed',
-                        ] as Filter[]
-                    ).map((key) => (
-                        <button
-                            key={key}
-                            className={filter === key ? 'active' : ''}
-                            onClick={() => setFilter(key)}
-                        >
-                            {key === 'all'
-                                ? 'همه'
-                                : statusLabels[key as Lead['status']]}
-                            <span>{counts[key]}</span>
-                        </button>
-                    ))}
-                </div>
-                {loading && !leads.length ? (
-                    <Loading />
-                ) : leads.length ? (
-                    <div className="lead-list">
-                        {leads.map((item) => (
-                            <LeadCard
-                                key={item.id}
-                                item={item}
-                                change={change}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <Empty
-                        title="درخواستی پیدا نشد"
-                        text="فیلتر یا عبارت جست‌وجو را تغییر دهید."
-                    />
-                )}
-            </section>
-        </>
+        <article className="desk-lead">
+            <div className="desk-person">
+                <span>{item.name.slice(0,1)}</span>
+                <div><h2>{item.name}</h2><time dateTime={item.created_at}>{dateLabel(item.created_at)} · {new Date(item.created_at).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</time></div>
+            </div>
+            <div className="desk-brief">
+                <strong>{item.project_type}</strong>
+                <p>{long && !expanded ? item.message.slice(0,170)+'…' : item.message}</p>
+                {long && <button aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'نمایش کمتر':'ادامهٔ توضیحات'}</button>}
+            </div>
+            <div className="desk-contact">
+                <a href={'tel:'+phone}><PanelIcon name="phone"/><bdi dir="ltr">{item.phone}</bdi></a>
+                <button aria-label="کپی شماره" title="کپی شماره" onClick={async()=>{
+                    try {await navigator.clipboard.writeText(phone);setCopy('کپی شد');}
+                    catch {setCopy('کپی انجام نشد');}
+                    setTimeout(()=>setCopy(''),2200);
+                }}><PanelIcon name="copy"/></button>
+                {copy && <small role="status">{copy}</small>}
+                {item.email && <a dir="ltr" href={'mailto:'+item.email}>{item.email}</a>}
+            </div>
+            <label className="desk-status">
+                {pending===item.id?'در حال ذخیره…':'وضعیت پیگیری'}
+                <select disabled={!!pending || loading} data-status={item.status} value={item.status}
+                    onChange={e=>change(item.id,e.target.value as Lead['status'])}>
+                    {Object.entries(statusLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}
+                </select>
+            </label>
+        </article>
     );
 }
 
-function PostsView({
-    posts,
-    loading,
-    draft,
-    setDraft,
-    save,
-    edit,
-    remove,
-    saving,
-}: {
-    posts: Post[];
-    loading: boolean;
-    draft: PostDraft | null;
-    setDraft: (v: PostDraft | null) => void;
-    save: (e: React.FormEvent<HTMLFormElement>) => void;
-    edit: (p: Post) => void;
-    remove: (p: Post) => void;
-    saving: boolean;
+function PostsView({posts,loading,edit,remove}:{
+    posts:Post[]; loading:boolean; edit:(post:Post)=>void; remove:(post:Post)=>void;
 }) {
-    if (draft)
-        return (
-            <PostEditor
-                draft={draft}
-                setDraft={setDraft}
-                save={save}
-                saving={saving}
-            />
-        );
-    return (
-        <section className="admin-card admin-posts">
-            <div className="admin-card-head">
+    const [query,setQuery] = useState('');
+    const [mode,setMode] = useState('all');
+    const [category,setCategory] = useState('');
+    const groups = [
+        {key:'all',label:'همه',rows:posts},
+        {key:'published',label:'منتشرشده',rows:posts.filter(p=>p.is_published)},
+        {key:'draft',label:'پیش‌نویس',rows:posts.filter(p=>!p.is_published)},
+        {key:'fixed',label:'فقط خواندنی',rows:posts.filter(p=>p.fixed)},
+    ];
+    const rows = groups.find(g=>g.key===mode)!.rows.filter(p=>
+        (!category || p.category===category) && normalize([p.title,p.category,p.slug,p.excerpt].join(' ')).includes(normalize(query)));
+    return <section className="desk-box">
+        <div className="desk-actions">
+            <Search value={query} set={setQuery} label="جست‌وجوی عنوان، نامک یا خلاصه"/>
+            <select aria-label="دسته‌بندی مقاله‌ها" value={category} onChange={e=>setCategory(e.target.value)}>
+                <option value="">همهٔ دسته‌ها</option>
+                {[...new Set(posts.map(p=>p.category))].map(text=><option key={text}>{text}</option>)}
+            </select>
+        </div>
+        <div className="desk-tabs">
+            {groups.map(g=><button key={g.key} aria-pressed={mode===g.key} onClick={()=>setMode(g.key)}>{g.label} <span>{fa(g.rows.length)}</span></button>)}
+        </div>
+        <div className="desk-results" role="status">{loading?'در حال دریافت…':fa(rows.length)+' مقاله'}</div>
+        {rows.map(post=>{
+            const url=cover(post.slug,post.cover_url);
+            return <article className="desk-story" key={post.id}>
+                {url ? <img src={url} alt="" referrerPolicy="no-referrer" loading="lazy"/> : <div className="desk-placeholder"><PanelIcon name="post"/></div>}
                 <div>
-                    <h2>نوشته‌های بلاگ</h2>
-                    <p>
-                        {posts
-                            .filter((x) => x.is_published)
-                            .length.toLocaleString('fa-IR')}{' '}
-                        مقاله منتشرشده و{' '}
-                        {posts
-                            .filter((x) => !x.is_published)
-                            .length.toLocaleString('fa-IR')}{' '}
-                        پیش‌نویس
-                    </p>
+                    <div className="desk-meta">
+                        <span data-state={post.is_published?'published':'draft'}>{post.is_published?'منتشرشده':'پیش‌نویس'}</span>
+                        <span>{post.category}</span>
+                        {post.published_at && <time dateTime={post.published_at}>{dateLabel(post.published_at)}</time>}
+                    </div>
+                    <h2>{post.title}</h2>
+                    <p>{post.excerpt}</p>
                 </div>
-                <button
-                    className="btn primary new-post"
-                    onClick={() => setDraft({ ...emptyPost })}
-                >
-                    نوشتن مقاله جدید
-                </button>
-            </div>
-            {loading && !posts.length ? (
-                <Loading />
-            ) : posts.length ? (
-                <div className="post-admin-list">
-                    {posts.map((post) => (
-                        <article key={post.id}>
-                            <div className="post-admin-icon">
-                                {post.category.charAt(0)}
-                            </div>
-                            <div className="post-admin-info">
-                                <div>
-                                    <span
-                                        className={
-                                            post.is_published
-                                                ? 'published'
-                                                : 'draft'
-                                        }
-                                    >
-                                        {post.is_published
-                                            ? 'منتشرشده'
-                                            : 'پیش‌نویس'}
-                                    </span>
-                                    <small>{post.category}</small>
-                                </div>
-                                <h3>{post.title}</h3>
-                                <p>{post.excerpt}</p>
-                            </div>
-                            <div className="post-admin-date">
-                                <span>
-                                    {post.published_at
-                                        ? new Date(
-                                              post.published_at,
-                                          ).toLocaleDateString('fa-IR')
-                                        : 'بدون تاریخ انتشار'}
-                                </span>
-                                <Link
-                                    href={`/blog/${post.slug}`}
-                                    target="_blank"
-                                >
-                                    مشاهده
-                                </Link>
-                            </div>
-                            <div className="post-admin-actions">
-                                <button onClick={() => edit(post)}>
-                                    ویرایش
-                                </button>
-                                <button
-                                    className="danger"
-                                    onClick={() => remove(post)}
-                                >
-                                    حذف
-                                </button>
-                            </div>
-                        </article>
-                    ))}
+                <div className="desk-story-tools">
+                    {post.fixed ? <small>فقط خواندنی · ثبت‌شده در کد سایت</small> :
+                        <button onClick={()=>edit(post)}><PanelIcon name="post"/>ویرایش</button>}
+                    {post.is_published && <Link href={'/blog/'+post.slug} target="_blank" aria-label={'مشاهدهٔ '+post.title} title="مشاهده در سایت"><PanelIcon name="visit"/></Link>}
+                    {!post.fixed && <button className="desk-danger" aria-label={'حذف '+post.title} title="حذف مقاله" onClick={()=>remove(post)}><PanelIcon name="trash"/></button>}
                 </div>
-            ) : (
-                <Empty
-                    title="هنوز مقاله‌ای ندارید"
-                    text="نخستین نوشته بلاگ را ایجاد و منتشر کنید."
-                />
-            )}
-        </section>
-    );
-}
-
-function PostEditor({
-    draft,
-    setDraft,
-    save,
-    saving,
-}: {
-    draft: PostDraft;
-    setDraft: (v: PostDraft | null) => void;
-    save: (e: React.FormEvent<HTMLFormElement>) => void;
-    saving: boolean;
-}) {
-    const update = <K extends keyof PostDraft>(key: K, value: PostDraft[K]) =>
-        setDraft({ ...draft, [key]: value });
-    return (
-        <form className="admin-card post-editor" onSubmit={save}>
-            <div className="post-editor-head">
-                <div>
-                    <span>{draft.id ? 'ویرایش نوشته' : 'نوشته جدید'}</span>
-                    <h2>
-                        {draft.id
-                            ? draft.title || 'ویرایش مقاله'
-                            : 'ایجاد مقاله برای بلاگ'}
-                    </h2>
-                </div>
-                <button type="button" onClick={() => setDraft(null)}>
-                    بازگشت به فهرست
-                </button>
-            </div>
-            <div className="post-editor-grid">
-                <div className="post-editor-main">
-                    <label>
-                        عنوان مقاله
-                        <input
-                            required
-                            minLength={5}
-                            maxLength={180}
-                            value={draft.title}
-                            onChange={(e) => update('title', e.target.value)}
-                            placeholder="یک عنوان روشن و مشخص بنویسید"
-                        />
-                    </label>
-                    <label>
-                        خلاصه مقاله
-                        <textarea
-                            required
-                            minLength={20}
-                            maxLength={500}
-                            rows={3}
-                            value={draft.excerpt}
-                            onChange={(e) => update('excerpt', e.target.value)}
-                            placeholder="خلاصه‌ای که در صفحه فهرست نمایش داده می‌شود"
-                        />
-                    </label>
-                    <label>
-                        متن مقاله
-                        <textarea
-                            className="content-input"
-                            required
-                            minLength={50}
-                            maxLength={30000}
-                            rows={15}
-                            value={draft.content}
-                            onChange={(e) => update('content', e.target.value)}
-                            placeholder="متن را بنویسید. برای شروع پاراگراف تازه، یک خط خالی ایجاد کنید."
-                        />
-                    </label>
-                </div>
-                <aside className="post-editor-side">
-                    <label>
-                        نامک انگلیسی
-                        <input
-                            dir="ltr"
-                            required
-                            pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-                            value={draft.slug}
-                            onChange={(e) =>
-                                update(
-                                    'slug',
-                                    e.target.value
-                                        .toLowerCase()
-                                        .replace(/\s+/g, '-'),
-                                )
-                            }
-                            placeholder="website-design-guide"
-                        />
-                        <small>فقط حروف انگلیسی کوچک، عدد و خط تیره</small>
-                    </label>
-                    <label>
-                        دسته‌بندی
-                        <input
-                            required
-                            minLength={2}
-                            value={draft.category}
-                            onChange={(e) => update('category', e.target.value)}
-                            placeholder="طراحی سایت"
-                        />
-                    </label>
-                    <label>
-                        نشانی تصویر شاخص <small>اختیاری</small>
-                        <input
-                            dir="ltr"
-                            type="url"
-                            value={draft.coverUrl}
-                            onChange={(e) => update('coverUrl', e.target.value)}
-                            placeholder="https://..."
-                        />
-                    </label>
-                    <label className="publish-switch">
-                        <input
-                            type="checkbox"
-                            checked={draft.isPublished}
-                            onChange={(e) =>
-                                update('isPublished', e.target.checked)
-                            }
-                        />
-                        <span></span>
-                        <div>
-                            <b>انتشار در سایت</b>
-                            <small>
-                                {draft.isPublished
-                                    ? 'پس از ذخیره برای همه نمایش داده می‌شود.'
-                                    : 'به‌صورت پیش‌نویس ذخیره می‌شود.'}
-                            </small>
-                        </div>
-                    </label>
-                    <button className="btn primary" disabled={saving}>
-                        {saving
-                            ? 'در حال ذخیره…'
-                            : draft.isPublished
-                              ? 'ذخیره و انتشار'
-                              : 'ذخیره پیش‌نویس'}
-                    </button>
-                </aside>
-            </div>
-        </form>
-    );
+            </article>;
+        })}
+        {!loading && !rows.length && <Empty filtered={!!query || !!category || mode!=='all'} reset={()=>{setMode('all');setQuery('');setCategory('');}}/>}
+    </section>;
 }
 
 function Login({
@@ -870,102 +590,160 @@ function Login({
         </main>
     );
 }
-function Stat({
-    icon,
-    tone,
-    value,
-    label,
-    hint,
+function PostEditor({
+    draft,
+    setDraft,
+    save,
+    saving,
 }: {
-    icon: string;
-    tone: string;
-    value: number;
-    label: string;
-    hint: string;
+    draft: PostDraft;
+    setDraft: (v: PostDraft | null) => void;
+    save: (e: React.FormEvent<HTMLFormElement>) => void;
+    saving: boolean;
 }) {
+    const [preview, setPreview] = useState(false);
+    const words = draft.content.trim().split(/\s+/).filter(Boolean).length;
+    const photo = draft.coverUrl
+        ? (/^https?:\/\/[^/]+\//i.test(draft.coverUrl) ? draft.coverUrl : '')
+        : cover(draft.slug);
+    const update = <K extends keyof PostDraft>(key: K, value: PostDraft[K]) =>
+        setDraft({ ...draft, [key]: value });
     return (
-        <article className={`stat ${tone}`}>
-            <div className="stat-icon">{icon}</div>
-            <div>
-                <strong>{value.toLocaleString('fa-IR')}</strong>
-                <b>{label}</b>
-                <small>{hint}</small>
-            </div>
-        </article>
-    );
-}
-function LeadCard({
-    item,
-    change,
-}: {
-    item: Lead;
-    change: (id: string, status: Lead['status']) => void;
-}) {
-    return (
-        <article className="lead-card">
-            <div className="lead-person">
-                <span>{item.name.charAt(0)}</span>
+        <form className="admin-card post-editor" onSubmit={save}>
+            <div className="post-editor-head">
                 <div>
-                    <b>{item.name}</b>
-                    <small>
-                        {new Date(item.created_at).toLocaleDateString('fa-IR', {
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric',
-                        })}
-                    </small>
+                    <span>{draft.id ? 'ویرایش نوشته' : 'نوشته جدید'}</span>
+                    <h2>
+                        {draft.id
+                            ? draft.title || 'ویرایش مقاله'
+                            : 'نوشتن مقالهٔ جدید'}
+                    </h2>
+                </div>
+                <div className="desk-tools">
+                    <button type="button" disabled={saving} aria-pressed={preview} onClick={()=>setPreview(!preview)}>{preview?'ادامهٔ ویرایش':'پیش‌نمایش'}</button>
+                    <button type="button" disabled={saving} onClick={() => setDraft(null)}>بازگشت به فهرست</button>
                 </div>
             </div>
-            <div className="lead-contact">
-                <a href={`tel:${item.phone}`}>☎ {item.phone}</a>
-                {item.email && (
-                    <a href={`mailto:${item.email}`}>@ {item.email}</a>
-                )}
-                <span>◦ {item.project_type}</span>
-            </div>
-            <p>{item.message}</p>
-            <div className="lead-action">
-                <label>
-                    وضعیت پیگیری
-                    <select
-                        className={`status-${item.status}`}
-                        value={item.status}
-                        onChange={(e) =>
-                            change(item.id, e.target.value as Lead['status'])
-                        }
-                    >
-                        {Object.entries(statusLabels).map(([key, label]) => (
-                            <option key={key} value={key}>
-                                {label}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-                <div>
-                    <a href={`tel:${item.phone}`}>تماس</a>
-                    {item.email && (
-                        <a href={`mailto:${item.email}`}>ارسال ایمیل</a>
-                    )}
+            {preview && <article className="article-prose editor-preview">
+                <small>{draft.category} · پیش‌نمایش</small>
+                <h2>{draft.title || 'عنوان مقاله'}</h2>
+                <p>{draft.excerpt}</p>
+                {photo && <img src={photo} alt="تصویر شاخص" referrerPolicy="no-referrer"/>}
+                <ArticleBody blocks={draft.content.trim().split(/\r?\n\s*\r?\n/)} />
+                <button type="button" className="btn primary" onClick={()=>setPreview(false)}>بازگشت به ویرایش</button>
+            </article>}
+            <fieldset disabled={saving || preview} hidden={preview} className="post-editor-grid">
+                <div className="post-editor-main">
+                    <label>
+                        عنوان مقاله
+                        <input
+                            required
+                            minLength={5}
+                            maxLength={180}
+                            value={draft.title}
+                            onChange={(e) => update('title', e.target.value)}
+                            placeholder="یک عنوان روشن و مشخص بنویسید"
+                        />
+                    </label>
+                    <label>
+                        خلاصه مقاله
+                        <textarea
+                            required
+                            minLength={20}
+                            maxLength={500}
+                            rows={3}
+                            value={draft.excerpt}
+                            onChange={(e) => update('excerpt', e.target.value)}
+                            placeholder="خلاصه‌ای که در صفحه فهرست نمایش داده می‌شود"
+                        />
+                    </label>
+                    <label>
+                        متن مقاله{' '}
+                        <small>{fa(words)} کلمه · {fa(Math.ceil(words/175))} دقیقه مطالعه</small>
+                        <textarea
+                            className="content-input"
+                            required
+                            minLength={50}
+                            maxLength={30000}
+                            rows={15}
+                            value={draft.content}
+                            onChange={(e) => update('content', e.target.value)}
+                            placeholder="متن را بنویسید. برای شروع پاراگراف تازه، یک خط خالی ایجاد کنید."
+                        />
+                    </label>
+                    <p className="desk-tip">برای تیتر از <bdi dir="ltr">## </bdi> و یک فاصله و برای فهرست از خط تیره و فاصله استفاده کنید. بین بخش‌ها یک خط خالی بگذارید.</p>
                 </div>
-            </div>
-        </article>
-    );
-}
-function Loading() {
-    return (
-        <div className="admin-loading">
-            <i />
-            <i />
-            <i />
-        </div>
-    );
-}
-function Empty({ title, text }: { title: string; text: string }) {
-    return (
-        <div className="admin-empty">
-            <span>⌕</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-        </div>
+                <aside className="post-editor-side">
+                    <h3>تنظیمات انتشار</h3>
+                    <label>
+                        نامک انگلیسی
+                        <input
+                            dir="ltr"
+                            required
+                            minLength={3}
+                            maxLength={120}
+                            pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                            value={draft.slug}
+                            onChange={(e) =>
+                                update(
+                                    'slug',
+                                    e.target.value
+                                        .toLowerCase()
+                                        .replace(/\s+/g, '-'),
+                                )
+                            }
+                            placeholder="website-design-guide"
+                        />
+                        <small>فقط حروف انگلیسی کوچک، عدد و خط تیره</small>
+                    </label>
+                    <label>
+                        دسته‌بندی
+                        <input
+                            required
+                            minLength={2}
+                            maxLength={80}
+                            value={draft.category}
+                            onChange={(e) => update('category', e.target.value)}
+                            placeholder="طراحی سایت"
+                        />
+                    </label>
+                    <label>
+                        نشانی تصویر شاخص <small>اختیاری</small>
+                        <input
+                            dir="ltr"
+                            type="url"
+                            value={draft.coverUrl}
+                            onChange={(e) => update('coverUrl', e.target.value)}
+                            placeholder="https://..."
+                        />
+                    </label>
+                    {photo && <img className="desk-cover" src={photo} referrerPolicy="no-referrer" alt="پیش‌نمایش تصویر شاخص"/>}
+                    <label className="publish-switch">
+                        <input
+                            type="checkbox"
+                            checked={draft.isPublished}
+                            onChange={(e) =>
+                                update('isPublished', e.target.checked)
+                            }
+                        />
+                        <div>
+                            <b>انتشار در سایت</b>
+                            <small>
+                                {draft.isPublished
+                                    ? 'پس از ذخیره برای همه نمایش داده می‌شود.'
+                                    : 'به‌صورت پیش‌نویس ذخیره می‌شود.'}
+                            </small>
+                        </div>
+                    </label>
+                    <button className="btn primary" disabled={saving}>
+                        {saving
+                            ? 'در حال ذخیره…'
+                            : draft.isPublished
+                              ? 'ذخیره و انتشار'
+                              : 'ذخیره پیش‌نویس'}
+                    </button>
+                </aside>
+            </fieldset>
+        </form>
     );
 }
