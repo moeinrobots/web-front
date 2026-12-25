@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ContactCall, Footer, Header } from './components';
 import { faqs, portfolio, services } from './data';
@@ -19,12 +20,12 @@ const serviceRoutes: Record<string, string> = {
 };
 
 const serviceIcons: Record<string, string> = {
-    shop: '▦',
-    company: '▤',
-    custom: '⌘',
-    wordpress: 'W',
-    uiux: '◈',
-    seo: '⌁',
+    shop: 'M3 10V7l2-4h14l2 4v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM4 13v8h16v-8M9 21v-5h6v5M3 7h18',
+    company: 'M3 21h18M5 21V4a1 1 0 0 1 1-1h8v18M14 9h5v12M8 7h3M8 11h3M8 15h3',
+    custom: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    wordpress: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM5 8h4m1 0h4M7 8l3 9 2.5-6M12 8l3 9 2.5-7q1-3-.5-4',
+    uiux: 'M3 5q0-2 2-2h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2ZM3 9h18M10 9v12M6 6h.2M9 6h.2',
+    seo: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M6 12l3-3 2 2 3-4',
 };
 
 const projectSteps = [
@@ -134,14 +135,17 @@ export default async function Home() {
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
-                                <h2 id="home-services-title">خدمات طراحی و توسعهٔ سایت</h2>
+                                <p className="studio-kicker">خدمات وب‌ساز</p>
+                                <h2 id="home-services-title">چه سایتی برای شما مناسب است؟</h2>
                             </div>
                             <Link className="studio-text-link" href="/pricing">مشاهدهٔ تعرفه‌ها <span aria-hidden="true">←</span></Link>
                         </div>
                         <div className="studio-service-grid">
                             {visibleServices.map((service) => (
                                 <Link key={service.slug} className="studio-service" href={'/services/' + serviceRoutes[service.slug]}>
-                                    <span className="studio-service-icon" aria-hidden="true">{serviceIcons[service.slug]}</span>
+                                    <span className="studio-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d={serviceIcons[service.slug]} />
+                                    </svg></span>
                                     <h3>{service.title}</h3>
                                     <p>{service.short}</p>
                                     <span className="studio-service-arrow" aria-hidden="true">←</span>
@@ -157,6 +161,7 @@ export default async function Home() {
                             <div>
                                 <p className="studio-kicker">فرایند همکاری</p>
                                 <h2 id="home-process-title">از مشاوره تا راه‌اندازی</h2>
+                            <Link className="studio-text-link" href="/about">آشنایی با طراح و روند کار ←</Link>
                             </div>
                         </div>
                         <ol className="studio-steps">
@@ -212,7 +217,7 @@ export default async function Home() {
                     </div>
                 </section>
 
-                <section className="studio-section studio-services" aria-labelledby="home-guides-title">
+                <section className="studio-section home-guides" aria-labelledby="home-guides-title">
                     <div className="container">
                         <div className="studio-section-heading">
                             <h2 id="home-guides-title">راهنماهای سفارش طراحی سایت</h2>
@@ -220,12 +225,15 @@ export default async function Home() {
                                 مجلهٔ وب‌ساز <span aria-hidden="true">←</span>
                             </Link>
                         </div>
-                        <div className="studio-service-grid">
+                        <div className="guide-grid">
                             {editorialPosts.map(({ slug, title, excerpt }) => (
-                                <Link className="studio-service" href={`/blog/${slug}`} key={slug}>
+                                <Link className="guide-card" href={`/blog/${slug}`} key={slug}>
+                                    <div className="guide-cover">
+                                        <Image src={`/blog/covers/${slug}.webp`} alt="" fill sizes="(max-width: 760px) 94vw, 370px" />
+                                    </div>
                                     <h3>{title}</h3>
                                     <p>{excerpt}</p>
-                                    <span className="studio-service-arrow" aria-hidden="true">←</span>
+                                    <span>مطالعهٔ راهنما <span aria-hidden="true">←</span></span>
                                 </Link>
                             ))}
                         </div>

@@ -1,0 +1,128 @@
+/* Services and project milestones */
+.studio-home .studio-section {padding-block:clamp(46px,6vw,80px)}
+.studio-home .studio-services {background:#fff}
+.studio-home .studio-service-grid {gap:18px}
+.studio-home .studio-service {background:#f7faf6;border:1px solid #e2ebe3;padding:25px;border-radius:20px}
+.studio-home .studio-service:hover {background:#eff7ee;border-color:#accdbd}
+.studio-service .studio-service-icon {background:#114736;color:#dcffa5;width:49px;height:49px;border-radius:15px}
+.studio-home .studio-service h3 {margin:19px 0 7px;font-size:1.15rem;color:#103e31}
+.studio-service .studio-service-arrow {top:25px;bottom:auto;inset-inline-end:24px;color:#36715d;font-size:1.25rem}
+.studio-home .studio-process {background:radial-gradient(ellipse at 87% 90%,#205842,transparent 58%),#0a3027;border:0}
+.studio-process .studio-section-heading h2,.studio-process .studio-steps h3 {color:white}
+.studio-process .studio-kicker,.studio-process .studio-text-link {color:#dcffa5}
+.studio-process .studio-text-link {margin-top:20px}
+.studio-process .studio-steps {background:transparent;border:0;border-radius:0}
+.studio-process .studio-steps li {padding:22px 0;gap:21px;position:relative;grid-template-columns:45px 1fr}
+.studio-process .studio-steps li+li {border:0}
+.studio-steps li:not(:last-child)::after {content:'';position:absolute;top:72px;bottom:-17px;right:22px;border-right:1px dashed #88ac97}
+.studio-process .studio-step-number {width:45px;height:45px;border-radius:50%;background:#daffa0;color:#0a3027;font-size:1.18rem}
+.studio-process .studio-steps p {color:#d0e4da;margin-top:5px;line-height:1.95}
+.studio-home .studio-faq {background:#f4f7f2}
+.studio-faq .studio-faq-list {background:transparent;border:0;border-radius:0}
+.studio-faq .studio-faq-list details {background:white;border:1px solid #dfe9e1;border-radius:15px}
+.studio-faq .studio-faq-list details+details {margin-top:10px}
+.studio-faq .studio-faq-list details[open] {border-color:#86b39c}
+.studio-faq-list summary::after {display:grid;place-items:center;flex:none;width:29px;height:29px;line-height:1;border-radius:50%;background:#edf5ee}
+.studio-faq-list details[open] summary::after {background:#124837;color:white}
+.studio-faq .studio-faq-list p {line-height:2.1}
+.guide-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.guide-card {display:flex;flex-direction:column;align-items:flex-start;color:#12372c}
+.guide-cover {position:relative;width:100%;aspect-ratio:1.85;border-radius:19px;overflow:hidden;background:#e9f2eb}
+.guide-cover img {object-fit:cover;transition:transform .35s ease}
+.guide-card h3 {font-size:1.13rem;margin:18px 0 8px;line-height:1.75}
+.guide-card p {margin:0 0 16px;font-size:.88rem;line-height:2;color:#506359}
+.guide-card>span {margin-top:auto;color:#17553f;font-size:.86rem;font-weight:800}
+.guide-card>span span {margin-inline-start:6px}
+@media (prefers-reduced-motion:no-preference) {
+    .guide-card:hover img {transform:scale(1.045)}
+}
+.studio-home .studio-contact-panel {background:radial-gradient(ellipse at 0% 100%,#265d46,transparent 58%),#0b342a;border-radius:25px}
+.studio-contact-panel .studio-button-light {background:#d8ffa1;color:#102f26}
+
+/* Project discovery */
+.studio-gallery .studio-gallery-intro,.studio-contact-page .studio-contact-intro {
+    background:radial-gradient(ellipse at 8% 95%,#2a6049,transparent 56%),#0b3026;
+    padding-block:clamp(38px,5vw,68px);color:white
+}
+.studio-gallery-intro .studio-gallery-heading h1,.studio-contact-page .studio-contact-intro h1 {color:white}
+.studio-gallery-intro .studio-gallery-heading .studio-kicker,.studio-contact-page .studio-contact-intro .studio-kicker {color:#d9ffa0}
+.studio-gallery-intro .studio-gallery-heading p:last-child,.studio-contact-page .studio-contact-intro .container>p:not(.studio-kicker) {color:#d7e9e0}
+.studio-gallery-intro .studio-button-primary {background:#d9ffa0;color:#103327}
+.studio-gallery-intro .studio-button-primary:hover {background:#c5f788}
+.studio-gallery .studio-gallery-content {padding-top:32px}
+.gallery-tools,.gallery-search {display:flex;align-items:center;gap:12px}
+.gallery-tools {justify-content:space-between;margin-bottom:16px;color:#214436;font-weight:800}
+.gallery-tools span {white-space:nowrap;font-size:.88rem}
+.gallery-search {width:min(100%,440px);padding:0 15px;border:1px solid #cbded2;background:white;border-radius:13px}
+.gallery-search svg {flex:none}
+.gallery-search input {width:100%;min-width:0;background:transparent;border:none;height:48px;color:#102f26;font:inherit;font-weight:400;font-size:.87rem;padding:0;outline:none!important;box-shadow:none}
+.gallery-search:focus-within {border-color:#187250;box-shadow:0 0 0 3px #18725024}
+.studio-gallery .mkt-portfolio-filter {margin:0 0 28px}
+.studio-gallery .mkt-portfolio-filter button {border-radius:100px;border:1px solid #d9e6dd;background:white;color:#274437;padding:8px 15px}
+.studio-gallery .mkt-portfolio-filter button:hover:not(.active) {background:#edf6ed}
+.studio-gallery .mkt-portfolio-filter button.active {color:#fff;background:#124737}
+.gallery-empty {text-align:center;border-radius:20px;background:#f1f7f2;padding:42px 12px}
+.gallery-empty h2 {font-size:1.25rem;margin-bottom:14px}
+.gallery-empty :is(button,a) {margin:5px}
+.showcase-card {position:relative}
+.showcase-card[data-study=true] .showcase-actions a:last-child::after,
+.showcase-card:not([data-study]) .showcase-actions a:first-child::after {content:'';position:absolute;inset:0;z-index:2}
+.showcase-card[data-study=true] .showcase-actions a:first-child:not(:last-child) {position:relative;z-index:3}
+.showcase-card:focus-within {outline:2px solid #397f5d;outline-offset:3px}
+.showcase-card:hover {border-color:#8fbda5}
+
+/* Consultation */
+.studio-contact-page .mkt-contact-aside {background:#0d382d;border:0;color:white;border-radius:23px}
+.studio-contact-page .mkt-contact-aside-head {border-color:#ffffff30;margin-bottom:18px}
+.studio-contact-page .mkt-contact-aside h2 {color:white;font-size:1.4rem}
+.studio-contact-page .mkt-contact-aside-head p,.studio-contact-page .mkt-meeting-note p {color:#d8e9df;line-height:2}
+.studio-contact-page .mkt-contact-method {background:#ffffff0d;border-color:#ffffff26;min-height:74px;padding:12px 14px;gap:14px}
+.studio-contact-page a.mkt-contact-method:hover {border-color:#bde9b2;background:#ffffff1a}
+.studio-contact-page .mkt-contact-method :is(b,small),.studio-contact-page .mkt-contact-method.contact-call {color:#fff}
+.studio-contact-page .mkt-contact-method small {color:#cde0d6}
+.studio-contact-page .mkt-contact-method>i,.studio-contact-page .mkt-contact-method.contact-call::before {color:#d9ffa0;background:#d9ffa017}
+.studio-contact-page .mkt-meeting-note {background:none;border:none;padding:10px 0 0}
+.studio-contact-page .mkt-meeting-note b {color:#d9ffa0}
+.studio-contact-page .mkt-contact-form {border-radius:23px;box-shadow:0 12px 36px #0e312609;border:1px solid #dae7de}
+.mkt-contact-form :is(input,textarea,select):not(.hp) {background:#fafcf9;border-color:#d6e3da;color:#153b2c}
+.mkt-contact-form :is(input,textarea,select):focus {border-color:#30795d;box-shadow:0 0 0 3px #30795d22}
+.mkt-contact-form :is(input,textarea)::placeholder {color:#697a71}
+.studio-contact-page .mkt-process-grid article {border-color:#dae7de;border-radius:18px}
+.studio-contact-page .mkt-process-grid article>span {color:#d9ffa0;background:#104833}
+@media(max-width:760px) {
+    .guide-grid {grid-template-columns:1fr;gap:32px}
+    .studio-home .studio-service {padding:20px}
+    .studio-home .studio-service-grid {gap:12px}
+    .studio-process .studio-text-link {margin:10px 0 0}
+    .studio-gallery .mkt-portfolio-filter {gap:6px}
+    .studio-gallery .mkt-portfolio-filter button {padding:7px 11px;font-size:.78rem}
+    .gallery-search input {font-size:.8rem}
+    .gallery-search {gap:6px;padding-inline:9px}
+    .gallery-tools {gap:8px}
+    .studio-contact-page .mkt-contact-aside {padding:24px 18px}
+}
+@media(max-width:480px) {
+    .gallery-tools {flex-wrap:wrap}
+    .gallery-tools span {font-size:.78rem}
+}
+.gallery-select,.contact-jump {display:none}
+.guide-card h3,.studio-contact-page .mkt-contact-aside h2,.contact-form-head h2 {font-weight:850}
+.studio-contact-page .contact-form-head>span {color:#185540}
+.studio-contact-page .studio-contact-intro h1,.studio-gallery-intro h1 {text-wrap:balance}
+.studio-contact-page .studio-contact-intro p {line-height:1.9;margin-bottom:0}
+.studio-contact-page #project-form {scroll-margin-top:100px}
+.studio-home h2[id] {scroll-margin-top:110px}
+@media(max-width:900px){
+    .contact-jump {display:inline-flex;margin-top:18px;background:#d9ffa0;color:#123629}
+    .studio-contact-page .studio-contact-intro {padding-block:29px}
+    .studio-contact-page .studio-contact-intro h1 {font-size:clamp(1.48rem,6.6vw,2rem);margin-block:10px}
+}
+@media(max-width:760px){
+    .studio-gallery .mkt-portfolio-filter {display:none}
+    .gallery-tools {display:grid;grid-template-columns:1fr auto;gap:12px}
+    .gallery-search {grid-column:1/-1;width:100%}
+    .gallery-select {display:block;border:1px solid #cbded2;background:white;color:#174535;min-width:0;width:100%;height:44px;font:inherit;font-size:.86rem;border-radius:12px;padding:0 10px}
+    .studio-gallery .studio-gallery-intro {padding-block:28px}
+    .studio-gallery .studio-gallery-intro h1 {font-size:clamp(1.55rem,6.8vw,2.4rem)}
+    .studio-gallery .studio-gallery-content {padding-top:20px}
+}

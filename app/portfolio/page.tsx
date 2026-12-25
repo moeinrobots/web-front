@@ -21,12 +21,12 @@ export default function PortfolioPage() {
                 <section className="studio-gallery-intro">
                     <div className="container studio-gallery-heading">
                         <div>
-                            <p className="studio-kicker">طراحی و توسعهٔ وب</p>
-                            <h1>نمونه‌کارهای وب‌ساز</h1>
-                            <p>هر پروژه را در نمای دسکتاپ و موبایل ببینید و وب‌سایت آن را باز کنید.</p>
+                            <p className="studio-kicker">گالری پروژه‌ها</p>
+                            <h1>نمونه‌کارهای طراحی سایت</h1>
+                            <p>حوزهٔ کاری‌تان را انتخاب کنید و نسخهٔ موبایل و دسکتاپ هر پروژه را کنار هم ببینید.</p>
                         </div>
                         <Link className="studio-button studio-button-primary" href="/contact">
-                            دربارهٔ پروژه‌تان صحبت کنیم <span aria-hidden="true">←</span>
+                            برآورد رایگان پروژه <span aria-hidden="true">←</span>
                         </Link>
                     </div>
                 </section>

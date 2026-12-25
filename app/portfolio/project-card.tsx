@@ -70,7 +70,7 @@ export function ProjectCard({
     const caseUrl = `/portfolio/${item.slug}`;
 
     return (
-        <article className="showcase-card">
+        <article className="showcase-card" data-study={item.caseStudy || undefined}>
             <ProjectPreview item={item} sizes={sizes} />
             <div className="showcase-card-body">
                 <span className="showcase-category">{item.industry ?? item.category}</span>

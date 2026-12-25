@@ -10,6 +10,7 @@ import './content-pages.css';
 import './portfolio-images.css';
 import './studio.css';
 import './showroom.css';
+import './details.css';
 import './admin.css';
 import './yalda.css';
 import { logoPath, logoSize, siteName } from '../lib/brand';

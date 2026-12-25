@@ -19,6 +19,7 @@ export default function ContactPage() {
                         <p className="studio-kicker">مشاورهٔ آنلاین یا تلفنی با طراح مستقل</p>
                         <h1>برآورد رایگان هزینهٔ طراحی سایت</h1>
                         <p>برای برآورد رایگان، نوع فعالیت و امکانات موردنیازتان را بنویسید. مثلاً «فروشگاه پوشاک با ۵۰ محصول، ارسال با پیک و پست».</p>
+                        <a className="contact-jump studio-button" href="#project-form">رفتن به فرم برآورد ↓</a>
                     </div>
                 </section>
 
@@ -28,9 +29,9 @@ export default function ContactPage() {
 
                         <aside className="mkt-contact-aside">
                             <div className="mkt-contact-aside-head">
-                                <h2>تماس مستقیم با وب‌ساز</h2>
+                                <h2>گفت‌وگو با طراح</h2>
                                 <p>
-                                    اگر تماس یا پیام برایتان راحت‌تر است، از این راه‌ها در دسترسیم.
+                                    اگر قبل از ثبت درخواست سؤالی دارید، تماس بگیرید یا پیام بدهید.
                                 </p>
                             </div>
 
@@ -42,7 +43,7 @@ export default function ContactPage() {
                                 className="mkt-contact-method"
                                 href="mailto:info@websaz.site"
                             >
-                                <i>✉</i>
+                                <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7" /></svg></i>
                                 <span>
                                     <small>پست الکترونیکی</small>
                                     <b dir="ltr">info@websaz.site</b>
@@ -54,14 +55,14 @@ export default function ContactPage() {
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                <i>➤</i>
+                                <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M2 11 22 3l-4 18-7-6-4 3v-5L18 7 9 14z" /></svg></i>
                                 <span>
-                                    <small>گفت‌وگوی مستقیم با طراح در تلگرام</small>
+                                    <small>پیام در تلگرام</small>
                                     <b dir="ltr">@{telegramHandle}</b>
                                 </span>
                             </a>
                             <div className="mkt-contact-method">
-                                <i>◷</i>
+                                <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2" /></svg></i>
                                 <span>
                                     <small>ساعات پاسخ‌گویی</small>
                                     <b>شنبه تا چهارشنبه، ۹ تا ۱۷</b>
