@@ -11,8 +11,17 @@ export const metadata = pageMetadata(
     '/portfolio',
 );
 
+const industries: Record<string,string> = {
+    'jamin-carpet': 'خانه و دکوراسیون',
+    shikotip: 'پوشاک و سبک زندگی',
+    bamshi: 'پوشاک و سبک زندگی',
+    'rooznameh-divari': 'کتاب و نوشت‌افزار',
+};
+
 export default function PortfolioPage() {
-    const projects = [...storefronts, ...portfolio.map((item) => ({ ...item, caseStudy: true }))];
+    const projects = [...storefronts, ...portfolio.map(item => ({
+        ...item, caseStudy: true, industry: industries[item.slug],
+    }))];
 
     return (
         <>
@@ -25,7 +34,7 @@ export default function PortfolioPage() {
                             <h1>نمونه‌کارهای طراحی سایت</h1>
                             <p>حوزهٔ کاری‌تان را انتخاب کنید و نسخهٔ موبایل و دسکتاپ هر پروژه را کنار هم ببینید.</p>
                         </div>
-                        <Link className="studio-button studio-button-primary" href="/contact">
+                        <Link className="studio-button studio-button-primary" href="/contact#project-form">
                             برآورد رایگان پروژه <span aria-hidden="true">←</span>
                         </Link>
                     </div>

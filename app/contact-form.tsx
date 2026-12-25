@@ -1,10 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { telegramUrl } from '../lib/brand';
 import { isYaldaActive, isYaldaProject } from '../lib/yalda';
 import { useYaldaActive } from './yalda-offer';
 
+const undecided = 'هنوز مطمئن نیستم';
 const examples: Record<string, string> = {
+    [undecided]: 'فروشندهٔ مبلمان هستم. نمی‌دانم برای کارم کاتالوگ با فرم استعلام بهتر است یا فروشگاه آنلاین.',
     'طراحی سایت شرکتی': 'برای شرکت معماری‌ام سایتی می‌خواهم که پروژه‌هایم را نمایش دهد و فرم درخواست مشاوره داشته باشد.',
     'فروشگاه اینترنتی': '۵۰ مدل لباس دارم. مشتری باید رنگ و سایز را انتخاب کند، آنلاین پرداخت کند و روش ارسال را مشخص کند.',
     'طراحی محصول اختصاصی': 'برای آموزشگاهم سامانه‌ای می‌خواهم که هنرجو بتواند کلاس رزرو کند و برنامه‌اش را ببیند.',
@@ -14,190 +18,145 @@ const examples: Record<string, string> = {
     'سئو و بهینه‌سازی': 'می‌خواهم صفحات محصولاتم برای جست‌وجوهایی مثل «خرید فرش دستباف» بیشتر دیده شوند.',
 };
 
-export function ContactForm() {
-    const formRef = useRef<HTMLFormElement>(null);
-    useEffect(() => {
-        const form = formRef.current;
-        if (!form || !window.IntersectionObserver) return;
-        // Observe only the bottom strip occupied by the floating chat launcher.
-        let observer: IntersectionObserver | undefined;
-        function observeLauncherArea() {
-            observer?.disconnect();
-            if (!form) return;
-            observer = new IntersectionObserver(([entry]) => {
-                form.toggleAttribute('data-in-chat-area', entry.isIntersecting);
-            }, { rootMargin: `-${Math.max(0, window.innerHeight - 108)}px 0px 0px 0px` });
-            observer.observe(form);
-        }
-        observeLauncherArea();
-        window.addEventListener('resize', observeLauncherArea);
-        return () => {
-            observer?.disconnect();
-            window.removeEventListener('resize', observeLauncherArea);
-        };
-    }, []);
+type Sample = {slug:string; title:string; image:string; company:boolean};
 
+export function ContactForm({ samples }: {samples:Sample[]}) {
     const yaldaActive = useYaldaActive();
-    const [projectType, setProjectType] = useState('طراحی سایت شرکتی');
+    const [projectType, setProjectType] = useState(undecided);
     const [plan, setPlan] = useState('');
+    const [sample, setSample] = useState<Sample>();
+    const [error, setError] = useState('');
+    const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+    const statusBox = useRef<HTMLDivElement>(null);
+
     useEffect(() => {
-        const choice = new URLSearchParams(window.location.search).get('project');
-        if (choice === 'store') setProjectType('فروشگاه اینترنتی');
-        if (choice === 'seo') setProjectType('سئو و بهینه‌سازی');
-        if (choice === 'custom-website') setProjectType('طراحی محصول اختصاصی');
-        if (choice === 'wordpress') setProjectType('طراحی سایت وردپرس');
-        if (choice === 'ui-ux') setProjectType('طراحی رابط و تجربه کاربری');
-        if (choice === 'base') setPlan('سایت شرکتی پایه');
-        if (choice === 'advanced') setPlan('سایت شرکتی پیشرفته');
-    }, []);
-    const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
-        'idle',
-    );
+        const params = new URLSearchParams(window.location.search);
+        const choice = params.get('project');
+        const selected = samples.find(item => item.slug === params.get('sample'));
+        if (selected) {
+            setSample(selected);
+            setProjectType(selected.company ? 'طراحی سایت شرکتی' : 'فروشگاه اینترنتی');
+        } else if (choice === 'store') setProjectType('فروشگاه اینترنتی');
+        else if (choice === 'seo') setProjectType('سئو و بهینه‌سازی');
+        else if (choice === 'custom-website') setProjectType('طراحی محصول اختصاصی');
+        else if (choice === 'wordpress') setProjectType('طراحی سایت وردپرس');
+        else if (choice === 'ui-ux') setProjectType('طراحی رابط و تجربه کاربری');
+        else if (choice === 'redesign') setProjectType('بازطراحی و بهبود سایت');
+        else if (choice === 'base' || choice === 'advanced' || choice === 'company') {
+            setProjectType('طراحی سایت شرکتی');
+            if (choice !== 'company') setPlan(choice === 'base' ? 'سایت شرکتی پایه' : 'سایت شرکتی پیشرفته');
+        }
+    }, [samples]);
+
+    useEffect(() => {
+        if (status === 'done' || status === 'error') {
+            statusBox.current?.focus({preventScroll:true});
+            statusBox.current?.scrollIntoView({block:'center'});
+        }
+    }, [status]);
 
     async function submit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (status === 'sending' || status === 'done') return;
+        const form = new FormData(event.currentTarget);
+        const value = (key:string) => String(form.get(key) || '').trim();
+        const phone = value('phone').replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15)).replace(/[\s()\-\u200e\u200f]/g,'');
+        const name = value('name');
+        if (name.length < 2 || !/^\+?[0-9]{8,15}$/.test(phone) || (phone.startsWith('09') && phone.length !== 11)) {
+            const field = name.length < 2 ? 'name' : 'phone';
+            const input = event.currentTarget.querySelector<HTMLInputElement>(`[name="${field}"]`);
+            input?.setCustomValidity(field === 'name' ? 'لطفاً نامتان را وارد کنید.' : 'شماره تماس را کامل و همراه با پیش‌شماره وارد کنید.');
+            input?.reportValidity();
+            return;
+        }
         setStatus('sending');
-        const formElement = event.currentTarget;
-        const form = new FormData(formElement);
-        const requestedProject = String(form.get('projectType') || '');
-        const description = (plan ? plan + '\n' : '') + String(form.get('message') || '');
-        const claim = isYaldaActive() && isYaldaProject(requestedProject);
-        const payload = {
-            name: String(form.get('name') || ''),
-            phone: String(form.get('phone') || ''),
-            email: String(form.get('email') || ''),
-            projectType: requestedProject,
-            message: claim ? 'جشنواره یلدا ۱۴۰۵ | مشمول تخفیف ۳۰ درصدی هزینه طراحی سایت\n\n' + description : description,
-            website: String(form.get('website') || ''),
-        };
-
+        const claim = isYaldaActive() && isYaldaProject(projectType);
+        const message = [
+            claim && 'جشنواره یلدا ۱۴۰۵ | مشمول تخفیف ۳۰ درصدی هزینه طراحی سایت',
+            plan,
+            sample && 'نمونهٔ انتخابی مشتری، ' + sample.title,
+            value('message').length < 10 && 'درخواست تماس برای مشاوره و برآورد هزینه',
+            value('message'),
+        ].filter(Boolean).join('\n');
         try {
-            const response = await fetch(
-                '/api/leads',
-                {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: AbortSignal.timeout(12000),
-                },
-            );
-            if (!response.ok) throw new Error();
+            const response = await fetch('/api/leads', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({name, phone, email:value('email'), projectType, message, website:value('website')}),
+                signal: AbortSignal.timeout(15000),
+            });
+            if (!response.ok) {
+                setError(response.status === 429 ? 'تعداد تلاش‌ها زیاد است. کمی بعد دوباره امتحان کنید.' :
+                    response.status === 400 ? 'نام، شماره و ایمیل را بررسی کنید.' : 'ارتباط با سرور برقرار نشد.');
+                setStatus('error');
+                return;
+            }
             setStatus('done');
-            setPlan('');
-            formElement.reset();
-            setProjectType('طراحی سایت شرکتی');
         } catch {
+            setError('تأیید ثبت درخواست دریافت نشد.');
             setStatus('error');
         }
     }
 
     return (
-        <form ref={formRef} id="project-form" className="contact-form mkt-contact-form" onSubmit={submit}>
-            {yaldaActive && isYaldaProject(projectType) && (
-                <div className="yalda-form-note">
-                    <strong>۳۰٪ تخفیف جشنواره یلدا</strong>
-                    <span>درخواست شما با تخفیف طراحی سایت ثبت می‌شود.</span>
+        <form id="project-form" className="contact-form mkt-contact-form" onSubmit={submit}>
+            {status === 'done' ? (
+                <div ref={statusBox} tabIndex={-1} role="status" className="quote-done">
+                    <span aria-hidden="true">✓</span>
+                    <h2>درخواستتان ثبت شد</h2>
+                    <p>حداکثر تا پایان روز کاری بعد با شما تماس می‌گیرم تا دربارهٔ پروژه صحبت کنیم.</p>
+                    <a href={telegramUrl} target="_blank" rel="noreferrer">ارسال عکس یا توضیح بیشتر در تلگرام</a>
                 </div>
-            )}
-            <div className="contact-form-head">
-                <span>فرم بررسی پروژه</span>
-                <h2>درباره پروژه‌تان بنویسید</h2>
-                <p>
-                    درخواستتان را شخصاً بررسی می‌کنم. تمام مراحل همکاری آنلاین است.
-                </p>
-            </div>
-
-            {plan && <div className="chosen-plan">بستهٔ انتخابی شما، {plan}<button type="button" onClick={() => setPlan('')}>حذف انتخاب</button></div>}
-            <input
-                className="hp"
-                name="website"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-            />
-
-            <div className="form-row">
-                <label>
-                    نام و نام خانوادگی
-                    <input
-                        name="name"
-                        required
-                        minLength={2}
-                        autoComplete="name"
-                        placeholder="برای نمونه: سارا احمدی"
-                    />
-                </label>
-                <label>
-                    شماره تماس
-                    <input
-                        name="phone" type="tel" dir="ltr"
-                        required
-                        minLength={8}
-                        inputMode="tel"
-                        autoComplete="tel"
-                        placeholder="۰۹۱۲۱۲۳۴۵۶۷"
-                    />
-                </label>
-            </div>
-
-            <div className="form-row">
-                <label>
-                    <span>ایمیل <small>اختیاری</small></span>
-                    <input
-                        name="email"
-                        type="email" dir="ltr"
-                        autoComplete="email"
-                        placeholder="name@company.com"
-                    />
-                </label>
-                <label>
-                    نوع پروژه
-                    <select name="projectType" value={projectType} onChange={(event) => { setProjectType(event.target.value); setPlan(''); }}>
-                        {Object.keys(examples).map(type => <option key={type}>{type}</option>)}
-                    </select>
-                </label>
-            </div>
-
-            <label>
-                شرح کوتاه پروژه
-                <span id="brief-example" aria-live="polite">مثلاً {examples[projectType]}</span>
-                <textarea
-                    name="message"
-                    rows={6}
-                    required
-                    minLength={10}
-                    maxLength={yaldaActive && isYaldaProject(projectType) ? 2900 : plan ? 2950 : 3000}
-                    placeholder="هدفتان و امکاناتی را که نیاز دارید بنویسید."
-                    aria-label="شرح کوتاه پروژه"
-                    aria-describedby="brief-example"
-                />
-            </label>
-
-            <div className="contact-submit-row">
-                <button
-                    className="btn primary"
-                    type="submit"
-                    disabled={status === 'sending'}
-                >
-                    {status === 'sending'
-                        ? 'در حال ثبت درخواست…'
-                        : 'درخواست برآورد رایگان'}
-                </button>
-                <small>
-                    اطلاعات شما فقط برای بررسی همین درخواست استفاده می‌شود.
-                </small>
-            </div>
-
-            <div
-                className={`form-message ${status}`}
-                role="status"
-                aria-live="polite"
-            >
-                {status === 'done' &&
-                    'درخواست شما با موفقیت ثبت شد. حداکثر تا پایان روز کاری بعد با شما تماس می‌گیرم.'}
-                {status === 'error' &&
-                    'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید یا از طریق تلفن با من در ارتباط باشید.'}
-            </div>
+            ) : <>
+                <div className="contact-form-head">
+                    <h2>درخواست تماس رایگان</h2>
+                    <p>نام و شماره‌تان کافی است. حداکثر تا پایان روز کاری بعد خودم تماس می‌گیرم.</p>
+                </div>
+                {yaldaActive && isYaldaProject(projectType) && <div className="yalda-form-note">۳۰٪ تخفیف جشنواره یلدا</div>}
+                {plan && <div className="chosen-plan">{plan}<button type="button" onClick={()=>setPlan('')}>حذف انتخاب</button></div>}
+                {sample && <div className="chosen-plan quote-sample">
+                    <Image src={sample.image} width={78} height={48} alt="" />
+                    <span>نمونهٔ انتخابی<b>{sample.title}</b></span>
+                    <button type="button" onClick={()=>setSample(undefined)}>حذف</button>
+                </div>}
+                <fieldset disabled={status==='sending'}>
+                    <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/>
+                    <div className="form-row">
+                        <label>نام
+                            <input name="name" required maxLength={100} autoComplete="name" placeholder="مثلاً سارا احمدی"
+                                onInput={e=>e.currentTarget.setCustomValidity('')}/>
+                        </label>
+                        <label>شماره تماس
+                            <input name="phone" type="tel" dir="ltr" required maxLength={25} inputMode="tel" autoComplete="tel"
+                                placeholder="۰۹۱۲۱۲۳۴۵۶۷" onInput={e=>e.currentTarget.setCustomValidity('')}/>
+                        </label>
+                    </div>
+                    <label>نوع پروژه
+                        <select name="projectType" value={projectType} onChange={event=>{setProjectType(event.target.value);setPlan('');}}>
+                            {Object.keys(examples).map(type=><option key={type}>{type}</option>)}
+                        </select>
+                    </label>
+                    <details className="quote-extras">
+                        <summary>توضیحات پروژه و ایمیل <small>اختیاری</small></summary>
+                        <label>شرح کوتاه پروژه
+                            <span id="brief-example" aria-live="polite">مثلاً {examples[projectType]}</span>
+                            <textarea name="message" rows={4} maxLength={2800} placeholder="مشتری در سایت شما چه کاری انجام دهد؟" aria-label="شرح کوتاه پروژه" aria-describedby="brief-example"/>
+                        </label>
+                        <label>ایمیل
+                            <input name="email" type="email" dir="ltr" autoComplete="email" maxLength={254} placeholder="name@company.com"
+                                onInvalid={event=>{const box=event.currentTarget.closest('details'); if(box) box.open=true;}}/>
+                        </label>
+                    </details>
+                    <div className="contact-submit-row">
+                        <button className="btn primary" type="submit">{status==='sending'?'در حال ثبت…':'درخواست تماس و برآورد رایگان'}</button>
+                        <small>ثبت درخواست هزینه یا تعهد خرید ندارد.</small>
+                    </div>
+                </fieldset>
+                {status==='error' && <div className="form-message error" ref={statusBox} tabIndex={-1} role="alert">
+                    {error} اطلاعات فرم حفظ شده است.
+                    <div><a href={telegramUrl} target="_blank" rel="noreferrer">پیام در تلگرام</a><a href="tel:+989157364942">تماس مستقیم</a></div>
+                </div>}
+            </>}
         </form>
     );
 }

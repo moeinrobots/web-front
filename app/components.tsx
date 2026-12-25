@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import { logoPath, telegramUrl } from '../lib/brand';
+import { quoteLink } from './quote-link';
 import { YaldaOffer } from './yalda-offer';
 
 const navigation = [
@@ -44,8 +45,47 @@ export function ContactCall({
         </a>
     );
 }
+// Keep the collapsed launcher clear of controls in the bottom-right corner.
+function useChatClearance(pathname: string) {
+    useEffect(() => {
+        if (!window.IntersectionObserver) return;
+        const main = document.querySelector('main');
+        if (!main) return;
+        const area = document.body;
+        let observer: IntersectionObserver | undefined;
+        function observe() {
+            observer?.disconnect();
+            const hits = new Set<Element>();
+            area.removeAttribute('data-chat-overlap');
+            const top = Math.max(0, window.innerHeight - 108);
+            const left = Math.max(0, document.documentElement.clientWidth - 108);
+            observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) hits.add(entry.target);
+                    else hits.delete(entry.target);
+                }
+                area.toggleAttribute('data-chat-overlap', hits.size > 0);
+            }, { rootMargin: `-${top}px 0px 0px -${left}px` });
+            main?.querySelectorAll('#project-form,.studio-button,.showcase-actions,.work-preview figcaption,.mkt-contact-method,.goal-choices,.case-viewer fieldset,.plan-jumps')
+                .forEach(el => observer?.observe(el));
+        }
+        observe();
+        const gallery = main.querySelector('.studio-gallery-content');
+        const changes = new MutationObserver(observe);
+        if (gallery) changes.observe(gallery, {childList:true,subtree:true});
+        window.addEventListener('resize', observe);
+        return () => {
+            window.removeEventListener('resize', observe);
+            changes.disconnect();
+            observer?.disconnect();
+            area.removeAttribute('data-chat-overlap');
+        };
+    }, [pathname]);
+}
+
 export function Header() {
     const pathname = usePathname();
+    useChatClearance(pathname);
     const [menuOpen, setMenuOpen] = useState(false);
     useEffect(() => setMenuOpen(false), [pathname]);
     useEffect(() => {
@@ -151,7 +191,7 @@ export function Header() {
                     </div>
                     <div className="sidebar-foot" data-sidebar="footer">
                         <span>برای شروع پروژه آماده‌اید؟</span>
-                        <Link className="btn primary" href="/contact">
+                        <Link className="btn primary" href={quoteLink(pathname)}>
                             مشاوره رایگان <b>←</b>
                         </Link>
                         <ContactCall label="تماس جهت مشاوره" />
@@ -164,8 +204,8 @@ export function Header() {
                         </a>
                     </div>
                 </nav>
-                <Link className="btn primary nav-cta" href="/contact">
-                    <span className="nav-cta-dot"></span>مشاورهٔ رایگان
+                <Link className="btn primary nav-cta" href={quoteLink(pathname)}>
+                    برآورد رایگان
                 </Link>
             </div>
         </header>

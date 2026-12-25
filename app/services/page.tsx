@@ -58,7 +58,7 @@ export default function ServicesPage() {
                 </section>
                 <section className="container subpage-cta">
                     <div><h2>بین چند گزینه مردد هستید؟</h2><p>بگویید الان چطور مشتری می‌گیرید تا راه مناسب را با هم بررسی کنیم.</p></div>
-                    <Link className="studio-button studio-button-light" href="/contact">درخواست مشاورهٔ رایگان</Link>
+                    <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاورهٔ رایگان</Link>
                 </section>
             </main>
             <Footer />

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { quoteLink } from '../../quote-link';
 import { notFound } from 'next/navigation';
 import { Footer, Header } from '../../components';
 import { portfolio } from '../../data';
@@ -78,9 +79,9 @@ function StorefrontCasePage({ item, study, services }: {
 }) {
     const cases = [...storefronts.filter(project => project.caseStudy), ...portfolio];
     const next = cases[(cases.findIndex(project => project.slug === item.slug) + 1) % cases.length];
-    const contact = study.corporate ? '/contact?project=company#project-form' : '/contact?project=store#project-form';
     const service = study.corporate ? '/services/corporate-website' : '/services/ecommerce-website';
     const path = `/portfolio/${item.slug}`;
+    const contact = quoteLink(path);
     const schema = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -156,7 +157,7 @@ function StorefrontCasePage({ item, study, services }: {
                 <section className="container subpage-cta">
                     <div>
                         <h2>کدام بخش این پروژه را برای سایتتان می‌خواهید؟</h2>
-                        <p>نام {item.title} و امکانات مدنظرتان را بنویسید تا زمان و هزینهٔ اجرا را بررسی کنم.</p>
+                        <p>نمونهٔ {item.title} در فرم انتخاب می‌شود. اگر بخشی را دوست دارید، همان را برایم توضیح دهید.</p>
                     </div>
                     <Link className="studio-button studio-button-light" href={contact}>درخواست برآورد رایگان</Link>
                 </section>

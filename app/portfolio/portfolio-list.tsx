@@ -52,7 +52,7 @@ export function PortfolioList({ items }: { items: PortfolioItem[] }) {
                 <div className="gallery-empty">
                     <h2>پروژه‌ای با این مشخصات پیدا نشد</h2>
                     <button type="button" className="studio-button studio-button-outline" onClick={() => {setActive(''); setQuery('');}}>نمایش همهٔ پروژه‌ها</button>
-                    <Link href="/contact" className="studio-button studio-button-primary">بررسی پروژهٔ من</Link>
+                    <Link href="/contact#project-form" className="studio-button studio-button-primary">بررسی پروژهٔ من</Link>
                 </div>
             )}
         </>

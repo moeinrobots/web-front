@@ -65,9 +65,9 @@
 .gallery-empty h2 {font-size:1.25rem;margin-bottom:14px}
 .gallery-empty :is(button,a) {margin:5px}
 .showcase-card {position:relative}
-.showcase-card[data-study=true] .showcase-actions a:last-child::after,
+.showcase-card[data-study=true] .showcase-actions a[href^="/portfolio/"]::after,
 .showcase-card:not([data-study]) .showcase-actions a:first-child::after {content:'';position:absolute;inset:0;z-index:2}
-.showcase-card[data-study=true] .showcase-actions a:first-child:not(:last-child) {position:relative;z-index:3}
+.showcase-card[data-study=true] .showcase-actions a[target], .showcase-card .showcase-actions .sample-order {position:relative;z-index:3}
 .showcase-card:focus-within {outline:2px solid #397f5d;outline-offset:3px}
 .showcase-card:hover {border-color:#8fbda5}
 
@@ -141,10 +141,6 @@
 #project-form input[dir=ltr] {text-align:right}
 #project-form .form-message:empty {display:none}
 @media (max-width:900px) {
-    body:has(#project-form[data-in-chat-area]) iframe#goftino_w.goftino-wakeup {
-        visibility:hidden !important;
-        pointer-events:none !important;
-    }
     #project-form :is(input,textarea,select):not(.hp) {
         font-size:16px;
         scroll-margin-block:96px;

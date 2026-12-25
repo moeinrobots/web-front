@@ -1,0 +1,94 @@
+/* Keep the estimate within reach while browsing. */
+@media(max-width:900px){
+    .site-header .site-nav-wrap {gap:10px}
+    .site-header .site-nav-wrap .nav-cta {display:inline-flex;margin-inline-start:auto;order:1;height:41px;padding:0 16px;font-size:.81rem;box-shadow:none}
+    .site-header .site-nav-wrap .sidebar-open {order:2;margin:0}
+    .site-header .site-brand {font-size:1.35rem}
+    .site-header .brand-favicon {width:34px;height:34px}
+    .studio-contact-page .mkt-contact-aside {order:0}
+}
+@media(max-width:360px) {
+    .site-header .site-nav-wrap {gap:6px}
+    .site-header .site-nav-wrap .nav-cta {padding-inline:10px;font-size:.77rem}
+}
+.site-header .sidebar-foot .btn {background:#104833;color:white;box-shadow:none}
+.site-header .sidebar-foot>a:not(.btn) {color:#18553d}
+.quote-guide {display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,86px);align-items:center;padding-block:clamp(38px,5vw,75px);scroll-margin-top:80px;color:#113e2f}
+.quote-guide h2 {max-width:16em;font-size:clamp(1.45rem,2.65vw,2.24rem);font-weight:900;line-height:1.6;text-wrap:balance;margin:0}
+.goal-choices,.goal-facts,.quick-channels {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.goal-choices {margin-block:24px 20px}
+.goal-choices button {border-radius:30px;background:#fff;border:1px solid #c9ded1;min-height:44px;padding:8px 15px;color:#164532;font-weight:700;font-size:.86rem;cursor:pointer}
+.goal-choices button:hover {border-color:#19593f}
+.goal-choices [aria-pressed=true] {background:#103e31;color:white}
+.goal-result {background:radial-gradient(ellipse at 8% 30%,#24614a,transparent 65%),#0a3027;color:white;padding:clamp(21px,3vw,36px);border-radius:24px}
+.goal-result h3 {color:white;font-weight:850;font-size:1.33rem;margin:0}
+.goal-result p {color:#dfebe4;font-size:.96rem;line-height:2;margin-block:10px 16px}
+.goal-facts {border-top:1px solid #ffffff36;padding:16px 0;justify-content:space-between}
+.goal-facts strong {font-weight:900;color:#d9ffa0;font-size:1.14rem}
+.goal-facts span {font-size:.87rem}
+.goal-result .studio-button {background:#d9ffa0;color:#113e2f;border-radius:13px;width:100%}
+.goal-result small {display:block;text-align:center;margin-top:12px;color:#d7e9df;font-size:.77rem}
+.pricing-page .pricing-card .pricing-amount+.studio-button {margin-top:18px}
+.pricing-page .pricing-card ul {margin-bottom:0}
+.showcase-card .showcase-actions {gap:8px 12px}
+.showcase-card .showcase-actions .sample-order {background:#e8f4e3;color:#11452f;border-radius:12px;min-height:40px;padding:5px 12px;margin-inline-start:auto}
+.showcase-card .showcase-actions .sample-order:hover {background:#164f3a;color:white;text-decoration:none}
+@media(max-width:820px) {
+    .quote-guide {grid-template-columns:1fr;gap:18px}
+    .goal-choices {margin-block:15px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    .goal-choices button {border-radius:13px;padding:8px 4px;font-size:.8rem}
+    .goal-result .studio-button {font-size:.89rem}
+}
+@media(max-width:430px) {
+    .showcase-card .showcase-actions a {font-size:.8rem}
+    .studio-home .studio-hero-copy .studio-buttons {gap:7px}
+    .studio-home .studio-hero-copy .studio-buttons a {font-size:.8rem;padding-inline:11px}
+}
+.quick-channels {margin-top:16px;gap:12px}
+.quick-channels a {display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:30px;border:1px solid #ffffff55;font-weight:700;font-size:.87rem;padding:6px 16px;color:#fff}
+.quick-channels a:hover {background:#ffffff16}
+#project-form {min-width:0;padding:clamp(20px,3vw,34px)}
+#project-form fieldset {min-width:0;margin:0;padding:0;border:0}
+#project-form .contact-form-head {padding-bottom:16px;margin-bottom:16px}
+#project-form .contact-form-head p {font-size:.91rem;line-height:2;color:#43594c;margin-top:6px}
+#project-form .contact-form-head h2,#project-form label {color:#103b2e}
+#project-form label {font-size:.91rem;margin-bottom:15px}
+#project-form .form-row {gap:0 14px}
+#project-form :is(input,textarea,select):not(.hp) {width:100%;min-width:0;max-width:100%;font-weight:500;line-height:1.7;font-size:1rem}
+#project-form :is(input,select):not(.hp) {height:51px}
+#project-form select {padding-inline:10px 24px;text-overflow:ellipsis}
+#project-form .chosen-plan {margin:0 0 16px;gap:10px;padding:12px}
+#project-form .quote-sample span {font-size:.8rem}
+.quote-sample b {display:block;font-size:.94rem}
+.quote-sample img {border-radius:8px;object-fit:cover}
+.quote-sample button {margin-inline-start:auto}
+.quote-extras {margin-bottom:20px}
+.quote-extras summary {cursor:pointer;color:#17543e;font-size:.9rem;font-weight:750;padding-block:8px}
+.quote-extras small {font-size:.77rem;color:#52675b;margin-inline-start:5px}
+.quote-extras label {margin-top:14px}
+#project-form .contact-submit-row {flex-wrap:wrap;gap:10px}
+#project-form .contact-submit-row small {font-size:.81rem;color:#52675b}
+#project-form .contact-submit-row .btn {background:#104833;box-shadow:none;border-radius:14px;height:auto;min-height:52px;font-size:.95rem}
+#project-form .contact-submit-row .btn:hover {background:#1b6146}
+#project-form .form-message.error {font-size:.95rem;line-height:2}
+.form-message.error a {display:inline-block;text-decoration:underline;margin-inline-end:15px}
+.quote-done {text-align:center;padding:35px 0;color:#174733}
+.quote-done span {display:inline-grid;place-items:center;width:58px;height:58px;background:#d9ffa0;border-radius:100%;font-size:1.6rem}
+.quote-done h2 {margin:16px 0 10px;font-size:1.45rem;font-weight:900}
+.quote-done a {display:inline-block;margin-top:18px;text-decoration:underline}
+@media(max-width:600px){
+    #project-form .form-row {grid-template-columns:1fr}
+    #project-form .contact-submit-row {text-align:center}
+    .quick-channels a {padding-inline:12px;font-size:.81rem}
+    .studio-contact-page .mkt-contact-section {padding-top:22px}
+}
+body[data-chat-overlap] iframe#goftino_w.goftino-wakeup,
+body:has(.site-nav.is-open) iframe#goftino_w.goftino-wakeup {visibility:hidden!important;pointer-events:none!important}
+#project-form .contact-form-head p {text-wrap:pretty}
+#project-form .contact-submit-row .btn:disabled {opacity:.72}
+#project-form .contact-submit-row .btn:hover,.showcase-card .showcase-actions .sample-order:hover {box-shadow:0 6px 16px #10483315}
+#project-form .quote-extras summary::marker {color:#287658}
+@media(max-width:500px){
+    .showcase-card .showcase-actions {justify-content:space-between}
+    .showcase-card .showcase-actions .sample-order {width:100%;justify-content:center}
+}

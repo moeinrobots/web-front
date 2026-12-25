@@ -1,3 +1,4 @@
+import { quoteLink } from '../../quote-link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -148,7 +149,7 @@ export default async function PostPage({
                             <h2>{store ? 'برای فروشگاهتان برآورد هزینه می‌خواهید؟' : 'برای سایتتان از کجا شروع کنیم؟'}</h2>
                             <p>{store ? 'نوع محصولات و روش ارسال را بنویسید تا امکانات و هزینهٔ اجرا را بررسی کنم.' : 'کمی دربارهٔ کسب‌وکارتان بنویسید تا دربارهٔ امکانات، هزینه و زمان اجرا صحبت کنیم.'}</p>
                             <div className="studio-buttons">
-                                <Link className="studio-button studio-button-primary" href={store ? '/contact?project=store#project-form' : '/contact#project-form'}>درخواست برآورد رایگان</Link>
+                                <Link className="studio-button studio-button-primary" href={quoteLink('/blog/'+post)}>درخواست برآورد رایگان</Link>
                                 <Link className="studio-button studio-button-outline" href={related.href}>{related.label}</Link>
                             </div>
                         </aside>

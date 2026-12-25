@@ -117,7 +117,7 @@ export function YaldaPrice({ price }: { price?: number }) {
     if (price === undefined) {
         return (
             <>
-                <strong>برآورد پس از جلسه تحلیل</strong>
+                <strong>برآورد پس از بررسی امکانات</strong>
                 {active && <span className="yalda-price-badge">۳۰٪ تخفیف هزینه طراحی</span>}
             </>
         );

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { quoteLink } from '../quote-link';
 
 export type PortfolioItem = {
     slug: string;
@@ -84,14 +85,15 @@ export function ProjectCard({
                             rel="noreferrer"
                             aria-label={`مشاهدهٔ وب‌سایت ${item.title}`}
                         >
-                            مشاهدهٔ وب‌سایت <span aria-hidden="true">↗</span>
+                            سایت زنده <span aria-hidden="true">↗</span>
                         </a>
                     )}
                     {item.caseStudy && (
                         <Link href={caseUrl} aria-label={`مطالعهٔ پروژهٔ ${item.title}`}>
-                            مطالعهٔ پروژه <span aria-hidden="true">←</span>
+                            جزئیات <span aria-hidden="true">←</span>
                         </Link>
                     )}
+                    <Link className="sample-order" href={quoteLink(caseUrl)} aria-label={'برآورد پروژه‌ای شبیه ' + item.title}>سایت مشابه می‌خواهم</Link>
                 </div>
             </div>
         </article>

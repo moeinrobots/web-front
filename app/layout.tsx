@@ -14,6 +14,7 @@ import './details.css';
 import './offers.css';
 import './journal.css';
 import './catalog.css';
+import './conversion.css';
 import './admin.css';
 import './yalda.css';
 import { logoPath, logoSize, siteName } from '../lib/brand';

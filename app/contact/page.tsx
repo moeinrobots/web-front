@@ -1,3 +1,6 @@
+import { portfolio } from '../data';
+import { storefronts } from '../portfolio/storefronts';
+import { storefrontCaseStudies } from '../portfolio/storefront-case-studies';
 import { ContactForm } from '../contact-form';
 import { ContactCall, Footer, Header } from '../components';
 import { pageMetadata } from '../../lib/seo';
@@ -18,14 +21,19 @@ export default function ContactPage() {
                     <div className="container">
                         <p className="studio-kicker">مشاورهٔ آنلاین یا تلفنی با طراح مستقل</p>
                         <h1>برآورد رایگان هزینهٔ طراحی سایت</h1>
-                        <p>برای برآورد رایگان، نوع فعالیت و امکانات موردنیازتان را بنویسید. مثلاً «فروشگاه پوشاک با ۵۰ محصول، ارسال با پیک و پست».</p>
-                        <a className="contact-jump studio-button" href="#project-form">رفتن به فرم برآورد ↓</a>
+                        <p>بعد از یک گفت‌وگوی کوتاه، امکانات پیشنهادی، هزینه و زمان اجرا را مکتوب برایتان می‌فرستم.</p>
+                        <div className="quick-channels">
+                            <ContactCall label="تماس مستقیم با طراح" />
+                            <a href={telegramUrl} target="_blank" rel="noreferrer">پیام در تلگرام</a>
+                        </div>
                     </div>
                 </section>
 
                 <section className="section mkt-contact-section" aria-label="فرم و راه‌های ارتباط">
                     <div className="container mkt-contact-grid">
-                        <ContactForm />
+                        <ContactForm samples={[...storefronts,...portfolio].map(({slug,title,cover_url}) => ({
+                            slug, title, image: cover_url, company: !!storefrontCaseStudies[slug]?.corporate,
+                        }))} />
 
                         <aside className="mkt-contact-aside">
                             <div className="mkt-contact-aside-head">
@@ -70,9 +78,9 @@ export default function ContactPage() {
                             </div>
 
                             <div className="mkt-meeting-note">
-                                <b>همکاری کاملاً غیرحضوری</b>
+                                <b>همکاری آنلاین در سراسر ایران</b>
                                 <p>
-                                    جلسه‌ها آنلاین یا تلفنی برگزار می‌شوند و امکان مراجعهٔ حضوری وجود ندارد. برای هماهنگی در تلگرام پیام بدهید.
+                                    جلسه‌ها و بررسی طرح آنلاین است و امکان مراجعهٔ حضوری وجود ندارد. آموزش مدیریت سایت را هم آنلاین دریافت می‌کنید.
                                 </p>
                             </div>
                         </aside>

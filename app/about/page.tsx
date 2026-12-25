@@ -47,7 +47,7 @@ export default function AboutPage() {
                                 من طراح مستقل وب‌سازم. خودم نیازهای کسب‌وکارتان را بررسی می‌کنم، سایت را می‌سازم و کار با آن را به شما آموزش می‌دهم. همهٔ مراحل همکاری آنلاین است.
                             </p>
                             <div className="studio-buttons">
-                                <Link className="studio-button studio-button-primary" href="/contact">گفت‌وگو با من</Link>
+                                <Link className="studio-button studio-button-primary" href="/contact#project-form">گفت‌وگو با من</Link>
                                 <Link className="studio-button studio-button-outline" href="/portfolio">دیدن نمونه‌کارها</Link>
                             </div>
                         </div>
@@ -99,7 +99,7 @@ export default function AboutPage() {
                         <h2>چه سایتی برای کسب‌وکارتان مناسب است؟</h2>
                         <p>درباره مشتری‌ها، خدمات و اولویت‌های پروژه‌تان برایم بنویسید.</p>
                     </div>
-                    <Link className="studio-button studio-button-light" href="/contact">درخواست مشاوره و برآورد</Link>
+                    <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاوره و برآورد</Link>
                 </section>
             </main>
             <Footer />

@@ -1,3 +1,4 @@
+import { QuickGuide } from './pricing/quick-guide';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ContactCall, Footer, Header } from './components';
@@ -72,16 +73,16 @@ export default async function Home() {
                             <p className="studio-kicker">همکاری آنلاین و مستقیم با طراح مستقل</p>
                             <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
                             <p className="studio-lead">
-                                برای کسب‌وکارتان سایتی می‌سازم که مشتری بتواند محصول بخرد یا درخواست خدمات ثبت کند.
-                                از تأیید طرح تا آموزش مدیریت سایت، مستقیم با من در ارتباطید.
+                                سایتی می‌سازم که مشتری بتواند روی گوشی محصول بخرد یا از شما قیمت بگیرد.
+                                پیش از شروع، هزینه، زمان تحویل و امکانات سایت را مکتوب دریافت می‌کنید.
                             </p>
                             <div className="studio-buttons">
-                                <Link className="studio-button studio-button-primary" href="/contact">
-                                    برآورد رایگان هزینه
+                                <Link className="studio-button studio-button-primary" href="/contact#project-form">
+                                    برآورد هزینهٔ سایت
                                 </Link>
-                                <Link className="studio-button studio-button-outline" href="/portfolio">دیدن نمونه‌کارها</Link>
+                                <Link className="studio-button studio-button-outline" href="/portfolio">دیدن {(storefronts.length+portfolio.length).toLocaleString('fa-IR')} نمونه‌کار</Link>
                             </div>
-                            <p className="studio-hero-note"><Link className="subpage-link" href="/pricing">تعرفه و زمان اجرا</Link><span aria-hidden="true">·</span>{' '}
+                            <p className="studio-hero-note"><Link className="subpage-link" href="#quick-budget">هزینه و زمان اجرا</Link><span aria-hidden="true">·</span>{' '}
                                 <a className="subpage-link" href={telegramUrl} target="_blank" rel="noreferrer">گفت‌وگو در تلگرام</a></p>
                         </div>
                         <WorkPreview projects={[heroProject, ...featuredProjects]} />
@@ -101,7 +102,7 @@ export default async function Home() {
                         <div className="studio-section-heading">
                             <div>
                                 <p className="studio-kicker">نمونه‌کارهای منتخب</p>
-                                <h2 id="featured-work-title">از ایده تا سایت واقعی</h2>
+                                <h2 id="featured-work-title">نمونه‌کارها را از نزدیک ببینید</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
                                 همهٔ نمونه‌کارها <span aria-hidden="true">←</span>
@@ -114,6 +115,8 @@ export default async function Home() {
                         </div>
                     </div>
                 </section>
+
+                <QuickGuide />
 
                 <section className="studio-section studio-services" aria-labelledby="home-services-title">
                     <div className="container">
@@ -164,14 +167,14 @@ export default async function Home() {
                         <div className="studio-section-heading">
                             <div>
                                 <h2 id="home-faq-title">سؤال‌های متداول</h2>
-                                <Link className="studio-text-link" href="/contact">گفت‌وگو با وب‌ساز <span aria-hidden="true">←</span></Link>
+                                <Link className="studio-text-link" href="/contact#project-form">گفت‌وگو با وب‌ساز <span aria-hidden="true">←</span></Link>
                             </div>
                         </div>
                         <div className="studio-faq-list">
                             <details>
                                 <summary>سفارش آنلاین سایت چطور پیش می‌رود؟</summary>
                                 <p>ابتدا تلفنی یا آنلاین دربارهٔ نیازتان صحبت می‌کنیم. سپس امکانات، هزینه و زمان اجرا را مکتوب می‌فرستم. برای شروع، در{' '}
-                                    <Link className="subpage-link" href="/contact">فرم برآورد رایگان</Link> بنویسید چه می‌فروشید یا چه خدمتی ارائه می‌دهید.
+                                    <Link className="subpage-link" href="/contact#project-form">فرم برآورد رایگان</Link> بنویسید چه می‌فروشید یا چه خدمتی ارائه می‌دهید.
                                 </p>
                             </details>
                             <details>
@@ -191,7 +194,15 @@ export default async function Home() {
                                     برای برآورد اولیه یک عکس محصول و گزینه‌هایی را که روی قیمت تأثیر دارند بفرستید.
                                 </p>
                             </details>
-                            {liveFaqs.slice(0, 5).map((faq) => (
+                            <details>
+                                <summary>قبل از شروع، هزینهٔ نهایی مشخص می‌شود؟</summary>
+                                <p>بله. بعد از بررسی امکانات، پیشنهاد مکتوب شامل مبلغ، محدودهٔ کار و زمان تحویل را می‌فرستم. دامنه، میزبانی و سرویس‌های جانبی جداگانه محاسبه می‌شوند. <Link className="subpage-link" href="/pricing">مقایسهٔ تعرفه‌ها</Link></p>
+                            </details>
+                            <details>
+                                <summary>بعد از تحویل، چه چیزهایی در اختیار من است؟</summary>
+                                <p>پس از تسویه، فایل‌های طراحی و کد پروژه را تحویل می‌گیرید. کار با پنل را هم آموزش می‌دهم. پشتیبانی سایت شرکتی پایه ۴۵ روز و پیشرفته سه ماه است. برای فروشگاه، دورهٔ پشتیبانی را در پیشنهاد پروژه مشخص می‌کنیم.</p>
+                            </details>
+                            {liveFaqs.filter(faq=>!/(هزینه|پشتیبانی|مالکیت)/.test(faq.q)).slice(0, 4).map((faq) => (
                                 <details key={faq.q}>
                                     <summary>{faq.q}</summary>
                                     <p>{faq.a}</p>
@@ -231,7 +242,7 @@ export default async function Home() {
                             <p>برای برآورد اولیه کافی است بگویید چه می‌فروشید یا چه خدماتی ارائه می‌دهید و مشتری چه کاری باید در سایت انجام دهد.</p>
                         </div>
                         <div className="studio-buttons">
-                            <Link className="studio-button studio-button-light" href="/contact">درخواست مشاورهٔ رایگان <span aria-hidden="true">←</span></Link>
+                            <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاورهٔ رایگان <span aria-hidden="true">←</span></Link>
                             <ContactCall className="studio-button studio-button-on-dark" label="تماس تلفنی" />
                         </div>
                     </div>

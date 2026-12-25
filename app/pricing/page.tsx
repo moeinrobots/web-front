@@ -119,11 +119,6 @@ export default function PricingPage() {
                                     <YaldaPrice price={plan.price} />
                                     <p>{plan.time}</p>
                                 </div>
-                                <ul>
-                                    {plan.features.map((feature) => (
-                                        <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>
-                                    ))}
-                                </ul>
                                 <Link
                                     className={`studio-button ${plan.popular ? 'studio-button-primary' : 'studio-button-outline'}`}
                                     href={`/contact?project=${plan.key}#project-form`}
@@ -131,6 +126,11 @@ export default function PricingPage() {
                                 >
                                     {plan.action}
                                 </Link>
+                                <ul>
+                                    {plan.features.map((feature) => (
+                                        <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>
+                                    ))}
+                                </ul>
                             </article>
                         ))}
                     </div>
