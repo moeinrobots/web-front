@@ -4,9 +4,9 @@ import { logoPath, logoSize, siteName } from './brand';
 export const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://websaz.site'
 ).replace(/\/+$/, '');
-export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی | نمونه‌کار و تعرفه';
+export const homeTitle = 'طراحی سایت در مشهد | نمونه‌کار و تعرفه طراحی سایت';
 export const defaultDescription =
-    'طراحی سایت فروشگاهی و شرکتی با پنل مدیریت و آموزش تحویل. نمونه‌کارهای واقعی وب‌ساز را ببینید و برای پروژه‌تان برآورد رایگان بگیرید.';
+    'طراحی سایت فروشگاهی و شرکتی در مشهد و همکاری آنلاین در سراسر ایران. نمونه‌کارهای وب‌ساز و تعرفه‌ها را مقایسه کنید و برآورد رایگان زمان و هزینه بگیرید.';
 export const shareImagePath = '/websaz-share.jpg';
 export const indexable = process.env.VERCEL_ENV !== 'preview';
 
@@ -14,6 +14,10 @@ export function absoluteUrl(path = '/') {
     return new URL(path, `${siteUrl}/`).toString();
 }
 
+export const serviceAreas = [
+    { '@type': 'City', name: 'مشهد' },
+    { '@type': 'Country', name: 'ایران' },
+];
 export const organizationId = `${absoluteUrl('/')}#organization`;
 export const websiteId = `${absoluteUrl('/')}#website`;
 export const logoSchema = {

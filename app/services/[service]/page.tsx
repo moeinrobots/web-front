@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Footer, Header, PageHero } from '../../components';
 import { storefronts } from '../../portfolio/storefronts';
 import { siteName } from '../../../lib/brand';
-import { absoluteUrl, breadcrumbSchema, jsonLd, organizationId, pageMetadata } from '../../../lib/seo';
+import { absoluteUrl, breadcrumbSchema, jsonLd, organizationId, pageMetadata, serviceAreas } from '../../../lib/seo';
 import { servicePages, type ServiceSlug } from '../service-data';
 import { buyingContent } from '../buying-content';
 import { BuyingService } from '../buying-service';
@@ -35,7 +35,7 @@ export async function generateMetadata({
     const project = storefronts.find(({ slug }) => slug === buying?.projectSlugs[0]);
     return pageMetadata(
         buying?.searchTitle ?? item.title,
-        item.description,
+        buying?.searchDescription ?? item.description,
         `/services/${slug}`,
         project?.cover_url,
     );
@@ -57,6 +57,7 @@ export default async function ServicePage({
         '@graph': [
             {
                 '@type': 'Service',
+                areaServed: serviceAreas,
                 name: item.title,
                 description: item.description,
                 image: projects[0] ? absoluteUrl(projects[0].cover_url) : undefined,

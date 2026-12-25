@@ -1,9 +1,14 @@
+import { corporateBase, corporateAdvanced, customStoreDuration } from '../pricing/terms';
 import type { ServiceSlug } from './service-data';
 
 type Detail = { title: string; text: string };
 
+const basePrice = corporateBase.price.toLocaleString('fa-IR');
+const advancedPrice = corporateAdvanced.price.toLocaleString('fa-IR');
+
 export type BuyingContent = {
     searchTitle: string;
+    searchDescription: string;
     examplesTitle: string;
     projectSlugs: string[];
     featuresTitle: string;
@@ -17,7 +22,8 @@ export type BuyingContent = {
 
 export const buyingContent: Partial<Record<ServiceSlug, BuyingContent>> = {
     'ecommerce-website': {
-        searchTitle: 'طراحی سایت فروشگاهی، امکانات و نمونه‌کار',
+        searchTitle: 'طراحی سایت فروشگاهی | هزینه، زمان ساخت و نمونه‌کار',
+        searchDescription: `طراحی فروشگاه اینترنتی با مدیریت موجودی، سبد خرید و پرداخت آنلاین. زمان اجرای فروشگاه اختصاصی ${customStoreDuration} است. نمونه‌کار ببینید و برآورد رایگان بگیرید.`,
         examplesTitle: 'نمونه‌کارهای طراحی سایت فروشگاهی',
         projectSlugs: ['goliranin', 'azaryadak98'],
         featuresTitle: 'در طراحی فروشگاه اینترنتی چه بخش‌هایی اجرا می‌شود؟',
@@ -40,7 +46,7 @@ export const buyingContent: Partial<Record<ServiceSlug, BuyingContent>> = {
             },
         ],
         budgetTitle: 'هزینه و زمان طراحی سایت فروشگاهی',
-        budget: 'برآورد فروشگاه بعد از مشخص‌شدن تعداد دسته‌ها، تنوع محصولات، روش ارسال و سرویس‌های موردنیاز انجام می‌شود. ورود اولیهٔ کالاها، انتقال اطلاعات از سایت قبلی و اتصال به ابزارهای بیرونی روی زمان و هزینه اثر دارند. مواردی که برای شروع فروش لازم‌اند را در پیشنهاد پروژه مشخص می‌کنیم.',
+        budget: `زمان اجرای فروشگاه اختصاصی ${customStoreDuration} شروع می‌شود. هزینه به شیوهٔ مدیریت کالا، ارسال و اتصال به نرم‌افزارهای دیگر بستگی دارد. مثلاً یک مدل کفش با ۳ رنگ و ۶ سایز می‌تواند ۱۸ موجودی مستقل داشته باشد. برای برآورد دقیق، یک نمونه محصول و روش به‌روزرسانی موجودی آن را برایمان بفرستید.`,
         brief: [
             'نوع کالاها، تعداد تقریبی محصولات و چند نمونه عکس و مشخصات',
             'شیوهٔ فعلی سفارش‌گیری، بسته‌بندی و ارسال',
@@ -67,7 +73,8 @@ export const buyingContent: Partial<Record<ServiceSlug, BuyingContent>> = {
         ],
     },
     'corporate-website': {
-        searchTitle: 'طراحی سایت شرکتی، تعرفه و نمونه‌کار',
+        searchTitle: 'طراحی سایت شرکتی | تعرفه، زمان تحویل و نمونه‌کار',
+        searchDescription: `طراحی سایت شرکتی تا ۵ صفحه از ${basePrice} تومان با پنل مدیریت، آموزش و ۴۵ روز پشتیبانی. زمان اجرای بسته پایه ${corporateBase.duration} است. نمونه‌کارها را ببینید.`,
         examplesTitle: 'نمونه‌کارهای معرفی کسب‌وکار و کاتالوگ',
         projectSlugs: ['mehmandoost-office', 'isatisbargh'],
         featuresTitle: 'در طراحی سایت شرکتی چه بخش‌هایی اجرا می‌شود؟',
@@ -90,7 +97,7 @@ export const buyingContent: Partial<Record<ServiceSlug, BuyingContent>> = {
             },
         ],
         budgetTitle: 'هزینه و زمان طراحی سایت شرکتی',
-        budget: 'برای سایت شرکتی بستهٔ پایه و پیشرفته وجود دارد. تعداد صفحه‌های خدمات، آماده‌بودن متن و تصاویر، نسخه‌های زبانی، کاتالوگ و جزئیات فرم‌ها تعیین می‌کنند کدام بسته به نیاز شما نزدیک‌تر است. پیش از شروع، محدودهٔ کار و زمان‌بندی را در پیشنهاد مکتوب مرور می‌کنیم.',
+        budget: `اگر معرفی شرکت، خدمات، نمونه‌کارها و تماس در ۵ صفحه جا می‌گیرد، بستهٔ پایه از ${basePrice} تومان شروع می‌شود و ${corporateBase.duration} زمان می‌برد. برای معرفی جداگانهٔ چند خدمت و فرم‌های پیشرفته، بستهٔ تا ۱۰ صفحه از ${advancedPrice} تومان و زمان اجرا ${corporateAdvanced.duration} است. دامنه و میزبانی جداگانه محاسبه می‌شوند.`,
         brief: [
             'فهرست خدمات یا گروه‌های محصول و اولویت هرکدام',
             'لوگو، اطلاعات تماس و نمونه‌کارهایی که اجازهٔ انتشارشان را دارید',

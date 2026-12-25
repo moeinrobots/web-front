@@ -3,7 +3,7 @@ import { ContactCall, Footer, Header } from './components';
 import { faqs, portfolio, services } from './data';
 import { getCollection } from '../lib/api';
 import { siteName, telegramUrl } from '../lib/brand';
-import { absoluteUrl, defaultDescription, jsonLd, logoSchema, organizationId, websiteId } from '../lib/seo';
+import { absoluteUrl, defaultDescription, jsonLd, logoSchema, organizationId, serviceAreas, websiteId } from '../lib/seo';
 import { editorialPosts } from './blog/editorial-posts';
 import { ProjectCard, ProjectPreview } from './portfolio/project-card';
 import { storefronts } from './portfolio/storefronts';
@@ -54,6 +54,7 @@ export default async function Home() {
                 name: siteName,
                 url: absoluteUrl('/'),
                 logo: logoSchema,
+                areaServed: serviceAreas,
                 description: defaultDescription,
                 contactPoint: {
                     '@type': 'ContactPoint',
@@ -83,9 +84,9 @@ export default async function Home() {
                     <div className="container studio-hero-grid">
                         <div className="studio-hero-copy">
                             <p className="studio-kicker">استودیو طراحی وب‌ساز</p>
-                            <h1>طراحی سایت <em>برای کسب‌وکار شما</em></h1>
+                            <h1>طراحی سایت <em>در مشهد</em></h1>
                             <p className="studio-lead">
-                                برای فروش آنلاین محصولات یا دریافت سفارش خدمات، سایت فروشگاهی و شرکتی طراحی می‌کنیم.
+                                برای کسب‌وکارهای مشهد و سراسر ایران، سایت فروشگاهی و شرکتی طراحی می‌کنیم.
                                 سایت را روی دامنهٔ شما راه‌اندازی می‌کنیم و مدیریت آن را به شما آموزش می‌دهیم.
                             </p>
                             <div className="studio-buttons">
@@ -184,6 +185,15 @@ export default async function Home() {
                             </div>
                         </div>
                         <div className="studio-faq-list">
+                            <details>
+                                <summary>برای فروش در مشهد، سایت فروشگاهی لازم دارم یا سایت شرکتی؟</summary>
+                                <p>
+                                    اگر مشتری باید رنگ و سایز را انتخاب کند و هزینهٔ ارسال با پیک در مشهد یا پست به شهرهای دیگر را ببیند،{' '}
+                                    <Link className="subpage-link" href="/services/ecommerce-website">سایت فروشگاهی</Link> مناسب است.
+                                    اگر قیمت به بازدید محل یا مشخصات سفارش بستگی دارد، مثل اجرای تأسیسات، با{' '}
+                                    <Link className="subpage-link" href="/services/corporate-website">سایت شرکتی و فرم استعلام قیمت</Link> شروع کنید.
+                                </p>
+                            </details>
                             {liveFaqs.slice(0, 5).map((faq) => (
                                 <details key={faq.q}>
                                     <summary>{faq.q}</summary>

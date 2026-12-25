@@ -1,3 +1,4 @@
+import { corporateBase, corporateAdvanced, customStoreDuration } from './terms';
 import Link from 'next/link';
 import { Footer, Header } from '../components';
 import { pageMetadata } from '../../lib/seo';
@@ -13,8 +14,8 @@ const plans = [
     {
         name: 'سایت شرکتی پایه',
         audience: 'مناسب مجموعه‌های خدماتی و شرکت‌های کوچک',
-        price: 38_000_000,
-        time: 'زمان اجرا: حدود ۴ تا ۶ هفته',
+        price: corporateBase.price,
+        time: `زمان اجرا: ${corporateBase.duration}`,
         features: [
             'طراحی تا ۵ صفحه اصلی بر پایه هویت بصری برند',
             'نسخه واکنش‌گرا برای موبایل، تبلت و دسکتاپ',
@@ -26,8 +27,8 @@ const plans = [
     {
         name: 'سایت شرکتی پیشرفته',
         audience: 'مناسب برندهای در حال توسعه و شرکت‌های چندخدمتی',
-        price: 68_000_000,
-        time: 'زمان اجرا: حدود ۶ تا ۸ هفته',
+        price: corporateAdvanced.price,
+        time: `زمان اجرا: ${corporateAdvanced.duration}`,
         popular: true,
         features: [
             'طراحی رابط اختصاصی تا ۱۰ صفحه',
@@ -41,7 +42,7 @@ const plans = [
         name: 'فروشگاه و محصول اختصاصی',
         audience: 'مناسب فروش آنلاین و فرایندهای نرم‌افزاری ویژه',
         price: undefined,
-        time: 'زمان اجرا: از ۸ هفته',
+        time: `زمان اجرا: ${customStoreDuration}`,
         features: [
             'تحلیل فرایندها و تدوین محدوده دقیق پروژه',
             'طراحی تجربه کاربری و رابط اختصاصی',

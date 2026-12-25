@@ -6,13 +6,15 @@ import { storefronts } from './portfolio/storefronts';
 import { servicePages } from './services/service-data';
 
 const updatedPages: Record<string, string> = {
-    '/': '2026-12-23',
+    '/': '2026-12-25',
+    '/contact': '2026-12-25',
+    '/about': '2026-12-25',
     '/services/seo': '2026-12-23',
-    '/services/custom-website': '2026-12-23',
+    '/services/custom-website': '2026-12-25',
     '/services/ui-ux': '2026-12-23',
     '/portfolio': '2026-12-23',
     '/pricing': '2026-12-13',
-    '/services/corporate-website': '2026-12-23',
+    '/services/corporate-website': '2026-12-25',
     '/services/ecommerce-website': '2026-12-23',
 };
 
