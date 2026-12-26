@@ -1,4 +1,4 @@
-import { corporateBase, customStoreDuration } from './pricing/terms';
+import { corporateBase, corporateAdvanced, customStoreDuration } from './pricing/terms';
 import { QuickGuide } from './pricing/quick-guide';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -14,8 +14,23 @@ import { storefronts } from './portfolio/storefronts';
 
 import { serviceIcons, serviceRoutes } from './services/icons';
 
+// Update seeded copy only. Keep descriptions and answers edited in the CMS.
+const serviceSummary: Record<string, string> = {
+    shop: 'مشتری محصول را انتخاب می‌کند و آنلاین می‌پردازد. شما سفارش‌ها و موجودی را در پنل می‌بینید.',
+    company: 'مشتری کنار توضیح هر خدمت، نمونه‌کارهای مرتبط را می‌بیند و می‌تواند قیمت بگیرد.',
+    custom: 'برای کارهایی مثل رزرو کلاس، ثبت سفارش عمده یا پیگیری درخواست‌ها در یک پنل.',
+    wordpress: 'اگر مرتب مقاله منتشر می‌کنید یا خدماتتان تغییر می‌کند، با وردپرس خودتان صفحات را ویرایش کنید.',
+    uiux: 'قبل از کدنویسی، طرح صفحات را می‌بینید و مراحل خرید یا ثبت درخواست را امتحان می‌کنید.',
+    seo: 'ببینید مشتری‌ها با چه جست‌وجوهایی به سایتتان می‌رسند و کدام صفحات نیاز به اصلاح دارند.',
+};
+const faqAnswers: Record<string, string> = {
+    'طراحی سایت چقدر زمان می‌برد؟': `طراحی سایت شرکتی در بستهٔ پایه ${corporateBase.duration} و در بستهٔ پیشرفته ${corporateAdvanced.duration} طول می‌کشد. برای فروشگاه اختصاصی، زمان اجرا ${customStoreDuration} شروع می‌شود و به امکانات فروشگاه بستگی دارد.`,
+    'آیا سایت برای موبایل بهینه خواهد بود؟': 'بله. پیش از تحویل، خوانایی متن، منوها و فرم‌ها روی موبایل بررسی می‌شوند. در فروشگاه اینترنتی، مراحل انتخاب کالا تا پرداخت هم آزمایش می‌شود.',
+    'آیا سئو هم انجام می‌دهید؟': 'بله. بررسی فنی اولیه بخشی از طراحی سایت شرکتی است. بررسی عبارت‌هایی که مشتریان جست‌وجو می‌کنند و به‌روزرسانی مستمر محتوای صفحات هزینهٔ جداگانه دارد.',
+};
+
 const projectSteps = [
-    { title: 'شناخت و برآورد', text: 'از کسب‌وکارتان و هدف سایت می‌گویید و برآورد هزینه و زمان اجرا را دریافت می‌کنید.' },
+    { title: 'برآورد هزینه و زمان', text: 'در یک گفت‌وگوی کوتاه مشخص می‌شود برای شروع به چه امکاناتی نیاز دارید و هزینهٔ آن‌ها چقدر است.' },
     { title: 'طراحی و توسعه', text: 'طرح اولیه را آنلاین می‌بینید و نظر می‌دهید. پیاده‌سازی سایت پس از تأیید شما شروع می‌شود.' },
     { title: 'انتشار و تحویل', text: 'سایت روی دامنهٔ شما منتشر می‌شود و در یک جلسهٔ آنلاین، کار با پنل مدیریت را یاد می‌گیرید.' },
 ];
@@ -31,7 +46,12 @@ export default async function Home() {
         getCollection('faqs', faqs),
     ]);
     const visibleServices = Object.keys(serviceRoutes).flatMap((slug) =>
-        liveServices.filter((service) => service.slug === slug),
+        liveServices.filter((service) => service.slug === slug).map(service => {
+            const original = services.find(item => item.slug === slug);
+            return original?.short === service.short && serviceSummary[slug]
+                ? { ...service, short: serviceSummary[slug] }
+                : service;
+        }),
     );
     const schema = {
         '@context': 'https://schema.org',
@@ -74,8 +94,8 @@ export default async function Home() {
                             <p className="studio-kicker">وب‌ساز، از طراحی تا پشتیبانی</p>
                             <h1>طراحی سایت <em>فروشگاهی و شرکتی</em></h1>
                             <p className="studio-lead">
-                                با وب‌ساز، محصولاتتان را آنلاین بفروشید یا خدماتتان را معرفی کنید و سفارش بگیرید.
-                                پیش از سفارش، پیشنهاد مکتوب شامل امکانات سایت، هزینه و زمان تحویل را دریافت می‌کنید.
+                                با وب‌ساز می‌توانید محصولاتتان را آنلاین بفروشید یا خدمات و نمونه‌کارهایتان را معرفی کنید و سفارش بگیرید.
+                                پیش از شروع، هزینه، زمان تحویل و امکانات سایت را مکتوب دریافت می‌کنید.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact#project-form">
@@ -178,7 +198,7 @@ export default async function Home() {
                         </div>
                         <div className="studio-faq-list">
                             <details>
-                                <summary>سفارش آنلاین سایت چطور پیش می‌رود؟</summary>
+                                <summary>برای سفارش سایت از کجا شروع کنم؟</summary>
                                 <p>در{' '}
                                     <Link className="subpage-link" href="/contact#project-form">فرم برآورد رایگان</Link> بنویسید چه می‌فروشید یا چه خدمتی ارائه می‌دهید. بعد از یک گفت‌وگوی تلفنی یا آنلاین، پیشنهاد پروژه را دریافت می‌کنید.
                                 </p>
@@ -205,13 +225,15 @@ export default async function Home() {
                                 <p>بله. بعد از بررسی امکانات، پیشنهاد مکتوب شامل مبلغ، محدودهٔ کار و زمان تحویل را دریافت می‌کنید. دامنه، میزبانی و سرویس‌های جانبی جداگانه محاسبه می‌شوند. <Link className="subpage-link" href="/pricing">مقایسهٔ تعرفه‌ها</Link></p>
                             </details>
                             <details>
-                                <summary>بعد از تحویل، چه چیزهایی در اختیار من است؟</summary>
+                                <summary>بعد از تحویل، کد سایت و فایل‌های طراحی را هم می‌گیرم؟</summary>
                                 <p>پس از تسویه، فایل‌های طراحی و کد پروژه را تحویل می‌گیرید. آموزش کار با پنل مدیریت هم بخشی از تحویل سایت است. پشتیبانی سایت شرکتی پایه ۴۵ روز و پیشرفته سه ماه است. مدت پشتیبانی فروشگاه در پیشنهاد پروژه مشخص می‌شود.</p>
                             </details>
                             {liveFaqs.filter(faq=>!/(هزینه|پشتیبانی|مالکیت)/.test(faq.q)).slice(0, 4).map((faq) => (
                                 <details key={faq.q}>
                                     <summary>{faq.q}</summary>
-                                    <p>{faq.a}</p>
+                                    <p>{faqs.some(item => item.q === faq.q && item.a === faq.a)
+                                        ? faqAnswers[faq.q] ?? faq.a
+                                        : faq.a}</p>
                                 </details>
                             ))}
                         </div>
@@ -245,7 +267,7 @@ export default async function Home() {
                     <div className="studio-contact-panel">
                         <div>
                             <h2>هزینهٔ سایت شما چقدر می‌شود؟</h2>
-                            <p>برای برآورد اولیه کافی است بگویید چه می‌فروشید یا چه خدماتی ارائه می‌دهید و مشتری چه کاری باید در سایت انجام دهد.</p>
+                            <p>اگر هنوز فهرست امکانات را آماده نکرده‌اید، نام و شمارهٔ تماس کافی است. در تماس اولیه فرصت دارید دربارهٔ کارتان توضیح بدهید.</p>
                         </div>
                         <div className="studio-buttons">
                             <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاورهٔ رایگان</Link>

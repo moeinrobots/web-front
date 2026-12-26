@@ -44,7 +44,7 @@ export default function AboutPage() {
                             <p className="studio-kicker">دربارهٔ وب‌ساز</p>
                             <h1>از اولین گفت‌وگو تا <em>تحویل سایت</em></h1>
                             <p className="studio-lead">
-                                وب‌ساز برای فروشگاه‌ها و کسب‌وکارهای خدماتی سایت طراحی می‌کند. در هر مرحله، از بررسی نیازها تا تأیید طرح و آموزش مدیریت سایت، می‌توانید آنلاین در جریان کار باشید.
+                                وب‌ساز برای فروشگاه‌ها، تولیدی‌ها و کسب‌وکارهای خدماتی سایت طراحی می‌کند. همکاری آنلاین است. پیش از اجرا طرح را می‌بینید و در زمان تحویل یاد می‌گیرید چطور سایتتان را به‌روز کنید.
                             </p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href="/contact#project-form">درخواست مشاوره</Link>
@@ -77,7 +77,7 @@ export default function AboutPage() {
                         <div className="subpage-heading">
                             <p className="studio-kicker">مسیر همکاری</p>
                             <h2>از بررسی پروژه تا تحویل سایت</h2>
-                            <p>پیش از شروع، هزینه و زمان تحویل را مکتوب دریافت می‌کنید. در طول کار هم فرصت دارید طرح را ببینید و نظرتان را بگویید.</p>
+                            <p>اگر سایت فعلی دارید، آدرسش را بفرستید و بگویید مشتری‌ها کجا به مشکل می‌خورند. برای سایت جدید، معرفی یک محصول یا خدمت برای شروع کافی است.</p>
                             <Link className="subpage-link" href="/pricing">تعرفه و امکانات بسته‌ها</Link>
                         </div>
                         <ol className="about-steps">
@@ -96,7 +96,7 @@ export default function AboutPage() {
                 <section className="container subpage-cta">
                     <div>
                         <h2>چه سایتی برای کسب‌وکارتان مناسب است؟</h2>
-                        <p>درباره مشتری‌ها، خدمات و اولویت‌های پروژه‌تان بنویسید.</p>
+                        <p>بگویید مشتری‌ها امروز چطور از شما خرید می‌کنند و دوست دارید کدام بخش این کار آنلاین شود.</p>
                     </div>
                     <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاوره و برآورد</Link>
                 </section>

@@ -104,13 +104,13 @@ export function ContactForm({ samples }: {samples:Sample[]}) {
                 <div ref={statusBox} tabIndex={-1} role="status" className="quote-done">
                     <span aria-hidden="true">✓</span>
                     <h2>درخواستتان ثبت شد</h2>
-                    <p>تا پایان روز کاری بعد از طرف وب‌ساز با شما تماس گرفته می‌شود.</p>
+                    <p>وب‌ساز تا پایان روز کاری بعد با شماره‌ای که ثبت کردید تماس می‌گیرد.</p>
                     <a href={telegramUrl} target="_blank" rel="noreferrer">ارسال عکس یا توضیح بیشتر در تلگرام</a>
                 </div>
             ) : <>
                 <div className="contact-form-head">
                     <h2>درخواست تماس رایگان</h2>
-                    <p>فقط نام و شمارهٔ تماس لازم است. تا پایان روز کاری بعد منتظر تماس وب‌ساز باشید.</p>
+                    <p>نام و شمارهٔ تماس کافی است. وب‌ساز تا پایان روز کاری بعد با شما تماس می‌گیرد.</p>
                 </div>
                 {yaldaActive && isYaldaProject(projectType) && <div className="yalda-form-note">۳۰٪ تخفیف جشنواره یلدا</div>}
                 {plan && <div className="chosen-plan">{plan}<button type="button" onClick={()=>setPlan('')}>حذف انتخاب</button></div>}
@@ -149,11 +149,11 @@ export function ContactForm({ samples }: {samples:Sample[]}) {
                     </details>
                     <div className="contact-submit-row">
                         <button className="btn primary" type="submit">{status==='sending'?'در حال ثبت…':'ثبت درخواست تماس'}</button>
-                        <small>ثبت درخواست هزینه یا تعهد خرید ندارد.</small>
+                        <small>مشاوره رایگان است و الزامی به سفارش ندارید.</small>
                     </div>
                 </fieldset>
                 {status==='error' && <div className="form-message error" ref={statusBox} tabIndex={-1} role="alert">
-                    {error} اطلاعات فرم حفظ شده است.
+                    {error} اطلاعاتی که وارد کردید در فرم مانده است.
                     <div><a href={telegramUrl} target="_blank" rel="noreferrer">پیام در تلگرام</a><a href="tel:+989157364942">تماس مستقیم</a></div>
                 </div>}
             </>}

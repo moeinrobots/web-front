@@ -29,7 +29,7 @@ export default function ServicesPage() {
                     <div className="container studio-hero-grid">
                         <div>
                             <h1>خدمات طراحی سایت <em>برای کسب‌وکار شما</em></h1>
-                            <p className="studio-lead">می‌خواهید مشتری محصول بخرد، قیمت بگیرد یا وقت رزرو کند؟ با انتخاب هدف سایت، ببینید کدام خدمات برای کسب‌وکارتان مناسب است.</p>
+                            <p className="studio-lead">می‌خواهید مشتری از سایت خرید کند، قیمت بگیرد یا وقت رزرو کند؟ هرکدام امکانات متفاوتی می‌خواهد. اینجا می‌توانید آن‌ها را با هم مقایسه کنید.</p>
                             <div className="studio-buttons">
                                 <a className="studio-button studio-button-primary" href="#services">انتخاب خدمت</a>
                                 <Link className="studio-button studio-button-outline" href="/pricing">مقایسهٔ تعرفه‌ها</Link>

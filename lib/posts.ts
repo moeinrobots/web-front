@@ -1,3 +1,4 @@
+import { withGuideCopy } from '../app/blog/guide-copy';
 import { editorialPosts } from '../app/blog/editorial-posts';
 import { postCovers } from '../app/blog/post-covers';
 import { posts as fallbackPosts } from '../app/data';
@@ -19,7 +20,8 @@ export type Post = {
 
 const editorialBySlug = new Map<string, Post>(editorialPosts.map((post) => [post.slug, post]));
 
-function withDefaultCover(post: Post): Post {
+function preparePost(source: Post): Post {
+    const post = withGuideCopy(source);
     const cover = postCovers.get(post.slug);
     if (!cover || post.cover_url) return post;
 
@@ -43,16 +45,16 @@ export async function getPublishedPosts(): Promise<Post[]> {
         ...posts.filter((post) => post.is_published !== false && !editorialBySlug.has(post.slug)),
     ]
         .sort((a, b) => (Date.parse(b.published_at ?? '') || 0) - (Date.parse(a.published_at ?? '') || 0))
-        .map(withDefaultCover);
+        .map(preparePost);
 }
 
 export async function getPublishedPost(slug: string) {
     const editorial = editorialBySlug.get(slug);
-    if (editorial) return withDefaultCover(editorial);
+    if (editorial) return preparePost(editorial);
 
     const fallback = fallbackPosts.find((post) => post.slug === slug);
     const post = await getItemOrNull<Post>('posts', slug, fallback);
-    return post && post.is_published !== false ? withDefaultCover(post) : null;
+    return post && post.is_published !== false ? preparePost(post) : null;
 }
 
 const dateFormatter = new Intl.DateTimeFormat('fa-IR', {

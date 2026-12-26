@@ -90,8 +90,7 @@ export default function ContactPage() {
                 <section className="section pale mkt-contact-process">
                     <div className="container">
                         <div className="section-title">
-                            <span>پس از ثبت درخواست</span>
-                            <h2>ادامه مسیر چگونه است؟</h2>
+                            <h2>بعد از ثبت فرم چه اتفاقی می‌افتد؟</h2>
                         </div>
                         <div className="mkt-process-grid">
                             <article>
@@ -99,8 +98,7 @@ export default function ContactPage() {
                                 <div>
                                     <h3>بررسی اطلاعات</h3>
                                     <p>
-                                        نیازها و توضیحات ثبت‌شده پیش از تماس
-                                        اولیه مطالعه می‌شوند.
+                                        اگر نمونه‌کاری انتخاب کرده‌اید یا توضیحی نوشته‌اید، همراه درخواست شما بررسی می‌شود.
                                     </p>
                                 </div>
                             </article>
@@ -109,8 +107,7 @@ export default function ContactPage() {
                                 <div>
                                     <h3>گفت‌وگوی کوتاه</h3>
                                     <p>
-                                        در یک تماس کوتاه، دربارهٔ هدف پروژه، اولویت‌ها و
-                                        محدودیت‌ها توضیح می‌دهید.
+                                        در تماس اولیه مشخص می‌شود چه امکاناتی برای شروع لازم دارید و کدام را می‌توانید بعداً اضافه کنید.
                                     </p>
                                 </div>
                             </article>
@@ -119,8 +116,7 @@ export default function ContactPage() {
                                 <div>
                                     <h3>پیشنهاد مکتوب</h3>
                                     <p>
-                                        محدوده کار، زمان اجرا و برآورد هزینه
-                                        به‌صورت روشن ارائه می‌شود.
+                                        فهرست امکانات، زمان تحویل و هزینه را مکتوب دریافت می‌کنید و بعد دربارهٔ سفارش تصمیم می‌گیرید.
                                     </p>
                                 </div>
                             </article>

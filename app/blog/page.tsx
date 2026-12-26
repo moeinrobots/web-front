@@ -64,9 +64,9 @@ export default async function BlogPage() {
                 <header className="journal-hero">
                     <div className="container journal-intro">
                         <div>
-                            <p className="studio-kicker">راهنمای تصمیم‌گیری برای صاحبان کسب‌وکار</p>
+                            <p className="studio-kicker">راهنمای سفارش و مدیریت سایت</p>
                             <h1>مجلهٔ <em>وب‌ساز</em></h1>
-                            <p className="subpage-lead">از برآورد بودجه تا اولین سفارش آنلاین، با مثال‌های واقعی ببینید برای راه‌اندازی سایتتان چه تصمیم‌هایی باید بگیرید.</p>
+                            <p className="subpage-lead">هزینهٔ سایت را چطور برآورد کنید، چه چیزهایی را پیش از طراحی آماده کنید و قبل از انتشار چه بخش‌هایی را امتحان کنید؟</p>
                         </div>
                         {picks.length > 0 && <nav aria-label="راهنماهای پیشنهادی">
                             {picks.map(([slug, label]) => (

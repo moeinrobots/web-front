@@ -62,13 +62,13 @@ export function SpecialistService({ slug }: {slug: ServiceSlug}) {
                 <div className="service-brief">
                     <h3>چه چیزی تحویل می‌گیرید؟</h3>
                     <ul>{item.deliverables.map(text => <li key={text}>{text}</li>)}</ul>
-                    <h3>مزیت‌ها برای کسب‌وکار شما</h3>
+                    <h3>چه چیزی تغییر می‌کند؟</h3>
                     <ul>{item.benefits.map(text => <li key={text}>{text}</li>)}</ul>
                 </div>
             </section>
             <section className="container subpage-cta">
                 <div><h2>برای برآورد هزینه چه بنویسم؟</h2><p>{example.brief}</p></div>
-                <Link className="studio-button studio-button-light" href={contact}>توضیح پروژه و دریافت برآورد</Link>
+                <Link className="studio-button studio-button-light" href={contact}>درخواست برآورد رایگان</Link>
             </section>
         </>
     );
