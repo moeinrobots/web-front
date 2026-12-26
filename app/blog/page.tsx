@@ -80,7 +80,7 @@ export default async function BlogPage() {
                 }))} />
                 <section className="container subpage-cta">
                     <div><h2>برای سایت خودتان برنامه‌ریزی می‌کنید؟</h2>
-                        <p>نوع فعالیت و امکاناتی را که نیاز دارید بنویسید تا زمان و هزینهٔ اجرا را بررسی کنم.</p></div>
+                        <p>برای برآورد هزینه و زمان اجرا، از کسب‌وکارتان و امکاناتی که نیاز دارید بنویسید.</p></div>
                     <Link href="/contact#project-form" className="studio-button studio-button-light">درخواست برآورد رایگان</Link>
                 </section>
             </main>

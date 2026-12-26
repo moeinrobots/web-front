@@ -45,7 +45,7 @@ export default function ContactPage() {
 
                             <ContactCall
                                 className="mkt-contact-method"
-                                label="تماس جهت مشاوره"
+                                label="۰۹۱۵۷۳۶۴۹۴۲"
                             />
                             <a
                                 className="mkt-contact-method"
@@ -80,7 +80,7 @@ export default function ContactPage() {
                             <div className="mkt-meeting-note">
                                 <b>همکاری آنلاین در سراسر ایران</b>
                                 <p>
-                                    جلسه‌ها و بررسی طرح آنلاین است و امکان مراجعهٔ حضوری وجود ندارد. آموزش مدیریت سایت را هم آنلاین دریافت می‌کنید.
+                                    از مشاوره و بررسی طرح تا آموزش مدیریت سایت، همهٔ مراحل به‌صورت آنلاین انجام می‌شود.
                                 </p>
                             </div>
                         </aside>

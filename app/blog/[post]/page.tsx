@@ -147,7 +147,7 @@ export default async function PostPage({
                         <ArticleBody blocks={blocks} />
                         <aside className="article-cta">
                             <h2>{store ? 'برای فروشگاهتان برآورد هزینه می‌خواهید؟' : 'برای سایتتان از کجا شروع کنیم؟'}</h2>
-                            <p>{store ? 'نوع محصولات و روش ارسال را بنویسید تا امکانات و هزینهٔ اجرا را بررسی کنم.' : 'کمی دربارهٔ کسب‌وکارتان بنویسید تا دربارهٔ امکانات، هزینه و زمان اجرا صحبت کنیم.'}</p>
+                            <p>{store ? 'برای برآورد هزینهٔ فروشگاه، نوع کالاها و روش ارسال را بنویسید.' : 'با توضیح کوتاهی دربارهٔ کسب‌وکارتان، برآورد هزینه و زمان اجرا را دریافت کنید.'}</p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href={quoteLink('/blog/'+post)}>درخواست برآورد رایگان</Link>
                                 <Link className="studio-button studio-button-outline" href={related.href}>{related.label}</Link>

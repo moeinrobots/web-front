@@ -44,9 +44,8 @@
 .work-preview figcaption {position:relative;justify-content:space-between;margin:16px 2% 0}
 .work-preview figcaption a {color:white;font-size:.91rem;font-weight:700}
 .work-preview figcaption a span {color:#c3dcd1;font-weight:400;font-size:.81rem}
-.work-preview figcaption a svg {color:#d8ffa1}
-.work-controls {flex-shrink:0}
-.work-controls button {display:grid;place-items:center;border:1px solid #ffffff50;background:#103d32;color:white;border-radius:12px;min-width:44px;min-height:44px;padding:0 6px;font:inherit;font-size:.81rem;cursor:pointer}
+.work-controls {direction:ltr;flex-shrink:0}
+.work-controls button {display:grid;place-items:center;border:1px solid #ffffff50;background:#103d32;color:white;border-radius:50%;width:44px;height:44px;padding:0;cursor:pointer}
 .studio-proof-grid a {padding-block:26px}
 .studio-home .studio-work {background:#f3f6f1;padding-block:clamp(44px,5vw,80px)}
 .studio-work .studio-section-heading,.studio-work .studio-section-heading h2 {color:#102f26}

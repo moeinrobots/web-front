@@ -92,3 +92,19 @@ body:has(.site-nav.is-open) iframe#goftino_w.goftino-wakeup {visibility:hidden!i
     .showcase-card .showcase-actions {justify-content:space-between}
     .showcase-card .showcase-actions .sample-order {width:100%;justify-content:center}
 }
+
+/* Keep controls legible across the project preview and estimate flow. */
+.work-preview figcaption a {min-height:44px;min-width:0;overflow-wrap:anywhere}
+.work-controls button:focus-visible,.studio-hero .studio-button:focus-visible {outline:3px solid #d9ffa0;outline-offset:4px}
+.studio-home .studio-hero-copy .studio-buttons a {min-height:48px}
+.studio-subpage h1,.studio-section-heading h2,.studio-hero h1 {text-wrap:balance}
+#project-form :is(input,textarea,select):focus-visible {outline:2px solid #237052;outline-offset:2px}
+@media(max-width:600px){
+    #project-form :is(input,textarea,select) {font-size:16px}
+    .studio-home .studio-hero-copy .studio-buttons {display:grid;grid-template-columns:1fr 1fr}
+    .studio-home .studio-hero-copy .studio-buttons a {padding-inline:6px;line-height:1.55}
+    .studio-home .studio-hero-note .subpage-link {display:inline-flex;align-items:center;min-height:44px}
+    .studio-home .studio-hero .studio-hero-note {margin-top:5px}
+    .goal-choices {display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+    .goal-choices button {font-size:.77rem;padding-inline:4px;border-radius:12px}
+}

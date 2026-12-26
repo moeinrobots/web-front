@@ -106,7 +106,7 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
             <section className="container subpage-cta">
                 <div>
                     <h2>{shop ? 'چه محصولی می‌فروشید؟' : 'کدام خدمات را می‌خواهید معرفی کنید؟'}</h2>
-                    <p>{shop ? 'تعداد تقریبی کالاها و روش ارسال را بنویسید تا هزینه و زمان ساخت فروشگاهتان را بررسی کنم.' : 'خدمات اصلی و هدف سایت را بنویسید تا برای تعداد صفحات و بودجهٔ شما پیشنهاد بدهم.'}</p>
+                    <p>{shop ? 'برای برآورد اولیه، تعداد تقریبی کالاها و روش‌های ارسال را بنویسید.' : 'خدمات اصلی و هدف سایت را بنویسید تا پیشنهاد متناسب با بودجه‌تان را دریافت کنید.'}</p>
                 </div>
                 <Link className="studio-button studio-button-light" href={contact}>{action}</Link>
             </section>

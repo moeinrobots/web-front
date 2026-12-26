@@ -80,9 +80,9 @@ export default async function Home() {
                                 <Link className="studio-button studio-button-primary" href="/contact#project-form">
                                     برآورد هزینهٔ سایت
                                 </Link>
-                                <Link className="studio-button studio-button-outline" href="/portfolio">دیدن {(storefronts.length+portfolio.length).toLocaleString('fa-IR')} نمونه‌کار</Link>
+                                <Link className="studio-button studio-button-outline" href="/portfolio">مشاهدهٔ نمونه‌کارها</Link>
                             </div>
-                            <p className="studio-hero-note"><Link className="subpage-link" href="#quick-budget">هزینه و زمان اجرا</Link><span aria-hidden="true">·</span>{' '}
+                            <p className="studio-hero-note"><Link className="subpage-link" href="#quick-budget">مقایسهٔ تعرفه‌ها</Link><span aria-hidden="true">·</span>{' '}
                                 <a className="subpage-link" href={telegramUrl} target="_blank" rel="noreferrer">گفت‌وگو در تلگرام</a></p>
                         </div>
                         <WorkPreview projects={[heroProject, ...featuredProjects]} />
@@ -91,7 +91,7 @@ export default async function Home() {
 
                 <div className="studio-proof">
                     <div className="container studio-proof-grid">
-                        <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار قابل مشاهده</span></Link>
+                        <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار</span></Link>
                         <Link href="/services/ecommerce-website"><strong>طراحی سایت فروشگاهی</strong><span>کاتالوگ محصول و خرید آنلاین</span></Link>
                         <Link href="/services/corporate-website"><strong>طراحی سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span></Link>
                     </div>
@@ -101,8 +101,8 @@ export default async function Home() {
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
-                                <p className="studio-kicker">نمونه‌کارهای منتخب</p>
-                                <h2 id="featured-work-title">نمونه‌کارها را از نزدیک ببینید</h2>
+                                <p className="studio-kicker">فروشگاه‌ها و کسب‌وکارها</p>
+                                <h2 id="featured-work-title">پروژه‌های وب‌ساز</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
                                 همهٔ نمونه‌کارها

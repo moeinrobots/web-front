@@ -104,13 +104,13 @@ export function ContactForm({ samples }: {samples:Sample[]}) {
                 <div ref={statusBox} tabIndex={-1} role="status" className="quote-done">
                     <span aria-hidden="true">✓</span>
                     <h2>درخواستتان ثبت شد</h2>
-                    <p>حداکثر تا پایان روز کاری بعد با شما تماس می‌گیرم تا دربارهٔ پروژه صحبت کنیم.</p>
+                    <p>تا پایان روز کاری بعد از طرف وب‌ساز با شما تماس گرفته می‌شود.</p>
                     <a href={telegramUrl} target="_blank" rel="noreferrer">ارسال عکس یا توضیح بیشتر در تلگرام</a>
                 </div>
             ) : <>
                 <div className="contact-form-head">
                     <h2>درخواست تماس رایگان</h2>
-                    <p>نام و شماره‌تان کافی است. حداکثر تا پایان روز کاری بعد خودم تماس می‌گیرم.</p>
+                    <p>فقط نام و شمارهٔ تماس لازم است. تا پایان روز کاری بعد منتظر تماس وب‌ساز باشید.</p>
                 </div>
                 {yaldaActive && isYaldaProject(projectType) && <div className="yalda-form-note">۳۰٪ تخفیف جشنواره یلدا</div>}
                 {plan && <div className="chosen-plan">{plan}<button type="button" onClick={()=>setPlan('')}>حذف انتخاب</button></div>}
@@ -148,7 +148,7 @@ export function ContactForm({ samples }: {samples:Sample[]}) {
                         </label>
                     </details>
                     <div className="contact-submit-row">
-                        <button className="btn primary" type="submit">{status==='sending'?'در حال ثبت…':'درخواست تماس و برآورد رایگان'}</button>
+                        <button className="btn primary" type="submit">{status==='sending'?'در حال ثبت…':'ثبت درخواست تماس'}</button>
                         <small>ثبت درخواست هزینه یا تعهد خرید ندارد.</small>
                     </div>
                 </fieldset>

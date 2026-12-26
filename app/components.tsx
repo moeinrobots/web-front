@@ -34,7 +34,7 @@ export function Icon({ value }: { value: string }) {
 }
 export function ContactCall({
     className = '',
-    label = 'تماس جهت مشاوره',
+    label = 'تماس برای مشاوره',
 }: {
     className?: string;
     label?: string;
@@ -194,7 +194,7 @@ export function Header() {
                         <Link className="btn primary" href={quoteLink(pathname)}>
                             مشاوره رایگان
                         </Link>
-                        <ContactCall label="تماس جهت مشاوره" />
+                        <ContactCall label="تماس برای مشاوره" />
                         <a
                             href={telegramUrl}
                             target="_blank"
@@ -246,7 +246,7 @@ export function Footer() {
                 </div>
                 <div>
                     <b>ارتباط مستقیم</b>
-                    <ContactCall label="تماس جهت مشاوره" />
+                    <ContactCall label="تماس برای مشاوره" />
                     <a
                         href={telegramUrl}
                         target="_blank"

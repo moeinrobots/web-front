@@ -40,6 +40,7 @@ export function ProjectPreview({
                         alt={`نمای دسکتاپ وب‌سایت ${item.title}`}
                         fill
                         sizes={sizes}
+                        unoptimized={priority && item.cover_url.startsWith('/portfolio/stores/')}
                         preload={priority}
                     />
                 </div>
@@ -49,6 +50,7 @@ export function ProjectPreview({
                     <Image
                         src={`/portfolio/mobile/${item.slug}.webp`}
                         alt=""
+                        unoptimized={priority}
                         fill
                         sizes={priority ? '(max-width: 860px) 46vw, 225px' : '(max-width: 600px) 25vw, 128px'}
                         preload={priority}
