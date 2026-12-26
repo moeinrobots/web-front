@@ -111,7 +111,6 @@ export default async function Home() {
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
-                                <p className="studio-kicker">فروشگاه‌ها و کسب‌وکارها</p>
                                 <h2 id="featured-work-title">پروژه‌های وب‌ساز</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
@@ -132,7 +131,6 @@ export default async function Home() {
                     <div className="container">
                         <div className="studio-section-heading">
                             <div>
-                                <p className="studio-kicker">خدمات وب‌ساز</p>
                                 <h2 id="home-services-title">چه سایتی برای شما مناسب است؟</h2>
                             </div>
                             <Link className="studio-text-link" href="/pricing">مشاهدهٔ تعرفه‌ها</Link>
@@ -155,7 +153,6 @@ export default async function Home() {
                     <div className="container studio-process-grid">
                         <div className="studio-section-heading">
                             <div>
-                                <p className="studio-kicker">فرایند همکاری</p>
                                 <h2 id="home-process-title">از مشاوره تا راه‌اندازی</h2>
                             <Link className="studio-text-link" href="/about">دربارهٔ وب‌ساز و روند کار</Link>
                             </div>

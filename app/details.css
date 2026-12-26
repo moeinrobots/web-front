@@ -13,7 +13,6 @@
 .studio-process .studio-steps {background:transparent;border:0;border-radius:0}
 .studio-process .studio-steps li {padding:22px 0;gap:21px;position:relative;grid-template-columns:45px 1fr}
 .studio-process .studio-steps li+li {border:0}
-.studio-steps li:not(:last-child)::after {content:'';position:absolute;top:72px;bottom:-17px;right:22px;border-right:1px dashed #88ac97}
 .studio-process .studio-step-number {width:45px;height:45px;border-radius:50%;background:#daffa0;color:#0a3027;font-size:1.18rem}
 .studio-process .studio-steps p {color:#d0e4da;margin-top:5px;line-height:1.95}
 .studio-home .studio-faq {background:#f4f7f2}
@@ -132,7 +131,6 @@
     line-height:1.9;
     font-weight:450;
     background:#edf6ed;
-    border-inline-start:3px solid #498464;
     border-radius:10px;
     color:#27523e;
 }

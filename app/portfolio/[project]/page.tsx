@@ -141,9 +141,8 @@ function StorefrontCasePage({ item, study, services }: {
                     </div>
                     {services && <ul className="case-tags">{services.map(text => <li key={text}>{text}</li>)}</ul>}
                     <div className="case-insights">
-                        {study.sections.map(({title,text},index) => (
+                        {study.sections.map(({title,text}) => (
                             <article key={title}>
-                                <span className="feature-step" aria-hidden="true">{(index+1).toLocaleString('fa-IR')}</span>
                                 <h3>{title}</h3>
                                 <p>{text}</p>
                             </article>

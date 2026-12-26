@@ -12,12 +12,6 @@ export function WorkPreview({ projects }: { projects: PortfolioItem[] }) {
     return (
         <figure className="work-preview" aria-label="مرور نمونه‌کارها">
             <div className="work-stage">
-                <svg className="work-orbit" aria-hidden="true" viewBox="0 0 640 410" fill="none">
-                    <g transform="rotate(-24 320 205)" stroke="currentColor">
-                        {[0, 1, 2, 3].map(n => <ellipse key={n} cx="320" cy="205" rx={358+n*14} ry={170+n*14} />)}
-                    </g>
-                    <path fill="#dcff9c" d="M66 51Q66 76 41 76Q66 76 66 101Q66 76 91 76Q66 76 66 51M605 310Q605 325 590 325Q605 325 605 340Q605 325 620 325Q605 325 605 310"/>
-                </svg>
                 <Link href={'/portfolio/' + project.slug} aria-label={'بررسی پروژهٔ ' + project.title}>
                     <ProjectPreview item={project} sizes="(max-width: 760px) 85vw, 44vw" priority />
                 </Link>

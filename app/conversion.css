@@ -56,7 +56,7 @@
 #project-form .form-row {gap:0 14px}
 #project-form :is(input,textarea,select):not(.hp) {width:100%;min-width:0;max-width:100%;font-weight:500;line-height:1.7;font-size:1rem}
 #project-form :is(input,select):not(.hp) {height:51px}
-#project-form select {
+#project-form select, .studio-gallery .gallery-select {
     appearance:none;
     padding-inline:14px 46px;
     text-overflow:ellipsis;
@@ -67,7 +67,7 @@
     background-size:20px 20px;
 }
 @media (forced-colors:active) {
-    #project-form select {appearance:auto;background-image:none}
+    #project-form select, .studio-gallery .gallery-select {appearance:auto;background-image:none}
 }
 #project-form .chosen-plan {margin:0 0 16px;gap:10px;padding:12px}
 #project-form .quote-sample span {font-size:.8rem}

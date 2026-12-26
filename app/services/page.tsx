@@ -28,7 +28,6 @@ export default function ServicesPage() {
                 <header className="studio-hero offer-hero">
                     <div className="container studio-hero-grid">
                         <div>
-                            <p className="studio-kicker">خدمات وب‌ساز</p>
                             <h1>خدمات طراحی سایت <em>برای کسب‌وکار شما</em></h1>
                             <p className="studio-lead">می‌خواهید مشتری محصول بخرد، قیمت بگیرد یا وقت رزرو کند؟ با انتخاب هدف سایت، ببینید کدام خدمات برای کسب‌وکارتان مناسب است.</p>
                             <div className="studio-buttons">
@@ -41,7 +40,6 @@ export default function ServicesPage() {
                 </header>
                 <section id="services" className="container subpage-section">
                     <div className="subpage-heading">
-                        <p className="studio-kicker">انتخاب بر اساس هدف</p>
                         <h2>از سایتتان چه انتظاری دارید؟</h2>
                     </div>
                     <div className="service-catalog">

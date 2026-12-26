@@ -94,7 +94,6 @@ export default function PricingPage() {
             <main className="studio-subpage pricing-page">
                 <header className="subpage-hero pricing-hero">
                     <div className="container">
-                        <p className="studio-kicker">تعرفهٔ طراحی سایت</p>
                         <h1>هزینه طراحی سایت شرکتی و فروشگاهی</h1>
                         <p className="subpage-lead">
                             هزینه و زمان اجرا را مقایسه کنید. پیش از شروع، جزئیات کار و مبلغ نهایی را در یک پیشنهاد مکتوب دریافت می‌کنید.

@@ -38,7 +38,6 @@ export function SpecialistService({ slug }: {slug: ServiceSlug}) {
             <header className="studio-hero offer-hero">
                 <div className="container studio-hero-grid">
                     <div>
-                        <p className="studio-kicker">خدمات تخصصی وب‌ساز</p>
                         <h1>{item.title}</h1>
                         <p className="studio-lead">{item.intro}</p>
                         <div className="studio-buttons">

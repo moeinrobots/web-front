@@ -45,8 +45,8 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
             <section className="container subpage-section" aria-labelledby="service-features">
                 <div className="subpage-heading"><h2 id="service-features">{buying.featuresTitle}</h2></div>
                 <div className="pricing-benefits-grid service-feature-grid">
-                    {buying.features.map(({ title: feature, text }, index) => (
-                        <article key={feature}><span className="feature-step" aria-hidden="true">{'۰۱۲۳۴'[index+1]}</span><h3>{feature}</h3><p>{text}</p></article>
+                    {buying.features.map(({ title: feature, text }) => (
+                        <article key={feature}><h3>{feature}</h3><p>{text}</p></article>
                     ))}
                 </div>
             </section>

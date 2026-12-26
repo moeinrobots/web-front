@@ -198,24 +198,9 @@
         color: #47546e;
         transition: background .2s, color .2s;
     }
-    .site-nav .nav-links > a:before {
-        content: '';
-        display: inline-block;
-        width: 5px;
-        height: 5px;
-        border: 1.5px solid #aab5cc;
-        border-radius: 50%;
-        margin-left: 10px;
-        vertical-align: 1px;
-    }
     .site-nav .nav-links > a:hover {
-        padding-right: 24px;
-        background: #f1f4ff;
+        background: #edf6ee;
         color: #3157f6;
-    }
-    .site-nav .nav-links > a:hover:before {
-        border-color: var(--blue);
-        background: var(--blue);
     }
     .site-nav .nav-links > a:after {
         display: none;

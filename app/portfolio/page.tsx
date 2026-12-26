@@ -30,7 +30,6 @@ export default function PortfolioPage() {
                 <section className="studio-gallery-intro">
                     <div className="container studio-gallery-heading">
                         <div>
-                            <p className="studio-kicker">گالری پروژه‌ها</p>
                             <h1>نمونه‌کارهای طراحی سایت</h1>
                             <p>حوزهٔ کاری‌تان را انتخاب کنید و نسخهٔ موبایل و دسکتاپ هر پروژه را کنار هم ببینید.</p>
                         </div>
