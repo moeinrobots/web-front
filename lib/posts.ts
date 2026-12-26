@@ -21,7 +21,13 @@ export type Post = {
 const editorialBySlug = new Map<string, Post>(editorialPosts.map((post) => [post.slug, post]));
 
 function preparePost(source: Post): Post {
-    const post = withGuideCopy(source);
+    const edited = withGuideCopy(source);
+    // The existing guides were revised on this date. Keep later CMS edits intact.
+    const revised = editorialBySlug.has(source.slug) || edited.content !== source.content;
+    const revision = '2026-12-26T23:06:11+03:30';
+    const post = revised && Date.parse(edited.updated_at || edited.published_at || '') < Date.parse(revision)
+        ? { ...edited, updated_at: revision }
+        : edited;
     const cover = postCovers.get(post.slug);
     if (!cover || post.cover_url) return post;
 

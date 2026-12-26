@@ -48,8 +48,22 @@ export default async function PostPage({
         <li key={id}><a href={'#' + id}>{label.replace(/^[۰-۹0-9]+\.\s*/, '')}</a></li>
     )}</ol>;
     const store = /^(online-store|ecommerce)/.test(post);
-    const score = (entry: typeof posts[number]) =>
-        Number(entry.category === item.category) + Number(store && /^(online-store|ecommerce)/.test(entry.slug));
+    const furtherReading: Record<string, string[]> = {
+        'corporate-website-design-cost': ['corporate-website-content-plan', 'website-project-brief'],
+        'corporate-website-content-plan': ['homepage-structure', 'corporate-website-design-cost'],
+        'website-project-brief': ['corporate-website-design-cost', 'ecommerce-website-cost-factors'],
+        'homepage-structure': ['website-redesign-signs', 'corporate-website-content-plan'],
+        'website-redesign-signs': ['technical-seo-basics', 'website-project-brief'],
+        'technical-seo-basics': ['website-redesign-signs', 'homepage-structure'],
+        'ecommerce-website-development-timeline': ['online-store-launch-checklist', 'ecommerce-website-cost-factors'],
+        'online-store-launch-checklist': ['technical-seo-basics', 'ecommerce-website-development-timeline'],
+        'ecommerce-website-cost-factors': ['ecommerce-website-development-timeline', 'online-store-launch-checklist'],
+    };
+    const preferred = furtherReading[post] ?? [];
+    const score = (entry: typeof posts[number]) => {
+        const rank = preferred.indexOf(entry.slug);
+        return rank >= 0 ? 10 - rank : Number(entry.category === item.category);
+    };
     const suggestions = posts.filter(entry => entry.slug !== post)
         .sort((a, b) => score(b) - score(a)).slice(0, 2);
     const related = {
@@ -59,6 +73,8 @@ export default async function PostPage({
         'ecommerce-website-cost-factors': { href: '/pricing', label: 'تعرفه طراحی سایت' },
         'corporate-website-content-plan': { href: '/services/corporate-website', label: 'خدمات طراحی سایت شرکتی' },
         'technical-seo-basics': { href: '/services/seo', label: 'خدمات سئو' },
+        'homepage-structure': { href: '/services/wordpress', label: 'طراحی سایت با وردپرس' },
+        'website-redesign-signs': { href: '/services/ui-ux', label: 'بازطراحی رابط کاربری سایت' },
         'website-project-brief': { href: '/pricing', label: 'مقایسهٔ تعرفه‌ها' },
     }[post] ?? { href: '/services', label: 'خدمات طراحی سایت' };
     const url = absoluteUrl(`/blog/${post}`);
@@ -110,7 +126,10 @@ export default async function PostPage({
                             <p className="subpage-lead">{item.excerpt}</p>
                             <div className="article-meta">
                                 <Link href="/about">وب‌ساز</Link>
-                                {date && <time dateTime={item.published_at ?? undefined}>{date}</time>}
+                                {date && <time dateTime={item.published_at ?? undefined}>انتشار {date}</time>}
+                                {item.updated_at && formatPostDate(item.updated_at) !== date && (
+                                    <time dateTime={item.updated_at}>به‌روزرسانی {formatPostDate(item.updated_at)}</time>
+                                )}
                                 <span>{postReadingTime(item.content)}</span>
                             </div>
                         </div>

@@ -22,6 +22,13 @@ const related: Record<ServiceSlug, ServiceSlug[]> = {
     seo: ['corporate-website', 'ecommerce-website'],
 };
 
+const searchTitles: Partial<Record<ServiceSlug, string>> = {
+    wordpress: 'طراحی سایت وردپرس | امکانات و مدیریت محتوا',
+    seo: 'خدمات سئو سایت | بررسی فنی و بهینه‌سازی صفحات',
+    'custom-website': 'طراحی سایت اختصاصی | پنل سفارش و رزرو آنلاین',
+    'ui-ux': 'طراحی رابط کاربری سایت و بازطراحی UI/UX',
+};
+
 export async function generateMetadata({
     params,
 }: {
@@ -35,7 +42,7 @@ export async function generateMetadata({
     const buying = buyingContent[slug];
     const project = storefronts.find(({ slug }) => slug === buying?.projectSlugs[0]);
     return pageMetadata(
-        buying?.searchTitle ?? item.title,
+        buying?.searchTitle ?? searchTitles[slug] ?? item.title,
         buying?.searchDescription ?? item.description,
         `/services/${slug}`,
         project?.cover_url,
@@ -60,7 +67,7 @@ export default async function ServicePage({
                 '@type': 'Service',
                 areaServed: serviceAreas,
                 name: item.title,
-                description: item.description,
+                description: buying?.searchDescription ?? item.description,
                 image: projects[0] ? absoluteUrl(projects[0].cover_url) : undefined,
                 url,
                 provider: {

@@ -60,7 +60,7 @@ export function pageMetadata(
         title: seoTitle,
         description: seoDescription,
         alternates: { canonical: url },
-        robots: { index: indexable, follow: indexable },
+        robots: { index: indexable, follow: indexable, 'max-image-preview': 'large' },
         openGraph: {
             title: seoTitle,
             description: seoDescription,
