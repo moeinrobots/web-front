@@ -28,9 +28,9 @@ export default function ServicesPage() {
                 <header className="studio-hero offer-hero">
                     <div className="container studio-hero-grid">
                         <div>
-                            <p className="studio-kicker">همکاری مستقیم و آنلاین با طراح مستقل</p>
+                            <p className="studio-kicker">خدمات وب‌ساز</p>
                             <h1>خدمات طراحی سایت <em>برای کسب‌وکار شما</em></h1>
-                            <p className="studio-lead">می‌خواهید مشتری محصول بخرد، قیمت بگیرد یا وقت رزرو کند؟ از همین هدف شروع می‌کنیم تا مشخص شود کدام امکانات ارزش هزینه کردن دارند.</p>
+                            <p className="studio-lead">می‌خواهید مشتری محصول بخرد، قیمت بگیرد یا وقت رزرو کند؟ با انتخاب هدف سایت، ببینید کدام خدمات برای کسب‌وکارتان مناسب است.</p>
                             <div className="studio-buttons">
                                 <a className="studio-button studio-button-primary" href="#services">انتخاب خدمت</a>
                                 <Link className="studio-button studio-button-outline" href="/pricing">مقایسهٔ تعرفه‌ها</Link>

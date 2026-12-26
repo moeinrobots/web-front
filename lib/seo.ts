@@ -6,7 +6,7 @@ export const siteUrl = (
 ).replace(/\/+$/, '');
 export const homeTitle = 'طراحی سایت فروشگاهی و شرکتی | نمونه‌کار و قیمت';
 export const defaultDescription =
-    'نمونه‌کارهای طراحی سایت فروشگاهی و شرکتی را ببینید، تعرفه‌ها را مقایسه کنید و پیش از سفارش، برآورد رایگان هزینه و زمان اجرا را مستقیم از طراح بگیرید.';
+    'نمونه‌کارهای طراحی سایت فروشگاهی و شرکتی را ببینید، تعرفه‌ها را مقایسه کنید و پیش از سفارش، برآورد رایگان هزینه و زمان اجرا را از وب‌ساز بگیرید.';
 export const shareImagePath = '/websaz-share.jpg';
 export const indexable = process.env.VERCEL_ENV !== 'preview';
 

@@ -22,7 +22,7 @@ const scenarios = {
     },
     seo: {
         title: 'صفحه‌ای که در گوگل دیده نمی‌شود',
-        steps: ['دسترسی گوگل و وضعیت ایندکس صفحه بررسی می‌شود.', 'عنوان، محتوای صفحه و لینک‌های داخلی را با نیاز مشتری مقایسه می‌کنم.', 'پس از اصلاح، تغییر نمایش و کلیک را در سرچ کنسول دنبال می‌کنیم.'],
+        steps: ['دسترسی گوگل و وضعیت ایندکس صفحه بررسی می‌شود.', 'عنوان، محتوای صفحه و لینک‌های داخلی با توجه به جست‌وجوی مشتری ارزیابی می‌شوند.', 'پس از اصلاح، تغییر تعداد نمایش و کلیک در سرچ کنسول بررسی می‌شود.'],
         guide: 'technical-seo-basics', label: 'راهنمای سئوی فنی',
         brief: 'نشانی سایت و دو محصول یا خدمتی را که می‌خواهید در جست‌وجو پیدا شوند بنویسید.',
     },
@@ -38,7 +38,7 @@ export function SpecialistService({ slug }: {slug: ServiceSlug}) {
             <header className="studio-hero offer-hero">
                 <div className="container studio-hero-grid">
                     <div>
-                        <p className="studio-kicker">همکاری مستقیم و آنلاین با طراح مستقل</p>
+                        <p className="studio-kicker">خدمات تخصصی وب‌ساز</p>
                         <h1>{item.title}</h1>
                         <p className="studio-lead">{item.intro}</p>
                         <div className="studio-buttons">

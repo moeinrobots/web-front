@@ -19,9 +19,9 @@ export default function ContactPage() {
             <main className="studio-contact-page">
                 <section className="studio-contact-intro">
                     <div className="container">
-                        <p className="studio-kicker">مشاورهٔ آنلاین یا تلفنی با طراح مستقل</p>
+                        <p className="studio-kicker">مشاورهٔ آنلاین یا تلفنی</p>
                         <h1>برآورد رایگان هزینهٔ طراحی سایت</h1>
-                        <p>بعد از یک گفت‌وگوی کوتاه، امکانات پیشنهادی، هزینه و زمان اجرا را مکتوب برایتان می‌فرستم.</p>
+                        <p>بعد از یک گفت‌وگوی کوتاه، امکانات پیشنهادی، هزینه و زمان اجرا را به‌صورت مکتوب دریافت می‌کنید.</p>
                         <div className="quick-channels">
                             <ContactCall label="تماس مستقیم با طراح" />
                             <a href={telegramUrl} target="_blank" rel="noreferrer">پیام در تلگرام</a>
@@ -109,8 +109,8 @@ export default function ContactPage() {
                                 <div>
                                     <h3>گفت‌وگوی کوتاه</h3>
                                     <p>
-                                        در یک تماس کوتاه، هدف پروژه، اولویت‌ها و
-                                        محدودیت‌ها را مرور می‌کنیم.
+                                        در یک تماس کوتاه، دربارهٔ هدف پروژه، اولویت‌ها و
+                                        محدودیت‌ها توضیح می‌دهید.
                                     </p>
                                 </div>
                             </article>
