@@ -118,7 +118,7 @@ function StorefrontCasePage({ item, study, services }: {
                             <p className="studio-lead">{study.description}</p>
                             <div className="studio-buttons">
                                 <Link className="studio-button studio-button-primary" href={contact}>برآورد پروژهٔ مشابه</Link>
-                                {item.website_url && <a className="studio-button studio-button-outline" href={item.website_url} target="_blank" rel="noreferrer">مشاهدهٔ سایت ↗</a>}
+                                {item.website_url && <a className="studio-button studio-button-outline" href={item.website_url} target="_blank" rel="noreferrer">مشاهدهٔ سایت</a>}
                             </div>
                         </div>
                         <figure className="case-viewer">
@@ -150,20 +150,20 @@ function StorefrontCasePage({ item, study, services }: {
                         ))}
                     </div>
                     <div className="actions">
-                        <Link className="subpage-link" href={service}>{study.corporate ? 'امکانات طراحی سایت شرکتی' : 'امکانات طراحی سایت فروشگاهی'} ←</Link>
-                        <Link className="subpage-link" href="/pricing">هزینه و تعرفهٔ طراحی سایت ←</Link>
+                        <Link className="subpage-link" href={service}>{study.corporate ? 'امکانات طراحی سایت شرکتی' : 'امکانات طراحی سایت فروشگاهی'}</Link>
+                        <Link className="subpage-link" href="/pricing">هزینه و تعرفهٔ طراحی سایت</Link>
                     </div>
                 </section>
                 <section className="container subpage-cta">
                     <div>
                         <h2>کدام بخش این پروژه را برای سایتتان می‌خواهید؟</h2>
-                        <p>نمونهٔ {item.title} در فرم انتخاب می‌شود. اگر بخشی را دوست دارید، همان را برایم توضیح دهید.</p>
+                        <p>نمونهٔ {item.title} در فرم انتخاب می‌شود. اگر بخشی را دوست دارید، در فرم به آن اشاره کنید.</p>
                     </div>
                     <Link className="studio-button studio-button-light" href={contact}>درخواست برآورد رایگان</Link>
                 </section>
                 <nav className="container case-nav" aria-label="مرور نمونه‌کارها">
                     <Link href="/portfolio">همهٔ نمونه‌کارها</Link>
-                    <Link href={'/portfolio/'+next.slug}>پروژهٔ بعدی، {next.title} ←</Link>
+                    <Link href={'/portfolio/'+next.slug}>پروژهٔ بعدی، {next.title}</Link>
                 </nav>
             </main>
             <Footer />

@@ -56,8 +56,6 @@
 .journal-card .journal-category {margin-bottom:10px}
 .journal-grid h3 {font-size:1.15rem;line-height:1.75}
 .journal-card .journal-excerpt {font-size:.91rem;line-height:2}
-.journal-grid .journal-arrow {background:#113f30;color:#d9ffa0}
-.journal-card:hover .journal-arrow {background:#d9ffa0;color:#12382e}
 @media(prefers-reduced-motion:no-preference){
     .journal-grid img {transition:transform .35s ease}
     .journal-grid .journal-card:hover img {transform:scale(1.04)}

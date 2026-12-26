@@ -85,12 +85,12 @@ export function ProjectCard({
                             rel="noreferrer"
                             aria-label={`مشاهدهٔ وب‌سایت ${item.title}`}
                         >
-                            سایت زنده <span aria-hidden="true">↗</span>
+                            سایت زنده
                         </a>
                     )}
                     {item.caseStudy && (
                         <Link href={caseUrl} aria-label={`مطالعهٔ پروژهٔ ${item.title}`}>
-                            جزئیات <span aria-hidden="true">←</span>
+                            جزئیات
                         </Link>
                     )}
                     <Link className="sample-order" href={quoteLink(caseUrl)} aria-label={'برآورد پروژه‌ای شبیه ' + item.title}>سایت مشابه می‌خواهم</Link>

@@ -8,7 +8,7 @@ import { telegramHandle, telegramUrl } from '../../lib/brand';
 
 export const metadata = pageMetadata(
     'مشاوره رایگان طراحی سایت و برآورد هزینه',
-    'نوع کسب‌وکار و امکانات موردنیازتان را بنویسید تا هزینه و زمان طراحی سایت را بررسی کنم. مشاوره مستقیم با طراح از طریق تلفن یا تلگرام انجام می‌شود.',
+    'نوع کسب‌وکار و امکانات موردنیازتان را بنویسید تا برآورد هزینه و زمان طراحی سایت را دریافت کنید. مشاوره از طریق تلفن یا تلگرام انجام می‌شود.',
     '/contact',
 );
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
                         <h1>برآورد رایگان هزینهٔ طراحی سایت</h1>
                         <p>بعد از یک گفت‌وگوی کوتاه، امکانات پیشنهادی، هزینه و زمان اجرا را به‌صورت مکتوب دریافت می‌کنید.</p>
                         <div className="quick-channels">
-                            <ContactCall label="تماس مستقیم با طراح" />
+                            <ContactCall label="تماس تلفنی" />
                             <a href={telegramUrl} target="_blank" rel="noreferrer">پیام در تلگرام</a>
                         </div>
                     </div>
@@ -37,7 +37,7 @@ export default function ContactPage() {
 
                         <aside className="mkt-contact-aside">
                             <div className="mkt-contact-aside-head">
-                                <h2>گفت‌وگو با طراح</h2>
+                                <h2>گفت‌وگو با وب‌ساز</h2>
                                 <p>
                                     اگر قبل از ثبت درخواست سؤالی دارید، تماس بگیرید یا پیام بدهید.
                                 </p>

@@ -13,9 +13,9 @@ const navigation = [
     ['/services', 'خدمات'],
     ['/portfolio', 'نمونه‌کارها'],
     ['/pricing', 'تعرفه‌ها'],
-    ['/about', 'درباره طراح'],
+    ['/about', 'دربارهٔ وب‌ساز'],
     ['/blog', 'وبلاگ'],
-    ['/contact', 'تماس با طراح'],
+    ['/contact', 'تماس با وب‌ساز'],
 ];
 
 const BrandFavicon = () => (
@@ -192,7 +192,7 @@ export function Header() {
                     <div className="sidebar-foot" data-sidebar="footer">
                         <span>برای شروع پروژه آماده‌اید؟</span>
                         <Link className="btn primary" href={quoteLink(pathname)}>
-                            مشاوره رایگان <b>←</b>
+                            مشاوره رایگان
                         </Link>
                         <ContactCall label="تماس جهت مشاوره" />
                         <a
@@ -240,9 +240,9 @@ export function Footer() {
                 <div>
                     <b>دسترسی سریع</b>
                     <Link href="/portfolio">نمونه‌کارها</Link>
-                    <Link href="/about">درباره طراح</Link>
+                    <Link href="/about">دربارهٔ وب‌ساز</Link>
                     <Link href="/blog">مجله وب‌ساز</Link>
-                    <Link href="/contact">تماس با طراح</Link>
+                    <Link href="/contact">تماس با وب‌ساز</Link>
                 </div>
                 <div>
                     <b>ارتباط مستقیم</b>
@@ -315,7 +315,7 @@ export function Mockup({ compact = false }: { compact?: boolean }) {
                 <i />
             </div>
             <span className="badge b1">
-                ↗<small>افزایش فروش</small>
+                <small>افزایش فروش</small>
             </span>
             <span className="badge b2">
                 G<small>رتبه بهتر گوگل</small>

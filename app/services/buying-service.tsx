@@ -54,7 +54,7 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
             <section className="container subpage-section service-anchor" id="service-examples" aria-labelledby="service-examples-title">
                 <div className="studio-section-heading">
                     <h2 id="service-examples-title">{buying.examplesTitle}</h2>
-                    <Link className="studio-text-link" href="/portfolio">همهٔ نمونه‌کارهای طراحی سایت ←</Link>
+                    <Link className="studio-text-link" href="/portfolio">همهٔ نمونه‌کارهای طراحی سایت</Link>
                 </div>
                 <div className="showcase-grid gallery-grid">
                     {projects.map((project) => <ProjectCard key={project.slug} item={project} heading="h3" />)}
@@ -74,7 +74,7 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
                     <div className="subpage-heading">
                         <h2 id="service-cost-title">{buying.budgetTitle}</h2>
                         <p>{buying.budget}</p>
-                        <Link className="subpage-link" href="/pricing">مشاهدهٔ تعرفه و مدت اجرا ←</Link>
+                        <Link className="subpage-link" href="/pricing">مشاهدهٔ تعرفه و مدت اجرا</Link>
                     </div>
                     <div className="service-brief">
                         <h3>برای برآورد چه چیزهایی آماده کنید؟</h3>
@@ -92,7 +92,7 @@ export function BuyingService({ service, title, intro, buying, projects }: Props
                         <h2 id="service-buying-title">سؤال‌های پیش از سفارش</h2>
                         <ul className="service-reading">
                             {buying.guides.map(({ slug, label }) => (
-                                <li key={slug}><Link className="subpage-link" href={`/blog/${slug}`}>{label} ←</Link></li>
+                                <li key={slug}><Link className="subpage-link" href={`/blog/${slug}`}>{label}</Link></li>
                             ))}
                         </ul>
                     </div>

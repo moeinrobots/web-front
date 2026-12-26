@@ -7,9 +7,9 @@ import { YaldaPrice } from '../yalda-offer';
 
 const options = [
     {key:'base', goal:'معرفی کسب‌وکار', title:'سایت شرکتی پایه', ...corporateBase,
-        text:'برای معرفی خدمات و نمونه‌کارها در حداکثر ۵ صفحه، همراه با آموزش مدیریت سایت و ۴۵ روز پشتیبانی.'},
+        text:'برای معرفی خدمات و نمونه‌کارها، همراه با آموزش مدیریت سایت و ۴۵ روز پشتیبانی.'},
     {key:'advanced', goal:'گرفتن استعلام', title:'سایت شرکتی پیشرفته', ...corporateAdvanced,
-        text:'برای چند خدمت با صفحه‌های جدا، فرم استعلام و وبلاگ، تا ۱۰ صفحه و سه ماه پشتیبانی.'},
+        text:'برای چند خدمت با صفحه‌های جدا، فرم استعلام و وبلاگ، همراه با سه ماه پشتیبانی.'},
     {key:'store', goal:'فروش آنلاین', title:'فروشگاه اینترنتی', duration:customStoreDuration, price:undefined,
         text:'برای فروش محصول با سبد خرید و پرداخت آنلاین. تنوع کالا، روش ارسال و اتصال به انبار روی هزینه اثر دارند.'},
 ];
@@ -24,7 +24,7 @@ export function QuickGuide() {
                 {options.map(item=><button key={item.key} aria-pressed={option.key===item.key}
                     onClick={()=>choose(item)}>{item.goal}</button>)}
             </div>
-            <Link href="/pricing" className="studio-text-link">مقایسهٔ کامل تعرفه‌ها ←</Link>
+            <Link href="/pricing" className="studio-text-link">مقایسهٔ کامل تعرفه‌ها</Link>
         </div>
         <div className="goal-result">
             <div aria-live="polite" aria-atomic="true">

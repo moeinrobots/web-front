@@ -615,17 +615,6 @@
     margin-top: 5px;
 }
 
-.journal-arrow {
-    display: grid;
-    flex: 0 0 32px;
-    height: 32px;
-    place-items: center;
-    border-radius: 50%;
-    background: #edf5e6;
-    color: var(--studio-blue);
-    font-size: 1.12rem;
-    font-weight: 900;
-}
 
 .article-column {
     max-width: 750px;

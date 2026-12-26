@@ -58,7 +58,7 @@ export function SpecialistService({ slug }: {slug: ServiceSlug}) {
                     <p className="studio-kicker">پیش از سفارش</p>
                     <h2>این خدمت برای چه کسانی مناسب است؟</h2>
                     <p>{item.audience}</p>
-                    <Link className="subpage-link" href={'/blog/'+example.guide}>{example.label} ←</Link>
+                    <Link className="subpage-link" href={'/blog/'+example.guide}>{example.label}</Link>
                 </div>
                 <div className="service-brief">
                     <h3>چه چیزی تحویل می‌گیرید؟</h3>

@@ -581,7 +581,6 @@ function Login({
                         disabled={loading}
                     >
                         {loading ? 'در حال بررسی…' : 'ورود به پنل'}
-                        <b>←</b>
                     </button>
                     {error && <div className="login-error">! {error}</div>}
                     <Link href="/">بازگشت به سایت</Link>

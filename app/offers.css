@@ -71,8 +71,6 @@
 .pricing-page .pricing-featured .pricing-amount {border-color:#ffffff32}
 .pricing-page .pricing-featured .pricing-amount strong {color:var(--offer-lime)}
 .pricing-page .pricing-card header {min-height:8.7rem;padding-bottom:15px}
-.plan-tag {display:inline-block;background:#eaf5e9;color:#17503c;font-size:.78rem;padding:4px 12px;border-radius:40px;margin-bottom:12px;font-weight:700}
-.pricing-featured .plan-tag {background:var(--offer-lime)}
 .pricing-page .pricing-card li {gap:9px;grid-template-columns:19px 1fr}
 .pricing-page .pricing-card li span {background:#e8f6e4;color:#19543d;border-radius:50%;height:19px;display:grid;place-content:center;margin-top:4px;font-size:.76rem}
 .pricing-page .pricing-featured li span {background:#ffffff17;color:var(--offer-lime)}

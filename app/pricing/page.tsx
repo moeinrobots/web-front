@@ -13,7 +13,7 @@ export const metadata = pageMetadata(
 const plans = [
     {
         name: 'سایت شرکتی پایه',
-        key: 'base', short: 'شرکتی پایه', tag: 'تا ۵ صفحه', action: 'برآورد سایت پایه',
+        key: 'base', short: 'شرکتی پایه', action: 'برآورد سایت پایه',
         audience: 'برای معرفی کسب‌وکار، خدمات و راه‌های تماس',
         price: corporateBase.price,
         time: `زمان اجرا: ${corporateBase.duration}`,
@@ -27,7 +27,7 @@ const plans = [
     },
     {
         name: 'سایت شرکتی پیشرفته',
-        key: 'advanced', short: 'شرکتی پیشرفته', tag: 'تا ۱۰ صفحه', action: 'برآورد سایت پیشرفته',
+        key: 'advanced', short: 'شرکتی پیشرفته', action: 'برآورد سایت پیشرفته',
         audience: 'برای معرفی چند خدمت، انتشار مقاله و دریافت استعلام',
         price: corporateAdvanced.price,
         time: `زمان اجرا: ${corporateAdvanced.duration}`,
@@ -42,7 +42,7 @@ const plans = [
     },
     {
         name: 'فروشگاه اینترنتی',
-        key: 'store', short: 'فروشگاهی', tag: 'امکانات سفارشی', action: 'برآورد فروشگاه',
+        key: 'store', short: 'فروشگاهی', action: 'برآورد فروشگاه',
         audience: 'برای مدیریت کالا، پرداخت و پیگیری سفارش‌ها',
         price: undefined,
         time: `زمان اجرا: ${customStoreDuration}`,
@@ -111,7 +111,6 @@ export default function PricingPage() {
                         {plans.map((plan) => (
                             <article id={plan.key} className={plan.popular ? 'pricing-card pricing-featured' : 'pricing-card'} key={plan.name}>
                                 <header>
-                                    <span className="plan-tag">{plan.tag}</span>
                                     <h3>{plan.name}</h3>
                                     <p>{plan.audience}</p>
                                 </header>
@@ -136,7 +135,7 @@ export default function PricingPage() {
                     </div>
                     <p className="pricing-note">
                         هزینه دامنه، میزبانی و خدمات جانبی مانند پیامک و درگاه جداگانه محاسبه می‌شود.
-                        {' '}<Link className="studio-text-link" href="/services/custom-website">طراحی محصول اختصاصی ←</Link>
+                        {' '}<Link className="studio-text-link" href="/services/custom-website">طراحی محصول اختصاصی</Link>
                     </p>
                 </section>
 
@@ -147,9 +146,9 @@ export default function PricingPage() {
                             تعداد صفحات خدمات، زبان‌های سایت و آمادگی متن و تصویر روی برآورد اثر می‌گذارند.
                             اگر به فرم‌های اختصاصی یا اتصال به ابزارهای فعلی‌تان نیاز دارید، آن‌ها را در درخواست برآورد ذکر کنید.
                         </p>
-                        <Link className="subpage-link" href="/services/corporate-website">امکانات طراحی سایت شرکتی ←</Link>
+                        <Link className="subpage-link" href="/services/corporate-website">امکانات طراحی سایت شرکتی</Link>
                             <Link className="subpage-link pricing-guide-link" href="/blog/corporate-website-design-cost">
-                                مثال‌های برآورد هزینهٔ سایت شرکتی ←
+                                مثال‌های برآورد هزینهٔ سایت شرکتی
                             </Link>
                     </article>
                     <article>
@@ -158,9 +157,9 @@ export default function PricingPage() {
                             شیوهٔ دسته‌بندی و مدیریت موجودی، روش‌های پرداخت و ارسال و انتقال اطلاعات از سایت قبلی در قیمت اثر دارند.
                             برای شروع برآورد، تعداد تقریبی کالاها و روش فعلی ثبت سفارش را مشخص کنید.
                         </p>
-                        <Link className="subpage-link" href="/services/ecommerce-website">امکانات طراحی فروشگاه اینترنتی ←</Link>
+                        <Link className="subpage-link" href="/services/ecommerce-website">امکانات طراحی فروشگاه اینترنتی</Link>
                             <Link className="subpage-link pricing-guide-link" href="/blog/ecommerce-website-development-timeline">
-                                برنامهٔ نمونهٔ ساخت فروشگاه اینترنتی ←
+                                برنامهٔ نمونهٔ ساخت فروشگاه اینترنتی
                             </Link>
                     </article>
                 </section>
@@ -181,7 +180,7 @@ export default function PricingPage() {
                         <div className="subpage-heading">
                             <h2>سؤال‌های متداول درباره هزینه</h2>
                             <Link className="subpage-link" href="/blog/ecommerce-website-cost-factors">
-                                راهنمای برآورد هزینه فروشگاه ←
+                                راهنمای برآورد هزینه فروشگاه
                             </Link>
                         </div>
                         <div className="studio-faq-list">

@@ -91,9 +91,9 @@ export default async function Home() {
 
                 <div className="studio-proof">
                     <div className="container studio-proof-grid">
-                        <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار قابل مشاهده</span><span aria-hidden="true">↖</span></Link>
-                        <Link href="/services/ecommerce-website"><strong>طراحی سایت فروشگاهی</strong><span>کاتالوگ محصول و خرید آنلاین</span><span aria-hidden="true">↖</span></Link>
-                        <Link href="/services/corporate-website"><strong>طراحی سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span><span aria-hidden="true">↖</span></Link>
+                        <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار قابل مشاهده</span></Link>
+                        <Link href="/services/ecommerce-website"><strong>طراحی سایت فروشگاهی</strong><span>کاتالوگ محصول و خرید آنلاین</span></Link>
+                        <Link href="/services/corporate-website"><strong>طراحی سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span></Link>
                     </div>
                 </div>
 
@@ -105,7 +105,7 @@ export default async function Home() {
                                 <h2 id="featured-work-title">نمونه‌کارها را از نزدیک ببینید</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
-                                همهٔ نمونه‌کارها <span aria-hidden="true">←</span>
+                                همهٔ نمونه‌کارها
                             </Link>
                         </div>
                         <div className="showcase-grid home-work-grid">
@@ -125,7 +125,7 @@ export default async function Home() {
                                 <p className="studio-kicker">خدمات وب‌ساز</p>
                                 <h2 id="home-services-title">چه سایتی برای شما مناسب است؟</h2>
                             </div>
-                            <Link className="studio-text-link" href="/pricing">مشاهدهٔ تعرفه‌ها <span aria-hidden="true">←</span></Link>
+                            <Link className="studio-text-link" href="/pricing">مشاهدهٔ تعرفه‌ها</Link>
                         </div>
                         <div className="studio-service-grid">
                             {visibleServices.map((service) => (
@@ -135,7 +135,6 @@ export default async function Home() {
                                     </svg></span>
                                     <h3>{service.title}</h3>
                                     <p>{service.short}</p>
-                                    <span className="studio-service-arrow" aria-hidden="true">←</span>
                                 </Link>
                             ))}
                         </div>
@@ -148,7 +147,7 @@ export default async function Home() {
                             <div>
                                 <p className="studio-kicker">فرایند همکاری</p>
                                 <h2 id="home-process-title">از مشاوره تا راه‌اندازی</h2>
-                            <Link className="studio-text-link" href="/about">آشنایی با طراح و روند کار ←</Link>
+                            <Link className="studio-text-link" href="/about">دربارهٔ وب‌ساز و روند کار</Link>
                             </div>
                         </div>
                         <ol className="studio-steps">
@@ -167,7 +166,7 @@ export default async function Home() {
                         <div className="studio-section-heading">
                             <div>
                                 <h2 id="home-faq-title">سؤال‌های متداول</h2>
-                                <Link className="studio-text-link" href="/contact#project-form">گفت‌وگو با وب‌ساز <span aria-hidden="true">←</span></Link>
+                                <Link className="studio-text-link" href="/contact#project-form">گفت‌وگو با وب‌ساز</Link>
                             </div>
                         </div>
                         <div className="studio-faq-list">
@@ -217,7 +216,7 @@ export default async function Home() {
                         <div className="studio-section-heading">
                             <h2 id="home-guides-title">راهنماهای سفارش طراحی سایت</h2>
                             <Link className="studio-text-link" href="/blog">
-                                مجلهٔ وب‌ساز <span aria-hidden="true">←</span>
+                                مجلهٔ وب‌ساز
                             </Link>
                         </div>
                         <div className="guide-grid">
@@ -228,7 +227,7 @@ export default async function Home() {
                                     </div>
                                     <h3>{title}</h3>
                                     <p>{excerpt}</p>
-                                    <span>مطالعهٔ راهنما <span aria-hidden="true">←</span></span>
+                                    <span>مطالعهٔ راهنما</span>
                                 </Link>
                             ))}
                         </div>
@@ -242,7 +241,7 @@ export default async function Home() {
                             <p>برای برآورد اولیه کافی است بگویید چه می‌فروشید یا چه خدماتی ارائه می‌دهید و مشتری چه کاری باید در سایت انجام دهد.</p>
                         </div>
                         <div className="studio-buttons">
-                            <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاورهٔ رایگان <span aria-hidden="true">←</span></Link>
+                            <Link className="studio-button studio-button-light" href="/contact#project-form">درخواست مشاورهٔ رایگان</Link>
                             <ContactCall className="studio-button studio-button-on-dark" label="تماس تلفنی" />
                         </div>
                     </div>

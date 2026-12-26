@@ -45,10 +45,9 @@
 .work-preview figcaption a {color:white;font-size:.91rem;font-weight:700}
 .work-preview figcaption a span {color:#c3dcd1;font-weight:400;font-size:.81rem}
 .work-preview figcaption a svg {color:#d8ffa1}
-.work-controls {direction:ltr}
-.work-controls button {display:grid;place-items:center;border:1px solid #ffffff50;background:#103d32;color:white;border-radius:50%;width:41px;height:41px;padding:0;cursor:pointer}
+.work-controls {flex-shrink:0}
+.work-controls button {display:grid;place-items:center;border:1px solid #ffffff50;background:#103d32;color:white;border-radius:12px;min-width:44px;min-height:44px;padding:0 6px;font:inherit;font-size:.81rem;cursor:pointer}
 .studio-proof-grid a {padding-block:26px}
-.studio-proof-grid a span:last-child {width:36px;height:36px;display:grid;place-items:center;background:#edf5ee;border-radius:50%}
 .studio-home .studio-work {background:#f3f6f1;padding-block:clamp(44px,5vw,80px)}
 .studio-work .studio-section-heading,.studio-work .studio-section-heading h2 {color:#102f26}
 .studio-work .studio-kicker {color:#206349}
@@ -82,7 +81,6 @@
     .site-header .nav-cta {padding-inline:12px;font-size:.77rem}
     .site-header .site-brand {font-size:1.22rem}
     .site-brand .brand-favicon {width:30px;height:30px}
-    .studio-proof-grid a span:last-child {width:27px;height:27px}
     .work-controls {gap:6px}
 }
 @media(max-width:380px){
@@ -91,13 +89,11 @@
 }
 @media(max-width:600px){
     .studio-proof-grid {grid-template-columns:1fr}
-    .studio-proof-grid a {grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:13px 2px}
+    .studio-proof-grid a {grid-template-columns:minmax(0,1fr);align-items:center;padding:13px 2px}
     .studio-proof-grid a + a {border-inline-start:0;border-top:1px solid var(--studio-line)}
     .studio-proof-grid a span:first-of-type {grid-column:1;grid-row:2}
-    .studio-proof-grid a span:last-child {grid-column:2;grid-row:1 / span 2}
-    .studio-proof-grid a:first-child {grid-template-columns:auto 1fr auto}
+    .studio-proof-grid a:first-child {grid-template-columns:auto 1fr}
     .studio-proof-grid a:first-child span:first-of-type {grid-column:2;grid-row:1}
-    .studio-proof-grid a:first-child span:last-child {grid-column:3;grid-row:1}
 }
 .studio-hero .studio-lead {text-wrap:pretty}
 .home-work-grid .device-desktop {top:9%}

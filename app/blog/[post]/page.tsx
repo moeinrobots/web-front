@@ -109,7 +109,7 @@ export default async function PostPage({
                             <h1>{item.title}</h1>
                             <p className="subpage-lead">{item.excerpt}</p>
                             <div className="article-meta">
-                                <Link href="/about">طراح وب‌ساز</Link>
+                                <Link href="/about">وب‌ساز</Link>
                                 {date && <time dateTime={item.published_at ?? undefined}>{date}</time>}
                                 <span>{postReadingTime(item.content)}</span>
                             </div>
@@ -153,7 +153,7 @@ export default async function PostPage({
                                 <Link className="studio-button studio-button-outline" href={related.href}>{related.label}</Link>
                             </div>
                         </aside>
-                        <Link className="subpage-link" href="/blog">بازگشت به مجله وب‌ساز ←</Link>
+                        <Link className="subpage-link" href="/blog">بازگشت به مجله وب‌ساز</Link>
                     </article>
                 </div>
                 {suggestions.length > 0 && <section className="container reading-more">
@@ -163,7 +163,7 @@ export default async function PostPage({
                             <Link key={entry.slug} href={`/blog/${entry.slug}`}>
                                 <span>{entry.category} · {postReadingTime(entry.content)}</span>
                                 <h3>{entry.title}</h3>
-                                <span>خواندن مقاله ←</span>
+                                <span>خواندن مقاله</span>
                             </Link>
                         ))}
                     </div>

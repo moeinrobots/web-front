@@ -51,7 +51,7 @@ export default function ServicesPage() {
                                     <path d={serviceIcons[key]} />
                                 </svg>
                                 <h3>{goals[key]}</h3>
-                                <span>{servicePages[slug].title} <b aria-hidden="true">←</b></span>
+                                <span>{servicePages[slug].title}</span>
                             </Link>
                         ))}
                     </div>

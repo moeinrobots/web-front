@@ -43,7 +43,6 @@ function PostCard({ post, priority }: { post: Post; priority: boolean }) {
                 <p className="journal-excerpt">{post.excerpt}</p>
                 <div className="journal-card-footer">
                     <span>{date && <time dateTime={post.published_at ?? undefined}>{date} · </time>}{postReadingTime(post.content)}</span>
-                    <span className="journal-arrow" aria-hidden="true">←</span>
                 </div>
             </div>
         </article>
@@ -71,7 +70,7 @@ export default async function BlogPage() {
                         </div>
                         {picks.length > 0 && <nav aria-label="راهنماهای پیشنهادی">
                             {picks.map(([slug, label]) => (
-                                <Link key={slug} href={`/blog/${slug}`}>{label}<span aria-hidden="true">←</span></Link>
+                                <Link key={slug} href={`/blog/${slug}`}>{label}</Link>
                             ))}
                         </nav>}
                     </div>

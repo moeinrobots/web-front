@@ -6,7 +6,6 @@
 .studio-home .studio-service:hover {background:#eff7ee;border-color:#accdbd}
 .studio-service .studio-service-icon {background:#114736;color:#dcffa5;width:49px;height:49px;border-radius:15px}
 .studio-home .studio-service h3 {margin:19px 0 7px;font-size:1.15rem;color:#103e31}
-.studio-service .studio-service-arrow {top:25px;bottom:auto;inset-inline-end:24px;color:#36715d;font-size:1.25rem}
 .studio-home .studio-process {background:radial-gradient(ellipse at 87% 90%,#205842,transparent 58%),#0a3027;border:0}
 .studio-process .studio-section-heading h2,.studio-process .studio-steps h3 {color:white}
 .studio-process .studio-kicker,.studio-process .studio-text-link {color:#dcffa5}
@@ -32,7 +31,6 @@
 .guide-card h3 {font-size:1.13rem;margin:18px 0 8px;line-height:1.75}
 .guide-card p {margin:0 0 16px;font-size:.88rem;line-height:2;color:#506359}
 .guide-card>span {margin-top:auto;color:#17553f;font-size:.86rem;font-weight:800}
-.guide-card>span span {margin-inline-start:6px}
 @media (prefers-reduced-motion:no-preference) {
     .guide-card:hover img {transform:scale(1.045)}
 }

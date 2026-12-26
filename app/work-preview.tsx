@@ -25,14 +25,11 @@ export function WorkPreview({ projects }: { projects: PortfolioItem[] }) {
             <figcaption>
                 <Link aria-live="polite" href={'/portfolio/' + project.slug}>
                     <span>مشاهدهٔ پروژه</span> {project.title}
-                    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path d="M15 15 5 5M5 15V5h10" stroke="currentColor" strokeWidth="1.7" fill="none"/></svg>
                 </Link>
                 <div className="work-controls">
-                    {[1, -1].map(offset => (
+                    {[-1, 1].map(offset => (
                         <button key={offset} type="button" aria-label={offset === 1 ? 'نمونه‌کار بعدی' : 'نمونه‌کار قبلی'} onClick={() => move(offset)}>
-                            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style={{transform: offset === 1 ? 'rotate(180deg)' : undefined}}>
-                                <path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                            </svg>
+                            {offset === 1 ? 'بعدی' : 'قبلی'}
                         </button>
                     ))}
                 </div>

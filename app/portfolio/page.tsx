@@ -35,7 +35,7 @@ export default function PortfolioPage() {
                             <p>حوزهٔ کاری‌تان را انتخاب کنید و نسخهٔ موبایل و دسکتاپ هر پروژه را کنار هم ببینید.</p>
                         </div>
                         <Link className="studio-button studio-button-primary" href="/contact#project-form">
-                            برآورد رایگان پروژه <span aria-hidden="true">←</span>
+                            برآورد رایگان پروژه
                         </Link>
                     </div>
                 </section>
