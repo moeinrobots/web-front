@@ -1,3 +1,4 @@
+import { corporateBase, customStoreDuration } from './pricing/terms';
 import { QuickGuide } from './pricing/quick-guide';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -89,13 +90,22 @@ export default async function Home() {
                     </div>
                 </section>
 
-                <div className="studio-proof">
-                    <div className="container studio-proof-grid">
-                        <Link href="/portfolio"><strong>{(storefronts.length + portfolio.length).toLocaleString('fa-IR')}</strong><span>نمونه‌کار</span></Link>
-                        <Link href="/services/ecommerce-website"><strong>طراحی سایت فروشگاهی</strong><span>کاتالوگ محصول و خرید آنلاین</span></Link>
-                        <Link href="/services/corporate-website"><strong>طراحی سایت شرکتی</strong><span>معرفی خدمات و دریافت درخواست</span></Link>
+                <nav className="site-options" aria-label="انتخاب نوع سایت">
+                    <div className="container site-options-inner">
+                        <Link href="/services/ecommerce-website">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d={serviceIcons.shop} /></svg>
+                            <strong>طراحی سایت فروشگاهی</strong>
+                            <span>پرداخت آنلاین و مدیریت سفارش‌ها</span>
+                            <small>زمان اجرا {customStoreDuration}</small>
+                        </Link>
+                        <Link href="/services/corporate-website">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d={serviceIcons.company} /></svg>
+                            <strong>طراحی سایت شرکتی</strong>
+                            <span>معرفی خدمات و دریافت استعلام قیمت</span>
+                            <small>بستهٔ پایه، {corporateBase.duration}</small>
+                        </Link>
                     </div>
-                </div>
+                </nav>
 
                 <section className="studio-work" aria-labelledby="featured-work-title">
                     <div className="container">
@@ -105,7 +115,7 @@ export default async function Home() {
                                 <h2 id="featured-work-title">پروژه‌های وب‌ساز</h2>
                             </div>
                             <Link className="studio-button studio-button-on-dark" href="/portfolio">
-                                همهٔ نمونه‌کارها
+                                مشاهدهٔ همهٔ {(storefronts.length + portfolio.length).toLocaleString('fa-IR')} نمونه‌کار
                             </Link>
                         </div>
                         <div className="showcase-grid home-work-grid">

@@ -112,3 +112,13 @@
     .journal-article .article-breadcrumb {margin-bottom:14px}
     .journal-article .article-prose>p {font-size:1rem;line-height:2.12}
 }
+
+.guide-card,.journal-grid .journal-card,.reading-more .choice-grid>a {
+    border:1px solid #bfd4c6;
+    box-shadow:0 4px 16px #103d3208;
+}
+.guide-card:is(:hover,:focus-visible),.journal-grid .journal-card:is(:hover,:focus-within),
+.reading-more .choice-grid>a:is(:hover,:focus-visible) {
+    border-color:#5a8b70;
+    box-shadow:0 8px 22px #103d3210;
+}

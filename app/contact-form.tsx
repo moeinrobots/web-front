@@ -65,7 +65,7 @@ export function ContactForm({ samples }: {samples:Sample[]}) {
         if (name.length < 2 || !/^\+?[0-9]{8,15}$/.test(phone) || (phone.startsWith('09') && phone.length !== 11)) {
             const field = name.length < 2 ? 'name' : 'phone';
             const input = event.currentTarget.querySelector<HTMLInputElement>(`[name="${field}"]`);
-            input?.setCustomValidity(field === 'name' ? 'لطفاً نامتان را وارد کنید.' : 'شماره تماس را کامل و همراه با پیش‌شماره وارد کنید.');
+            input?.setCustomValidity(field === 'name' ? 'لطفاً نام و نام خانوادگی را وارد کنید.' : 'شماره تماس را کامل و همراه با پیش‌شماره وارد کنید.');
             input?.reportValidity();
             return;
         }
@@ -123,7 +123,7 @@ export function ContactForm({ samples }: {samples:Sample[]}) {
                     <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/>
                     <div className="form-row">
                         <label>نام
-                            <input name="name" required maxLength={100} autoComplete="name" placeholder="مثلاً سارا احمدی"
+                            <input name="name" required maxLength={100} autoComplete="name" placeholder="نام و نام خانوادگی"
                                 onInput={e=>e.currentTarget.setCustomValidity('')}/>
                         </label>
                         <label>شماره تماس
